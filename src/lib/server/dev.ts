@@ -49,7 +49,7 @@ export async function createTestBundle() {
 		const [a] = await registrar().check([`familie-${tag}${i || ''}.ch`]);
 		if (a.status === 'free') domain = a.domain;
 	}
-	const cart: Cart = { ...emptyCart(), hardware: { base: 'zimaboard', storage: 'nvme1', mount: 'desk' }, plans: ['streamproxy-year', 'llm-month', 'vpn-year', 'backup-1000', 'mail-year'], domains: [domain] };
+	const cart: Cart = { ...emptyCart(), hardware: { base: 'zimaboard', storage: 'nvme1' }, plans: ['streamproxy-year', 'llm-month', 'vpn-year', 'backup-1000', 'mail-year'], domains: [domain] };
 	const { order, member } = await createOrder(cart, { email: `test-${tag}@example.org`, name: `Test ${tag.toUpperCase()}`, lang: 'de' });
 	await simulatePayment(order);
 	enrollFake(member.id, 'Home NAS', `home-${tag}`);

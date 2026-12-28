@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { refreshAll } from '$app/navigation';
+	import CadenceTag from '#lib/components/CadenceTag.svelte';
+	import { cadenceOf } from '#lib/cart.ts';
 	import { dateTimeText, dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
 	let { data } = $props();
@@ -55,7 +57,7 @@
 		<h2>{t.items}</h2>
 		<p class="mono small">{o.id}</p>
 		<table>
-			<tbody>{#each o.lines as l (l.sku)}<tr><td>{l.name[lang]}</td><td class="num">{l.amount ? chf(l.amount) : c.common.free}</td></tr>{/each}</tbody>
+			<tbody>{#each o.lines as l (l.sku)}<tr><td>{l.name[lang]} <CadenceTag kind={cadenceOf(l)} {lang} /></td><td class="num">{l.amount ? chf(l.amount) : c.common.free}</td></tr>{/each}</tbody>
 			<tfoot>
 				<tr><th scope="row">{c.common.total}</th><td class="num">{chf(o.total)}</td></tr>
 				{#if o.refunded}<tr><td>{t.refunded}</td><td class="num">{chf(-o.refunded)}</td></tr>{/if}

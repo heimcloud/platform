@@ -1,5 +1,6 @@
 import type { Cookies, RequestEvent } from '@sveltejs/kit';
 import { emptyCart, parseCart, type Cart } from '#lib/cart.ts';
+import { CART_COOKIE, CART_SECONDS } from '#lib/cartCookie.ts';
 import { config } from './config.ts';
 
 const hits = new Map<string, { n: number; until: number }>();
@@ -35,12 +36,19 @@ export const cookieOptions = (maxAge: number) => ({ path: '/', httpOnly: true, s
 
 export function readCart(cookies: Cookies): Cart {
 	try {
-		return parseCart(JSON.parse(cookies.get('hc_cart') ?? 'null'));
+		return parseCart(JSON.parse(cookies.get(CART_COOKIE) ?? 'null'));
 	} catch {
 		return emptyCart();
 	}
 }
-export const writeCart = (cookies: Cookies, cart: Cart) => cookies.set('hc_cart', JSON.stringify(parseCart(cart)), cookieOptions(14 * 86400));
-export const clearCart = (cookies: Cookies) => cookies.delete('hc_cart', { path: '/' });
+/** The configurator pages change this cookie too (cartCookie.ts), so scripts may read it. It holds nothing private and is checked on every read. */
+export const writeCart = (cookies: Cookies, cart: Cart) => cookies.set(CART_COOKIE, JSON.stringify(parseCart(cart)), { ...cookieOptions(CART_SECONDS), httpOnly: false });
+export const clearCart = (cookies: Cookies) => cookies.delete(CART_COOKIE, { path: '/' });
+/** The cart for a configurator page. Writes it back, because a cookie set by an older version cannot be changed by the page. */
+export function openCart(cookies: Cookies): Cart {
+	const cart = readCart(cookies);
+	if (cookies.get(CART_COOKIE)) writeCart(cookies, cart);
+	return cart;
+}
 
 export const text = (f: FormData, k: string, max = 200) => String(f.get(k) ?? '').trim().slice(0, max);

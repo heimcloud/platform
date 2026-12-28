@@ -48,13 +48,6 @@ export const STORAGE = {
 } as const;
 export type StorageId = keyof typeof STORAGE;
 
-export const MOUNTS = {
-	desk: { price: 0, name: { de: 'Auf dem Tisch', en: 'On the desk' } },
-	minirack: { price: 2900, name: { de: 'Tablar für Mini-Rack', en: 'Mini rack shelf' } },
-	rack1u: { price: 4900, name: { de: '1U-Rack-Kit', en: '1U rack kit' } }
-} as const;
-export type MountId = keyof typeof MOUNTS;
-
 export const SHIPPING_CHF15 = 1500;
 export const FLASH_PRICE = 8900;
 export const LLM_BUDGET = 500;
@@ -117,8 +110,10 @@ export function normalizeDomain(input: string): string | null {
 export const tldOf = (domain: string) => domain.slice(domain.indexOf('.') + 1);
 export const domainPrice = (domain: string): number | null => TLDS[tldOf(domain)]?.price ?? null;
 
-/** Any host name with at least two labels, for a domain someone already owns. */
+/** Any host name with at least two labels. */
 export function normalizeHost(input: string): string | null {
 	const d = input.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/?#].*$/, '');
 	return new RegExp(`^(${LABEL}\\.)+[a-z]{2,24}$`).test(d) && d.length <= 253 ? d : null;
 }
+/** A domain the buyer brings along: as typed or pasted, without a leading "www.". */
+export const normalizeOwnDomain = (input: string): string | null => normalizeHost(input)?.replace(/^www\.(?=[^.]+\.)/, '') ?? null;

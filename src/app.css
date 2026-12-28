@@ -17,12 +17,17 @@
 	--amber-ink: #7a3a08;
 	--amber-tint: #fbeed6;
 	--red-tint: #fbeaea;
+	--slate: #2f4858;
+	--slate-tint: #e3eaee;
 	--sans: 'Inter Variable', 'Inter', 'Helvetica Neue', system-ui, sans-serif;
 	--mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 	--wide: 77rem;
 	--gutter: clamp(1.25rem, 4vw, 3rem);
 	--ease: cubic-bezier(0.16, 1, 0.3, 1);
+	/* Height of the sticky configurator bar on /hardware and /club. */
+	--bar: 4.5rem;
 }
+@media (max-width: 63.99rem) { :root { --bar: 7.75rem; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--paper); scroll-behavior: smooth; scrollbar-color: var(--line-strong) var(--paper); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font: 400 1rem/1.6 var(--sans); font-feature-settings: 'cv11', 'ss03'; caret-color: var(--red); -webkit-font-smoothing: antialiased; }
@@ -51,6 +56,8 @@ img, svg { max-width: 100%; }
 .lead { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.55; color: var(--graphite); max-width: 58ch; }
 /* A photo and a screenshot side by side, in frames of the same height. */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+/* A place the configurator bar links to stops below the bar. */
+.below-bar { scroll-margin-top: calc(var(--bar) + 1rem); }
 .muted { color: var(--graphite); }
 .small { font-size: 0.875rem; line-height: 1.5; }
 .stack { display: grid; gap: 1rem; }

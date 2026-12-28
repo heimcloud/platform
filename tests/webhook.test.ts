@@ -6,7 +6,7 @@ import { simulatePayment } from '../src/lib/server/dev.ts';
 import { listJobs, runJobs } from '../src/lib/server/jobs.ts';
 import { yearReport } from '../src/lib/server/ledger.ts';
 import { entitlements, memberById } from '../src/lib/server/members.ts';
-import { dnsOf } from '../src/lib/server/provision.ts';
+import { addExternalDomain, dnsOf, domainsOf } from '../src/lib/server/provision.ts';
 import { sweep } from '../src/lib/server/schedule.ts';
 import { handleEvent, type StripeEvent } from '../src/lib/server/webhook.ts';
 import { fresh, member } from './setup.ts';
@@ -20,7 +20,7 @@ const buyer = { email: 'mia@example.org', name: 'Mia', lang: 'de' as const };
 const ledger = () => all("SELECT category, amount FROM ledger_entries ORDER BY id");
 
 test('the same event twice, also at the same time, books and provisions once', async () => {
-	const { order } = await createOrder({ hardware: { base: 'zimaboard', storage: 'nvme1', mount: 'desk' }, plans: ['llm-month'], domains: ['meier-muster.li'] }, buyer);
+	const { order } = await createOrder({ hardware: { base: 'zimaboard', storage: 'nvme1' }, plans: ['llm-month'], domains: ['meier-muster.li'] }, buyer);
 	const e = paid(order, { subscription: 'sub_1' });
 	const results = await Promise.all([handleEvent(e), handleEvent(e)]);
 	expect(results.sort()).toEqual(['duplicate', 'processed']);
@@ -107,6 +107,24 @@ test('the simulator writes DNS for every edge server, IPv6 included', async () =
 	expect(dnsOf('meier-muster.li').map((r) => `${r.type} ${r.name} ${r.value}`)).toEqual([
 		'A * 192.0.2.1', 'A * 192.0.2.2', 'A @ 192.0.2.1', 'A @ 192.0.2.2', 'AAAA * 2001:db8::2', 'AAAA @ 2001:db8::2'
 	]);
+});
+test('a domain the buyer brings along is connected once the order is paid', async () => {
+	const { order } = await createOrder({ plans: ['streamproxy-year'], existingDomain: 'https://www.MeineFamilie.ch/' }, buyer);
+	expect(order.total).toBe(3000);
+	expect(domainsOf(order.member_id)).toEqual([]);
+	await simulatePayment(order);
+	expect(domainsOf(order.member_id)).toMatchObject([{ name: 'meinefamilie.ch', kind: 'external', status: 'active', is_primary: 1 }]);
+	expect(dnsOf('meinefamilie.ch').length).toBeGreaterThan(0);
+	expect(listJobs(['action'])).toEqual([]);
+});
+test('a domain that another member already uses here goes to an admin', async () => {
+	const other = member('x@example.org');
+	addExternalDomain(other.id, 'meinefamilie.ch');
+	const { order } = await createOrder({ plans: ['streamproxy-year'], existingDomain: 'meinefamilie.ch' }, buyer);
+	await simulatePayment(order);
+	expect(orderById(order.id)!.status).toBe('completed');
+	expect(domainsOf(order.member_id)).toEqual([]);
+	expect(listJobs(['action'])[0].message).toContain('meinefamilie.ch');
 });
 test('signatures: a real one passes, a forged one does not', () => {
 	const s = new Stripe('sk_test_x');

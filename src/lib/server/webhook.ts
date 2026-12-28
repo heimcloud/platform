@@ -11,7 +11,7 @@ import { feature, logger } from './log.ts';
 import { mails, send } from './mail.ts';
 import { memberById } from './members.ts';
 import { currentMonth, nextPeriod, now, zurichDate } from './time.ts';
-import { endEntitlement, startEntitlement } from './provision.ts';
+import { addExternalDomain, endEntitlement, startEntitlement } from './provision.ts';
 
 const log = logger('stripe');
 export interface StripeEvent { id: string; type: string; created: number; data: { object: any } }
@@ -195,6 +195,10 @@ function payOrder(order: Order, e: StripeEvent, extra: Extra, after: (() => Prom
 		if (isDeferred) later.push(ent);
 	}
 	if (later.length && customer) enqueue('stripe.renewals', { customer, subscription, entitlements: later }, { member: member.id, key: `renewals:${order.id}` });
+	if (cart.existingDomain && addExternalDomain(member.id, cart.existingDomain) === 'exists') {
+		const owner = get<{ member_id: string }>('SELECT member_id FROM domains WHERE name = ?', cart.existingDomain)?.member_id;
+		if (owner !== member.id) enqueue('admin.note', { text: `${member.email} wants to use ${cart.existingDomain} (order ${order.id}), but another member has it here. Ask who owns it.` }, { member: member.id, key: `own-domain:${order.id}` });
+	}
 	for (const d of cart.domains) {
 		run("INSERT INTO domains (id, name, member_id, order_id, kind, status, price, is_primary, created_at) VALUES (?,?,?,?,'registered','pending',?, NOT EXISTS (SELECT 1 FROM domains WHERE member_id = ? AND is_primary = 1), ?) ON CONFLICT (name) DO NOTHING",
 			`dom_${order.id}_${d}`, d, member.id, order.id, lines.find((l) => l.sku === `domain-${d}`)!.amount, member.id, now());

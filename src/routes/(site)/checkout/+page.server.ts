@@ -9,9 +9,9 @@ import { validEmail } from '#lib/server/members.ts';
 
 export const load: PageServerLoad = ({ cookies, locals }) => {
 	const cart = readCart(cookies);
-	const { lines, total } = priceCart(cart);
+	const { lines } = priceCart(cart);
 	return {
-		lines, total, ships: !!(cart.hardware || cart.flash), deferred: deferredYearly(lines).map((l) => l.sku),
+		lines, existingDomain: cart.existingDomain, kit: !!cart.hardware, ships: !!(cart.hardware || cart.flash), mixed: deferredYearly(lines).length > 0,
 		email: locals.member?.email ?? '', name: locals.member?.name ?? '', open: checkoutOpen(), stripe: !!stripe()
 	};
 };
@@ -20,8 +20,9 @@ export const actions: Actions = {
 	remove: async ({ request, cookies }) => {
 		const sku = text(await request.formData(), 'sku');
 		const c = readCart(cookies);
-		if (/^(hw|storage|mount|ship)-/.test(sku)) delete c.hardware;
+		if (/^(hw|storage|ship)-/.test(sku)) delete c.hardware;
 		if (sku === 'flash-service') delete c.flash;
+		if (sku === 'existing-domain') delete c.existingDomain;
 		if (sku.startsWith('topup-')) delete c.topup;
 		c.plans = c.plans.filter((p) => p !== sku);
 		c.domains = c.domains.filter((d) => `domain-${d}` !== sku);

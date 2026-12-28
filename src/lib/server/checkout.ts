@@ -1,6 +1,8 @@
 import Stripe from 'stripe';
-import { needsShipping, parseCart, priceCart, type Cart, type Line } from '#lib/cart.ts';
+import { needsShipping, parseCart, priceCart, sum, type Cart, type Line } from '#lib/cart.ts';
 import { plan, type Lang, type PlanId } from '#lib/catalog.ts';
+import { dict } from '#lib/i18n.ts';
+import { chf } from '#lib/money.ts';
 import { config, isDev } from './config.ts';
 import { code, same, token } from './crypto.ts';
 import { all, get, run, tx } from './db.ts';
@@ -56,6 +58,7 @@ export function sessionParams(order: Order, member: Member): Stripe.Checkout.Ses
 	const lines = JSON.parse(order.lines) as Line[];
 	const metadata = { order_id: order.id, member_id: member.id };
 	const subscription = lines.some((l) => l.interval);
+	const later = deferredYearly(lines);
 	const site = config().siteUrl;
 	return {
 		mode: subscription ? 'subscription' : 'payment',
@@ -71,6 +74,8 @@ export function sessionParams(order: Order, member: Member): Stripe.Checkout.Ses
 			: { payment_intent_data: { metadata }, ...(member.stripe_customer_id ? {} : { customer_creation: 'always' as const }), invoice_creation: { enabled: true, invoice_data: { metadata } } }),
 		...(needsShipping(JSON.parse(order.cart)) ? { shipping_address_collection: { allowed_countries: ['CH', 'LI'] }, phone_number_collection: { enabled: true } } : {}),
 		...(member.stripe_customer_id && needsShipping(JSON.parse(order.cart)) ? { customer_update: { shipping: 'auto' as const } } : {}),
+		// Stripe names only the monthly price as recurring, so the yearly one is said here.
+		...(later.length ? { custom_text: { submit: { message: dict[order.lang].checkout.recur(chf(sum(lines.filter((l) => l.interval === 'month'))), chf(sum(later))) } } } : {}),
 		success_url: `${site}/orders/${order.id}?key=${order.access_key}&paid=1`,
 		cancel_url: `${site}/checkout`
 	};
@@ -123,6 +128,9 @@ export async function openCheckout(order: Order, member: Member): Promise<string
 	}
 }
 export const checkoutOpen = () => !!config().stripe.secretKey || isDev();
+
+/** The lines to show for an order. Early orders have a free "placement" line that is no longer sold; a paid one stays, so the total adds up. */
+export const orderLines = (o: Pick<Order, 'lines'>) => (JSON.parse(o.lines) as Line[]).filter((l) => l.amount || !l.sku.startsWith('mount-'));
 
 export const orderById = (id: string) => get<Order>('SELECT * FROM orders WHERE id = ?', id);
 export const ordersOf = (memberId: string) => all<Order>("SELECT * FROM orders WHERE member_id = ? AND status <> 'pending' ORDER BY created_at DESC", memberId);

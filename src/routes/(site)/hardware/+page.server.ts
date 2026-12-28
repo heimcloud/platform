@@ -1,15 +1,14 @@
 import { redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { parseCart } from '#lib/cart.ts';
-import { readCart, text, writeCart } from '#lib/server/http.ts';
-import { plansFrom } from '#lib/server/plans.ts';
+import { openCart, readCart, text, writeCart } from '#lib/server/http.ts';
 
-export const load: PageServerLoad = ({ cookies }) => ({ cart: readCart(cookies) });
+export const load: PageServerLoad = ({ cookies }) => ({ cart: openCart(cookies) });
 export const actions: Actions = {
 	default: async ({ request, cookies }) => {
 		const f = await request.formData();
-		const cart = readCart(cookies);
-		writeCart(cookies, parseCart({ ...cart, hardware: { base: text(f, 'base'), storage: text(f, 'storage'), mount: text(f, 'mount') }, plans: plansFrom(f) }));
-		redirect(303, '/checkout');
+		// Only the box changes here. Services and domains stay as they are.
+		writeCart(cookies, parseCart({ ...readCart(cookies), hardware: { base: text(f, 'base'), storage: text(f, 'storage') } }));
+		redirect(303, f.get('to') === 'checkout' ? '/checkout' : '/club#domains');
 	}
 };

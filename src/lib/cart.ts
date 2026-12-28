@@ -1,13 +1,16 @@
 import {
-	FLASH_PRICE, HARDWARE, MOUNTS, SHIPPING_CHF15, STORAGE, domainPrice, normalizeDomain, plan, PLANS,
-	type HardwareId, type Interval, type MountId, type PlanId, type StorageId, type Text
+	FLASH_PRICE, HARDWARE, SHIPPING_CHF15, STORAGE, domainPrice, normalizeDomain, normalizeOwnDomain, plan, PLANS,
+	type HardwareId, type Interval, type PlanId, type StorageId, type Text
 } from '#lib/catalog.ts';
 
 export interface Cart {
-	hardware?: { base: HardwareId; storage: StorageId; mount: MountId };
+	hardware?: { base: HardwareId; storage: StorageId };
 	flash?: { device: string };
 	plans: PlanId[];
+	/** Names to register. */
 	domains: string[];
+	/** A domain the buyer owns already. It costs nothing, so it is not a line. */
+	existingDomain?: string;
 	renewals: string[];
 	topup?: 500 | 1000;
 }
@@ -34,9 +37,9 @@ export function parseCart(raw: unknown): Cart {
 	if (!raw || typeof raw !== 'object') return c;
 	const r = raw as Record<string, any>;
 	const h = r.hardware;
-	if (h && own(HARDWARE, h.base) && own(STORAGE, h.storage) && own(MOUNTS, h.mount)) {
+	if (h && own(HARDWARE, h.base) && own(STORAGE, h.storage)) {
 		if ((HARDWARE[h.base as HardwareId].storage as readonly string[]).includes(h.storage))
-			c.hardware = { base: h.base as HardwareId, storage: h.storage as StorageId, mount: h.mount as MountId };
+			c.hardware = { base: h.base as HardwareId, storage: h.storage as StorageId };
 	}
 	if (r.flash && typeof r.flash === 'object') c.flash = { device: String(r.flash.device ?? '').slice(0, 120) };
 	const byService = new Map<string, PlanId>();
@@ -46,7 +49,9 @@ export function parseCart(raw: unknown): Cart {
 		[...new Set((Array.isArray(v) ? v : []).map((d) => normalizeDomain(String(d))))].filter(
 			(d): d is string => d !== null && domainPrice(d) !== null
 		).slice(0, MAX_DOMAINS);
-	c.domains = names(r.domains);
+	const existing = typeof r.existingDomain === 'string' ? normalizeOwnDomain(r.existingDomain.slice(0, 300)) : null;
+	if (existing) c.existingDomain = existing;
+	c.domains = names(r.domains).filter((d) => d !== existing);
 	c.renewals = names(r.renewals).filter((d) => !c.domains.includes(d)).slice(0, MAX_DOMAINS - c.domains.length);
 	if (r.topup === 500 || r.topup === 1000) c.topup = r.topup;
 	return c;
@@ -56,10 +61,9 @@ export function parseCart(raw: unknown): Cart {
 export function priceCart(cart: Cart): { lines: Line[]; total: number } {
 	const lines: Line[] = [];
 	if (cart.hardware) {
-		const { base, storage, mount } = cart.hardware;
+		const { base, storage } = cart.hardware;
 		lines.push({ sku: `hw-${base}`, category: 'hardware', name: HARDWARE[base].name, amount: HARDWARE[base].price });
 		lines.push({ sku: `storage-${storage}`, category: 'hardware', name: STORAGE[storage].name, amount: STORAGE[storage].price });
-		lines.push({ sku: `mount-${mount}`, category: 'hardware', name: MOUNTS[mount].name, amount: MOUNTS[mount].price });
 		lines.push({ sku: 'ship-postpac', category: 'shipping', name: { de: 'PostPac Priority Schweiz', en: 'PostPac Priority Switzerland' }, amount: SHIPPING_CHF15 });
 	}
 	if (cart.flash)
@@ -77,7 +81,25 @@ export function priceCart(cart: Cart): { lines: Line[]; total: number } {
 		lines.push({ sku: `renew-${d}`, category: 'domain', domain: d, amount: domainPrice(d)!, name: { de: `Verlängerung ${d}, 1 Jahr`, en: `Renewal ${d}, 1 year` } });
 	if (cart.topup)
 		lines.push({ sku: `topup-${cart.topup}`, category: 'topup', amount: cart.topup, name: { de: 'KI-Guthaben, einmalig', en: 'AI credit, one-time' } });
-	return { lines, total: lines.reduce((s, l) => s + l.amount, 0) };
+	return { lines, total: sum(lines) };
 }
+
+/** How often a price is due, as the buyer sees it. */
+export type Cadence = 'once' | Interval;
+export const CADENCES: Cadence[] = ['once', 'month', 'year'];
+/** A domain is paid per year too, but it is not a subscription: it never renews on its own. */
+export const cadenceOf = (l: Pick<Line, 'category' | 'interval'>): Cadence => l.interval ?? (l.category === 'domain' ? 'year' : 'once');
+export const splitLines = (lines: Line[]): Record<Cadence, Line[]> => ({
+	once: lines.filter((l) => cadenceOf(l) === 'once'),
+	month: lines.filter((l) => cadenceOf(l) === 'month'),
+	year: lines.filter((l) => cadenceOf(l) === 'year')
+});
+export const sum = (lines: Line[]) => lines.reduce((s, l) => s + l.amount, 0);
+export const splitTotals = (lines: Line[]): Record<Cadence, number> => {
+	const { once, month, year } = splitLines(lines);
+	return { once: sum(once), month: sum(month), year: sum(year) };
+};
+/** Every domain the buyer picked, the one they bring along first. */
+export const cartDomains = (c: Cart): string[] => [...(c.existingDomain ? [c.existingDomain] : []), ...c.domains];
 
 export const needsShipping = (c: Cart) => !!(c.hardware || c.flash);

@@ -2,8 +2,25 @@ import type { HardwareId, Lang } from '#lib/catalog.ts';
 
 const de = {
 	common: {
-		perMonth: 'pro Monat', perYear: 'pro Jahr', month: '/ Monat', year: '/ Jahr', once: 'einmalig', total: 'Total', today: 'Heute zu zahlen', remove: 'Entfernen', continue: 'Weiter zur Kasse', added: 'Im Warenkorb',
+		perMonth: 'pro Monat', perYear: 'pro Jahr', month: '/ Monat', year: '/ Jahr', once: 'einmalig', total: 'Total', today: 'Heute fällig', remove: 'Entfernen', continue: 'Weiter zur Kasse', added: 'Im Warenkorb',
 		copy: 'Kopieren', copied: 'Kopiert', status: 'Status', from: 'ab', date: 'Datum', email: 'E-Mail-Adresse', name: 'Name', save: 'Speichern', print: 'Drucken', free: 'ohne Aufpreis', yes: 'Ja', no: 'Nein', skip: 'Zum Inhalt'
+	},
+	/** How often something is charged. The same words in the price tags, the summary and the bar. */
+	cad: {
+		tag: { once: 'Einmalig', month: 'Monatlich', year: 'Jährlich' },
+		short: { month: 'Mt.', year: 'Jr.' },
+		title: { once: 'Einmalig heute', month: 'Monatliches Abo', year: 'Jährliches Abo' },
+		unit: { once: '', month: '/ Monat', year: '/ Jahr' }, unitShort: { once: '', month: '/Mt.', year: '/Jahr' },
+		part: { once: 'Einmalig', month: 'erster Monat', year: 'erstes Jahr' },
+		then: 'Danach', noThen: 'Danach fallen keine weiteren Kosten an.',
+		domains: (v: string) => `Domains (${v} / Jahr) verlängern wir nie ungefragt.`,
+		brought: 'Deine eigene Domain'
+	},
+	bar: {
+		label: 'Deine Auswahl', own: 'Eigener Neo', ownHint: 'Box hinzufügen', mailIn: 'Dein Gerät', mailInHint: 'wird eingesendet', change: 'Box ändern', removeBox: 'Box entfernen',
+		noDomain: 'Keine Domain', domain: 'Domain', nothing: 'Noch nichts gewählt', nothingHint: 'Wähle zuerst eine Box, einen Dienst oder eine Domain.', checkout: 'Zur Kasse', chosen: 'gewählt',
+		s: { streamproxy: 'Proxy', llm: 'KI', vpn: 'AirVPN', backup: 'Backup', mail: 'Mail' },
+		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Eigene Disk' }
 	},
 	sandbox: 'DEV / SANDBOX MODE — Stripe-Testkarte 4242 4242 4242 4242 · Alle Anbieter sind simuliert, es wird nichts gekauft',
 	nav: { hardware: 'Hardware', flash: 'Gerät einsenden', club: 'Club-Dienste', credits: 'Wer was macht', account: 'Konto', cart: 'Warenkorb', menu: 'Menü', other: 'English' },
@@ -76,9 +93,9 @@ const de = {
 			minipc: 'Ein Beispiel für den Compact x86 Mini-PC: Intel NUC8. Dein Modell kann anders aussehen.'
 		} as Record<HardwareId, string>,
 		neoTitle: 'Neo ist schon drauf', neo: 'Einstecken, im Browser öffnen, Apps einschalten. Mehr ist es nicht.',
-		base: 'Box', storage: 'Speicher', mount: 'Aufstellung', services: 'Dienste gleich mitbestellen', servicesHint: 'Freiwillig. Du kannst sie auch später dazubuchen.',
-		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', noService: 'Keine', adapter: 'Beim ZimaBoard und beim ZimaBlade steckt die NVMe-SSD auf einer PCIe-Karte. Die Karte ist im Preis inbegriffen.',
-		note: 'Garantie: 2 Jahre auf neue Hardware.', recurring: 'Danach wiederkehrend'
+		base: 'Box', storage: 'Speicher', next: 'Weiter: Dienste & Domain wählen', skip: 'Direkt zur Kasse', servicesHint: 'Dienste und Domain sind freiwillig. Du kannst sie auch später dazubuchen.',
+		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', adapter: 'Beim ZimaBoard und beim ZimaBlade steckt die NVMe-SSD auf einer PCIe-Karte. Die Karte ist im Preis inbegriffen.',
+		note: 'Garantie: 2 Jahre auf neue Hardware.'
 	},
 	flash: {
 		title: 'Schick uns dein Gerät', lead: 'Wir installieren Neo auf deinem Mini-PC, verbinden ihn mit dem Club, testen ihn und schicken ihn versichert zurück.',
@@ -106,7 +123,7 @@ const de = {
 			{ t: 'AirVPN', d: 'Schickt die Apps, die du auswählst, über einen VPN-Server ins Internet.' },
 			{ t: 'Backup', d: 'Geht verschlüsselt aus dem Haus. Von aussen kommt auf diesem Weg niemand herein.' }
 		], accessCaption: 'Die Zugangskarte in Neo: links das Internet und dein Heimnetz, in der Mitte die Firewall, rechts deine Apps.',
-		choose: 'Dienste auswählen', none: 'Brauche ich nicht',
+		choose: 'Dienste auswählen', none: 'Brauche ich nicht', addBox: 'Box dazu bestellen', changeBox: 'Box ändern', usesDomain: 'Läuft unter', needsDomain: 'Dafür brauchst du eine Domain.', pickDomain: 'Domain wählen',
 		s: {
 			streamproxy: { t: 'Streamproxy', d: 'Deine Apps sind von überall erreichbar, unter deiner eigenen Domain. Deine Box baut den Tunnel selbst auf, am Router musst du nichts ändern.', f: 'Entspricht CHF 2.50 pro Monat. Braucht eine Domain.' },
 			llm: { t: 'KI-Guthaben für Hermes', d: 'Guthaben für den KI-Assistenten auf deiner Box. Ist das Monatsbudget aufgebraucht, macht er Pause. Eine Nachrechnung gibt es nicht.', f: 'Von CHF 5.00 gehen CHF 3.80 an OpenRouter. Der Rest deckt Zahlungsgebühren und Betrieb. Du kannst jederzeit CHF 5.00 oder CHF 10.00 nachladen.' },
@@ -115,9 +132,11 @@ const de = {
 			mail: { t: 'Managed Mail', d: 'Ein Postfach mit deiner Domain. Der Mail-Anbieter filtert Spam und sorgt dafür, dass deine Mails ankommen. Das Webmail SnappyMail läuft auf deiner Box.', f: 'Braucht eine Domain. MX, SPF, DKIM und DMARC tragen wir ein.' }
 		},
 		planLabel: { 'streamproxy-year': 'Jahresabo', 'llm-month': 'Monatlich', 'vpn-year': 'Jahresabo, empfohlen', 'vpn-month': 'Monatlich kündbar', 'backup-250': '250 GB', 'backup-1000': '1 TB', 'backup-2000': '2 TB', 'mail-month': 'Monatlich kündbar', 'mail-year': 'Jahresabo' } as Record<string, string>,
-		domTitle: 'Domain suchen', domLead: 'Gib einen Namen ein, zum Beispiel deinen Familiennamen. Oder gleich eine ganze Domain wie myfamily.io.', domPlaceholder: 'familie-muster', domSearch: 'Suchen', domBusy: 'Wird gesucht …',
+		domTitle: 'Domain', domIntro: 'Deine Adresse im Internet. Streamproxy und Managed Mail brauchen eine.', domNew: 'Neue Domain registrieren', domOwn: 'Ich habe bereits eine Domain',
+		domLead: 'Gib einen Namen ein, zum Beispiel deinen Familiennamen. Oder gleich eine ganze Domain wie myfamily.io.', domLabel: 'Gewünschter Name', domPlaceholder: 'familie-muster', domTlds: 'Endung zuerst zeigen', domMore: (n: number) => `Alle ${n} Endungen anzeigen`, domChosen: 'Gewählte Domains', domFull: (n: number) => `Mehr als ${n} Domains gehen nicht in eine Bestellung.`,
+		ownLead: 'Du behältst deine Domain bei deinem Anbieter. Nach der Bestellung siehst du im Konto, welche DNS-Einträge du dort hinzufügst.', ownLabel: 'Deine Domain', ownPlaceholder: 'meinefamilie.ch', ownSet: 'Übernehmen', ownBad: 'Das ist keine gültige Domain. Beispiel: meinefamilie.ch', ownTag: 'bringst du mit', newTag: 'wird registriert', domSearch: 'Suchen', domBusy: 'Wird gesucht …',
 		free: 'Frei', taken: 'Vergeben', unknown: 'Wird vor der Registrierung geprüft', add: 'Hinzufügen', noPrice: 'Diese Endung bieten wir nicht an', domBad: 'Bitte nur Buchstaben, Ziffern und Bindestriche verwenden.', domFail: 'Die Suche hat nicht geklappt. Versuch es in einer Minute nochmals.',
-		domIncl: 'Preis für ein Jahr, inklusive DNS-Einträgen und Einrichtung auf deiner Box. Wir erinnern dich 30 Tage vor Ablauf und verlängern nie ungefragt.', summary: 'Deine Auswahl', nothing: 'Noch nichts gewählt.', live: 'Verfügbarkeit laut Registry (RDAP).', mock: 'Sandbox: erfundene Ergebnisse.'
+		domIncl: 'Preis pro Jahr, inklusive DNS-Einträgen und Einrichtung auf deiner Box. Wir erinnern dich 30 Tage vor Ablauf und verlängern nie ungefragt.', summary: 'Deine Auswahl', nothing: 'Noch nichts gewählt.', live: 'Verfügbarkeit laut Registry (RDAP).', mock: 'Sandbox: erfundene Ergebnisse.'
 	},
 	credits: {
 		title: 'Wer was macht', lead: 'Heimcloud baut auf der Arbeit vieler anderer auf. Hier stehen alle Projekte und Partner, mit Lizenz und Link.',
@@ -126,7 +145,7 @@ const de = {
 		marks: 'Alle Namen und Marken gehören ihren Inhabern. Ihre Nennung bedeutet keine Partnerschaft oder Empfehlung durch diese Firmen und Projekte.', font: 'Schriften'
 	},
 	checkout: {
-		title: 'Kasse', empty: 'Dein Warenkorb ist leer.', emptyCta: 'Hardware ansehen', emptyCta2: 'Club-Dienste ansehen', item: 'Artikel', price: 'Preis', then: 'Danach', firstYear: '1. Jahr',
+		title: 'Kasse', empty: 'Dein Warenkorb ist leer.', emptyCta: 'Hardware ansehen', emptyCta2: 'Club-Dienste ansehen', item: 'Artikel', editBox: 'Box ändern', addBox: 'Box hinzufügen', editClub: 'Dienste und Domain ändern', mixed: 'Stripe führt Monats- und Jahresabos getrennt. Darum steht das erste Jahr bei Stripe als einmaliger Posten. In 12 Monaten verlängert sich das Jahresabo zum gleichen Preis.',
 		you: 'Deine Angaben', emailHint: 'An diese Adresse gehen Bestätigung und Anmeldelink.', addressHint: 'Die Lieferadresse gibst du im nächsten Schritt bei Stripe ein.',
 		agree: 'Ich akzeptiere die AGB und die Datenschutzerklärung.', agreeLink: 'AGB und Datenschutz lesen', pay: 'Mit Stripe bezahlen', paying: 'Stripe wird geöffnet …', simulate: 'Zahlung simulieren (Sandbox)', methods: 'TWINT, Karte, Apple Pay oder Google Pay. Welche Zahlungsarten erscheinen, hängt vom Warenkorb und deinem Gerät ab.',
 		recur: (m: string, y: string) => `Nach der ersten Zahlung: ${[m && `${m} pro Monat`, y && `${y} pro Jahr`].filter(Boolean).join(' und ')}, bis du kündigst.`,
@@ -163,6 +182,22 @@ const en: Dict = {
 	common: {
 		perMonth: 'per month', perYear: 'per year', month: '/ month', year: '/ year', once: 'one-time', total: 'Total', today: 'Due today', remove: 'Remove', continue: 'Go to checkout', added: 'In your cart',
 		copy: 'Copy', copied: 'Copied', status: 'Status', from: 'from', date: 'Date', email: 'Email address', name: 'Name', save: 'Save', print: 'Print', free: 'no extra cost', yes: 'Yes', no: 'No', skip: 'Skip to content'
+	},
+	cad: {
+		tag: { once: 'One-time', month: 'Monthly', year: 'Yearly' },
+		short: { month: 'mo', year: 'yr' },
+		title: { once: 'One-time today', month: 'Monthly subscription', year: 'Yearly subscription' },
+		unit: { once: '', month: '/ month', year: '/ year' }, unitShort: { once: '', month: '/mo', year: '/yr' },
+		part: { once: 'One-time', month: 'first month', year: 'first year' },
+		then: 'After that', noThen: 'There are no further costs after that.',
+		domains: (v: string) => `We never renew domains (${v} / year) without asking.`,
+		brought: 'Your own domain'
+	},
+	bar: {
+		label: 'Your selection', own: 'Own Neo', ownHint: 'Add a box', mailIn: 'Your device', mailInHint: 'you send it in', change: 'Change the box', removeBox: 'Remove the box',
+		noDomain: 'No domain', domain: 'Domain', nothing: 'Nothing chosen yet', nothingHint: 'Choose a box, a service or a domain first.', checkout: 'Checkout', chosen: 'chosen',
+		s: { streamproxy: 'Proxy', llm: 'AI', vpn: 'AirVPN', backup: 'Backup', mail: 'Mail' },
+		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Own drive' }
 	},
 	sandbox: 'DEV / SANDBOX MODE — Stripe test card 4242 4242 4242 4242 · All providers are simulated, nothing is bought',
 	nav: { hardware: 'Hardware', flash: 'Send us your device', club: 'Club services', credits: 'Who does what', account: 'Account', cart: 'Cart', menu: 'Menu', other: 'Deutsch' },
@@ -235,9 +270,9 @@ const en: Dict = {
 			minipc: 'An example of the Compact x86 Mini-PC: an Intel NUC8. Your model may look different.'
 		},
 		neoTitle: 'Neo is already on it', neo: 'Plug it in, open it in your browser, turn on your apps. That is all.',
-		base: 'Box', storage: 'Storage', mount: 'Placement', services: 'Add services now', servicesHint: 'Optional. You can also add them later.',
-		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', noService: 'None', adapter: 'On the ZimaBoard and the ZimaBlade, the NVMe drive sits on a PCIe card. The card is included in the price.',
-		note: 'Warranty: 2 years on new hardware.', recurring: 'Recurring after that'
+		base: 'Box', storage: 'Storage', next: 'Next: Add club services & domain', skip: 'Skip to checkout', servicesHint: 'Services and domain are optional. You can also add them later.',
+		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', adapter: 'On the ZimaBoard and the ZimaBlade, the NVMe drive sits on a PCIe card. The card is included in the price.',
+		note: 'Warranty: 2 years on new hardware.'
 	},
 	flash: {
 		title: 'Send us your device', lead: 'We install Neo on your mini PC, connect it to the club, test it and return it insured.',
@@ -265,7 +300,7 @@ const en: Dict = {
 			{ t: 'AirVPN', d: 'Sends the apps you choose to the internet through a VPN server.' },
 			{ t: 'Backup', d: 'Leaves your home encrypted. Nobody can get in this way.' }
 		], accessCaption: 'The access map in Neo: the internet and your home network on the left, the firewall in the middle, your apps on the right.',
-		choose: 'Choose services', none: 'I do not need this',
+		choose: 'Choose services', none: 'I do not need this', addBox: 'Add a box to the order', changeBox: 'Change the box', usesDomain: 'Runs on', needsDomain: 'You need a domain for this.', pickDomain: 'Choose a domain',
 		s: {
 			streamproxy: { t: 'Streamproxy', d: 'Reach your apps from anywhere, on your own domain. Your box opens the tunnel itself, so you change nothing on your router.', f: 'Works out at CHF 2.50 per month. Needs a domain.' },
 			llm: { t: 'AI credit for Hermes', d: 'Credit for the AI assistant on your box. When the monthly budget is used up, it takes a break. You never get a surprise bill.', f: 'Of CHF 5.00, CHF 3.80 goes to OpenRouter. The rest covers payment fees and running costs. You can top up CHF 5.00 or CHF 10.00 at any time.' },
@@ -274,9 +309,11 @@ const en: Dict = {
 			mail: { t: 'Managed mail', d: 'A mailbox on your domain. The mail provider filters spam and makes sure your mail arrives. The webmail SnappyMail runs on your box.', f: 'Needs a domain. We set up MX, SPF, DKIM and DMARC.' }
 		},
 		planLabel: { 'streamproxy-year': 'Yearly', 'llm-month': 'Monthly', 'vpn-year': 'Yearly, recommended', 'vpn-month': 'Cancel any month', 'backup-250': '250 GB', 'backup-1000': '1 TB', 'backup-2000': '2 TB', 'mail-month': 'Cancel any month', 'mail-year': 'Yearly' },
-		domTitle: 'Find a domain', domLead: 'Enter a name, for example your family name. Or a full domain such as myfamily.io.', domPlaceholder: 'smith-family', domSearch: 'Search', domBusy: 'Searching …',
+		domTitle: 'Domain', domIntro: 'Your address on the internet. Streamproxy and managed mail need one.', domNew: 'Register a new domain', domOwn: 'I already own a domain',
+		domLead: 'Enter a name, for example your family name. Or a full domain such as myfamily.io.', domLabel: 'The name you want', domPlaceholder: 'smith-family', domTlds: 'Show this ending first', domMore: (n: number) => `Show all ${n} endings`, domChosen: 'Chosen domains', domFull: (n: number) => `One order can hold up to ${n} domains.`,
+		ownLead: 'You keep your domain with your provider. After the order, your account shows which DNS records to add there.', ownLabel: 'Your domain', ownPlaceholder: 'myfamily.ch', ownSet: 'Use this domain', ownBad: 'This is not a valid domain. Example: myfamily.ch', ownTag: 'you bring it', newTag: 'we register it', domSearch: 'Search', domBusy: 'Searching …',
 		free: 'Available', taken: 'Taken', unknown: 'Checked before we register it', add: 'Add', noPrice: 'We do not offer this ending', domBad: 'Please use only letters, digits and hyphens.', domFail: 'The search did not work. Try again in a minute.',
-		domIncl: 'Price for one year, including DNS records and setup on your box. We remind you 30 days before it expires and never renew without asking.', summary: 'Your selection', nothing: 'Nothing chosen yet.', live: 'Availability from the registry (RDAP).', mock: 'Sandbox: invented results.'
+		domIncl: 'Price per year, including DNS records and setup on your box. We remind you 30 days before it expires and never renew without asking.', summary: 'Your selection', nothing: 'Nothing chosen yet.', live: 'Availability from the registry (RDAP).', mock: 'Sandbox: invented results.'
 	},
 	credits: {
 		title: 'Who does what', lead: 'Heimcloud builds on the work of many others. Here are all the projects and partners, with licence and link.',
@@ -285,7 +322,7 @@ const en: Dict = {
 		marks: 'All names and marks belong to their owners. Naming them does not mean that these companies and projects are partners of Heimcloud or endorse it.', font: 'Typefaces'
 	},
 	checkout: {
-		title: 'Checkout', empty: 'Your cart is empty.', emptyCta: 'See the hardware', emptyCta2: 'See the club services', item: 'Item', price: 'Price', then: 'After that', firstYear: 'first year',
+		title: 'Checkout', empty: 'Your cart is empty.', emptyCta: 'See the hardware', emptyCta2: 'See the club services', item: 'Item', editBox: 'Change the box', addBox: 'Add a box', editClub: 'Change services and domain', mixed: 'Stripe keeps monthly and yearly subscriptions apart. That is why Stripe lists the first year as a one-time item. In 12 months the yearly subscription renews at the same price.',
 		you: 'Your details', emailHint: 'The confirmation and your sign-in link go to this address.', addressHint: 'You enter the delivery address with Stripe in the next step.',
 		agree: 'I accept the terms and the privacy policy.', agreeLink: 'Read the terms and privacy policy', pay: 'Pay with Stripe', paying: 'Opening Stripe …', simulate: 'Simulate payment (sandbox)', methods: 'TWINT, card, Apple Pay or Google Pay. Which methods appear depends on your cart and device.',
 		recur: (m: string, y: string) => `After the first payment: ${[m && `${m} per month`, y && `${y} per year`].filter(Boolean).join(' and ')}, until you cancel.`,

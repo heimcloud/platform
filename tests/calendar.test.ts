@@ -43,7 +43,7 @@ test('reads repeats, exceptions, all-day events and time zones', () => {
 	]);
 });
 test('a kit gets three jobs in order; a mail-in parcel gets two once it arrives', async () => {
-	const kit = await createOrder({ hardware: { base: 'minipc', storage: 'own', mount: 'desk' } }, { email: 'a@example.org', name: '', lang: 'de' });
+	const kit = await createOrder({ hardware: { base: 'minipc', storage: 'own' } }, { email: 'a@example.org', name: '', lang: 'de' });
 	await simulatePayment(kit.order);
 	const events = () => all<{ title: string; starts_at: string; ends_at: string; order_id: string }>('SELECT * FROM calendar_events ORDER BY starts_at');
 	expect(events().map((e) => e.title.split(' · ')[0])).toEqual(['Order parts', 'Assemble / Flash / QA', 'Pack & Post']);
