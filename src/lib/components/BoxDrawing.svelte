@@ -4,7 +4,7 @@
 	const t = $derived(
 		lang === 'de'
 			? { label: 'Schema einer Heimcloud-Box mit Anschlüssen', disk: 'SSD oder HDD', net: 'Ethernet zum Router', power: 'Netzteil', os: 'Neo auf NixOS', fan: 'ohne Lüfter' }
-			: { label: 'Schematic of a Heimcloud box and its connectors', disk: 'SSD or HDD', net: 'Ethernet to your router', power: 'Power supply', os: 'Neo on NixOS', fan: 'no fan' }
+			: { label: 'Schematic of a Heimcloud box and its connectors', disk: 'SSD or HDD', net: 'Ethernet to router', power: 'Power supply', os: 'Neo on NixOS', fan: 'no fan' }
 	);
 </script>
 
@@ -32,7 +32,7 @@
 	<g fill="#111316" stroke="none" font-family="var(--mono)" font-size="14">
 		<text x="270" y="50">{t.os}</text><text x="270" y="68" fill="#555b64">{t.fan}</text>
 		<text x="436" y="352" text-anchor="end">{t.disk}</text>
-		<text x="20" y="414">{t.net}</text><text x="190" y="440">{t.power}</text>
+		<text x="12" y="414">{t.net}</text><text x="190" y="440">{t.power}</text>
 	</g>
 	<path d="M214 392 V424" stroke-width="1" stroke="#555b64" /><path d="M60 392 V400" stroke-width="1" stroke="#555b64" />
 </svg>

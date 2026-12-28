@@ -1,5 +1,7 @@
 <script lang="ts">
+	import Credit from '#lib/components/Credit.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Shot from '#lib/components/Shot.svelte';
 	import { FLASH_PRICE } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
@@ -12,6 +14,11 @@
 
 <svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
 <div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p></div>
+
+<div class="wrap figures">
+	<Shot shot="minipc" lang={data.lang} eager>{t.photo} <Credit photo="minipc" lang={data.lang} /></Shot>
+	<Shot shot="versioning" lang={data.lang} eager>{t.neo}</Shot>
+</div>
 
 <form method="POST" class="wrap cols">
 	<div>

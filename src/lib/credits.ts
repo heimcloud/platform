@@ -71,3 +71,20 @@ export const PARTNERS: Partner[] = [
 		does: { de: 'Schweizer Zahlungs-App.', en: 'Swiss payment app.' },
 		we: { de: 'Wir bieten sie über Stripe an.', en: 'We offer it through Stripe.' } }
 ];
+
+export interface Asset { name: Text; url: string; author: string; licence: string; licenceUrl: string; use: Text }
+const CC = { licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' };
+/** Photos need their author next to the picture too: see Credit.svelte. */
+export const PHOTOS = {
+	minipc: { name: { de: 'Mini-PC «Intel NUC8»', en: 'Mini PC “Intel NUC8”' }, url: 'https://commons.wikimedia.org/wiki/File:Intel_NUC8.jpg', author: 'Laserlicht', ...CC,
+		use: { de: 'Wikimedia Commons. Verkleinert.', en: 'Wikimedia Commons. Reduced in size.' } },
+	alps: { name: { de: 'Zürichsee «Alps from Zurich»', en: 'Lake Zurich “Alps from Zurich”' }, url: 'https://commons.wikimedia.org/wiki/File:Alps_from_zurich.jpg', author: 'Matias Senger (Yabqnoc6fty)', ...CC,
+		use: { de: 'Wikimedia Commons. Verkleinert und als Ausschnitt gezeigt.', en: 'Wikimedia Commons. Reduced in size and shown cropped.' } }
+} satisfies Record<string, Asset>;
+export type PhotoId = keyof typeof PHOTOS;
+export const ASSETS: Asset[] = [
+	{ name: { de: 'Bildschirmfotos von Neo', en: 'Screenshots of Neo' }, url: 'https://github.com/madebydamo/neo/tree/master/docs/images', author: 'madebydamo/neo', licence: 'MIT', licenceUrl: 'https://github.com/madebydamo/neo/blob/master/LICENSE',
+		use: { de: 'Unverändert aus der Dokumentation von Neo.', en: 'Unchanged, from the Neo documentation.' } },
+	PHOTOS.minipc,
+	PHOTOS.alps
+];

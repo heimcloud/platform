@@ -1,5 +1,7 @@
 <script lang="ts">
+	import Credit from '#lib/components/Credit.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Shot from '#lib/components/Shot.svelte';
 	import Summary from '#lib/components/Summary.svelte';
 	import { MAX_DOMAINS, emptyCart, priceCart } from '#lib/cart.ts';
 	import { PLANS, SERVICE_ORDER, plan, type PlanId, type ServiceId } from '#lib/catalog.ts';
@@ -40,7 +42,19 @@
 </script>
 
 <svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
-<div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p></div>
+<div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p><p><a class="btn quiet" href="#club">{t.choose}</a></p></div>
+
+<section class="fit" aria-labelledby="fit">
+	<img class="lake" src="/images/photos/swiss-alps.jpg" alt="" width="1920" height="1083" decoding="async" />
+	<div class="wrap inner">
+		<Shot shot="access" {lang} eager>{t.accessCaption}</Shot>
+		<div>
+			<p class="small muted by">{c.home.vereinPhoto} <Credit photo="alps" {lang} /></p>
+			<h2 id="fit">{t.accessTitle}</h2>
+			<dl>{#each t.access as a (a.t)}<div><dt>{a.t}</dt><dd>{a.d}</dd></div>{/each}</dl>
+		</div>
+	</div>
+</section>
 
 <div class="wrap cols">
 	<form method="POST" id="club" class="services">
@@ -103,6 +117,17 @@
 </div>
 
 <style>
+	.fit { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
+	.lake { display: block; width: 100%; height: clamp(11rem, 22vw, 19rem); object-fit: cover; object-position: 50% 56%; }
+	.inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+	/* The screenshot stands in front of the lake. */
+	.inner > :global(figure) { margin-top: clamp(-7rem, -8vw, -3rem); position: relative; }
+	.by { margin-top: 0.75rem; }
+	.inner h2 { margin-top: 1.75rem; font-size: 1.5rem; }
+	dl { margin: 1.25rem 0 0; }
+	dl div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.5; }
+	dt { font-weight: 600; }
+	dd { margin: 0; color: var(--graphite); }
 	.cols { display: grid; grid-template-columns: minmax(0, 8fr) minmax(17rem, 4fr); grid-template-areas: 'services aside' 'domains aside'; grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 5vw, 4.5rem); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 	.services { grid-area: services; }
 	.domains { grid-area: domains; border-top: 1px solid var(--ink); padding-top: 2.25rem; display: grid; gap: 1.125rem; align-content: start; }
@@ -124,5 +149,6 @@
 	aside { grid-area: aside; position: sticky; top: 1.5rem; align-self: start; display: grid; gap: 1rem; }
 	aside h2 { font-size: 1.25rem; }
 	@media (max-width: 64rem) { .cols { grid-template-columns: 1fr; grid-template-areas: 'services' 'domains' 'aside'; grid-template-rows: none; } aside { position: static; margin-top: 2.5rem; } }
+	@media (max-width: 60rem) { .inner { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 45rem) { fieldset { grid-template-columns: 1fr; } .results li { grid-template-columns: 1fr auto; } .buy { grid-column: 1 / -1; justify-content: space-between; } }
 </style>

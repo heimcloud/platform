@@ -19,6 +19,19 @@ const de = {
 			{ href: '/flash-service', t: 'Dein Gerät einsenden', d: 'Du hast schon einen passenden Mini-PC. Schick ihn uns, wir installieren Neo und senden ihn versichert zurück.', p: 'CHF 89.00' },
 			{ href: '/club', t: 'Nur die Dienste nutzen', d: 'Dein Neo läuft schon. Füge öffentlichen Zugang, Backups, Mail oder KI-Guthaben hinzu, jeden Dienst einzeln.', p: 'ab CHF 30.00 / Jahr' }
 		],
+		shot: 'Die echte Oberfläche von Neo, am Computer und auf dem Handy.',
+		appsTitle: 'Was auf deiner Box läuft',
+		appsLead: 'Eine Auswahl der Apps in Neo. Du schaltest ein, was du brauchst. Den Rest lässt du aus.',
+		neoTitle: 'So bedienst du sie',
+		neoLead: 'Neo ist Open Source und läuft im Browser. Die Bilder zeigen das echte Programm.',
+		neo: {
+			app: { t: 'Apps mit einem Schalter', d: 'Fotos, Passwörter, Kalender, KI: Du legst den Schalter um und klickst auf Activate. Neo installiert die App und hält sie aktuell.' },
+			versioning: { t: 'Zurück zur letzten Version', d: 'Jede Änderung ist eine Version. Geht nach einem Update etwas nicht mehr, kehrst du zur vorherigen zurück.' },
+			access: { t: 'Sehen, wer hineinkommt', d: 'Eine Karte zeigt, was nur zuhause erreichbar ist, was im Internet steht und wo zuerst eine Anmeldung kommt.' }
+		},
+		vereinTitle: 'Ein Verein aus der Schweiz',
+		verein: 'Heimcloud ist nicht gewinnorientiert. Du bekommst von uns eine Box und die Dienste, die du brauchst. Neo läuft auch ohne uns: Wenn du alles kündigst, behältst du Box, Apps und Daten.',
+		vereinPhoto: 'Zürichsee und Alpen.',
 		mapTitle: 'Was deine Box mit der Welt verbindet',
 		mapLead: 'Auf deinem Neo läuft das Plugin github:heimcloud/club. Es holt nur die Einstellungen der Dienste, die du gebucht hast. Wähle einen Dienst, um seinen Weg zu sehen.',
 		map: {
@@ -47,12 +60,14 @@ const de = {
 	},
 	hw: {
 		title: 'Heimserver zusammenstellen', lead: 'Wir bestellen die Teile, bauen die Box, installieren Neo und testen sie. Danach schicken wir sie dir per PostPac Priority.',
+		photo: 'Beispiel für den Compact x86 Mini-PC: ein Intel NUC8. Dein Modell kann anders aussehen.', neo: 'Neo ist schon installiert. Du öffnest es im Browser und wählst deine Apps.', sketch: 'ZimaBoard und ZimaBlade sind Zeichnungen, nicht massstäblich.',
 		base: 'Box', storage: 'Speicher', mount: 'Aufstellung', services: 'Dienste gleich dazu', servicesHint: 'Freiwillig. Du kannst sie auch später im Konto buchen.',
 		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', noService: 'Keine', adapter: 'NVMe steckt bei ZimaBoard und ZimaBlade auf einer PCIe-Karte. Sie ist im Preis inbegriffen.',
 		note: 'Garantie: 2 Jahre auf neue Hardware.', recurring: 'Danach wiederkehrend'
 	},
 	flash: {
 		title: 'Schick uns dein Gerät', lead: 'Wir installieren Neo auf deinem Mini-PC, melden ihn beim Club an, testen ihn und schicken ihn versichert zurück.',
+		photo: 'Das schickst du: einen x86-64-Mini-PC, hier als Beispiel ein Intel NUC8.', neo: 'Das kommt zurück: dein Gerät mit Neo. Jede Änderung wird zu einer Version, zu der du zurückkehren kannst.',
 		checkTitle: 'Passt dein Gerät?', checks: [
 			{ k: 'cpu', q: 'Der Prozessor ist x86-64', h: 'Also Intel oder AMD, kein Raspberry Pi und kein Apple-Chip.' },
 			{ k: 'ram', q: 'Mindestens 4 GB RAM', h: 'Für Fotos und Passwörter reicht das. Für viele Apps empfehlen wir 8 GB.' },
@@ -70,6 +85,12 @@ const de = {
 	},
 	club: {
 		title: 'Club-Dienste', lead: 'Für jedes Neo, egal ob von uns oder selbst gebaut. Jeder Dienst lässt sich einzeln buchen und einzeln kündigen.',
+		accessTitle: 'So passen die Dienste in dein Neo', access: [
+			{ t: 'Streamproxy', d: 'Bringt Besucher aus dem Internet zur Tür «Web». Welche App offen ist und welche eine Anmeldung verlangt, bestimmst du in Neo.' },
+			{ t: 'Domain', d: 'Gibt deiner Box und jeder App eine eigene Adresse.' },
+			{ t: 'AirVPN', d: 'Schickt die Apps, die du auswählst, über einen VPN-Server ins Internet.' },
+			{ t: 'Backup', d: 'Geht nur hinaus, verschlüsselt. Dafür öffnet sich keine Tür.' }
+		], accessCaption: 'Die Zugangskarte in Neo: links das Internet und dein Heimnetz, in der Mitte die Firewall, rechts deine Apps.',
 		choose: 'Dienste wählen', none: 'Nicht buchen',
 		s: {
 			streamproxy: { t: 'Streamproxy', d: 'Deine Apps sind unter deiner Domain von überall erreichbar. Deine Box baut den Tunnel selbst auf, am Router musst du nichts ändern.', f: 'Entspricht CHF 2.50 pro Monat. Braucht eine Domain.' },
@@ -85,7 +106,7 @@ const de = {
 	},
 	credits: {
 		title: 'Wer was baut', lead: 'Heimcloud setzt fertige Teile zusammen. Das meiste davon haben andere geschrieben oder betreiben andere. Hier stehen alle, mit Lizenz und Link.',
-		projects: 'Open-Source-Projekte', partners: 'Firmen, deren Dienste wir einkaufen', does: 'Was es macht', we: 'Was Heimcloud damit macht', licence: 'Lizenz', terms: 'Geschäftsbedingungen', name: 'Projekt', partner: 'Partner',
+		projects: 'Open-Source-Projekte', apps: 'Apps in Neo, die wir auf der Startseite zeigen', assets: 'Fotos und Bilder', asset: 'Bild', author: 'Urheber', icons: 'Die App-Symbole stammen aus den oben genannten Projekten und sind in Neo enthalten. Die Zeichnungen der Boxen sind von uns.', use: 'Verwendung', partners: 'Firmen, deren Dienste wir einkaufen', does: 'Was es macht', we: 'Was Heimcloud damit macht', licence: 'Lizenz', terms: 'Geschäftsbedingungen', name: 'Projekt', partner: 'Partner',
 		ours: 'Von uns selbst geschrieben', oursText: 'Diese Website mit Shop, Mitgliederbereich, Buchhaltung und LLM-Zähler sowie das Neo-Plugin heimcloud/club. Neo selbst ist ein eigenes Projekt von madebydamo.',
 		marks: 'Alle Namen und Marken gehören ihren Inhabern. Ihre Nennung bedeutet keine Partnerschaft oder Empfehlung durch diese Firmen und Projekte.', font: 'Schriften'
 	},
@@ -142,6 +163,19 @@ const en: Dict = {
 			{ href: '/flash-service', t: 'Send us your hardware', d: 'You already have a suitable mini PC. Send it to us, we install Neo and return it insured.', p: 'CHF 89.00' },
 			{ href: '/club', t: 'Join the club', d: 'Your Neo is already running. Add public access, backups, mail or AI credit, each service on its own.', p: 'from CHF 30.00 / year' }
 		],
+		shot: 'The real Neo interface, on desktop and phone.',
+		appsTitle: 'What runs on your box',
+		appsLead: 'A selection of the apps in Neo. You turn on what you need and leave the rest off.',
+		neoTitle: 'How you run it',
+		neoLead: 'Neo is open source and runs in your browser. The pictures show the real program.',
+		neo: {
+			app: { t: 'Apps with a switch', d: 'Photos, passwords, calendars, AI: you turn the switch on and click Activate. Neo installs the app and keeps it up to date.' },
+			versioning: { t: 'Back to the last version', d: 'Every change is a version. If something stops working after an update, you go back to the one before.' },
+			access: { t: 'See who gets in', d: 'A map shows what can only be reached at home, what is on the internet, and where a login comes first.' }
+		},
+		vereinTitle: 'A Verein from Switzerland',
+		verein: 'Heimcloud is not for profit. You get a box from us, and the services you need. Neo also runs without us: if you cancel everything, you keep the box, the apps and your data.',
+		vereinPhoto: 'Lake Zurich and the Alps.',
 		mapTitle: 'What connects your box to the world',
 		mapLead: 'Your Neo runs the plugin github:heimcloud/club. It fetches only the settings of the services you booked. Choose a service to see the way it takes.',
 		map: {
@@ -170,12 +204,14 @@ const en: Dict = {
 	},
 	hw: {
 		title: 'Put together your home server', lead: 'We order the parts, build the box, install Neo and test it. Then we send it to you by PostPac Priority.',
+		photo: 'An example of the Compact x86 Mini-PC: an Intel NUC8. Your model can look different.', neo: 'Comes pre-installed with Neo. You open it in your browser and choose your apps.', sketch: 'ZimaBoard and ZimaBlade are drawings, not to scale.',
 		base: 'Box', storage: 'Storage', mount: 'Placement', services: 'Add services now', servicesHint: 'Optional. You can also book them later in your account.',
 		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', noService: 'None', adapter: 'On ZimaBoard and ZimaBlade, NVMe sits on a PCIe card. It is included in the price.',
 		note: 'Warranty: 2 years on new hardware.', recurring: 'Recurring after that'
 	},
 	flash: {
 		title: 'Send us your hardware', lead: 'We install Neo on your mini PC, enrol it with the club, test it and return it insured.',
+		photo: 'What you send: an x86-64 mini PC, here an Intel NUC8 as an example.', neo: 'What comes back: your device with Neo. Every change becomes a version that you can go back to.',
 		checkTitle: 'Does your device fit?', checks: [
 			{ k: 'cpu', q: 'The processor is x86-64', h: 'That means Intel or AMD, not a Raspberry Pi or an Apple chip.' },
 			{ k: 'ram', q: 'At least 4 GB of RAM', h: 'Enough for photos and passwords. For many apps we recommend 8 GB.' },
@@ -193,6 +229,12 @@ const en: Dict = {
 	},
 	club: {
 		title: 'Club services', lead: 'For every Neo, whether from us or built by you. You can book and cancel each service on its own.',
+		accessTitle: 'How the services fit into your Neo', access: [
+			{ t: 'Streamproxy', d: 'Brings visitors from the internet to the “Web” door. You decide in Neo which app is open and which one needs a login.' },
+			{ t: 'Domain', d: 'Gives your box and each app its own address.' },
+			{ t: 'AirVPN', d: 'Sends the apps you choose to the internet through a VPN server.' },
+			{ t: 'Backup', d: 'Only goes out, encrypted. No door opens for it.' }
+		], accessCaption: 'The access map in Neo: the internet and your home network on the left, the firewall in the middle, your apps on the right.',
 		choose: 'Choose services', none: 'Do not book',
 		s: {
 			streamproxy: { t: 'Streamproxy', d: 'Your apps can be reached from anywhere under your domain. Your box opens the tunnel itself, so you change nothing on your router.', f: 'That is CHF 2.50 per month. Needs a domain.' },
@@ -208,7 +250,7 @@ const en: Dict = {
 	},
 	credits: {
 		title: 'Who builds what', lead: 'Heimcloud puts existing parts together. Most of them were written by others or are run by others. Here they all are, with licence and link.',
-		projects: 'Open-source projects', partners: 'Companies whose services we buy', does: 'What it does', we: 'What Heimcloud does with it', licence: 'Licence', terms: 'Terms', name: 'Project', partner: 'Partner',
+		projects: 'Open-source projects', apps: 'Apps in Neo that we show on the home page', assets: 'Photography and visual assets', asset: 'Picture', author: 'Author', icons: 'The app icons come from the projects listed above and are included in Neo. We made the drawings of the boxes.', use: 'Use', partners: 'Companies whose services we buy', does: 'What it does', we: 'What Heimcloud does with it', licence: 'Licence', terms: 'Terms', name: 'Project', partner: 'Partner',
 		ours: 'Written by us', oursText: 'This website with its shop, member area, bookkeeping and LLM meter, and the Neo plugin heimcloud/club. Neo itself is a separate project by madebydamo.',
 		marks: 'All names and marks belong to their owners. Naming them does not mean that these companies and projects are partners of Heimcloud or endorse it.', font: 'Typefaces'
 	},

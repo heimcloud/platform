@@ -1,4 +1,7 @@
 <script lang="ts">
+	import BoxSketch from '#lib/components/BoxSketch.svelte';
+	import Credit from '#lib/components/Credit.svelte';
+	import Shot from '#lib/components/Shot.svelte';
 	import Summary from '#lib/components/Summary.svelte';
 	import { priceCart, emptyCart } from '#lib/cart.ts';
 	import { HARDWARE, MOUNTS, PLANS, SERVICE_ORDER, STORAGE, plan, type HardwareId, type MountId, type PlanId, type ServiceId, type StorageId } from '#lib/catalog.ts';
@@ -24,15 +27,21 @@
 <svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
 <div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p></div>
 
+<div class="wrap figures">
+	<Shot shot="minipc" {lang} eager>{t.photo} <Credit photo="minipc" {lang} /></Shot>
+	<Shot shot="services" {lang} eager>{t.neo}</Shot>
+</div>
+
 <form method="POST" class="wrap config">
 	<div class="steps">
 		<fieldset>
 			<legend>{t.base}</legend>
 			<div class="choices">
 				{#each Object.entries(HARDWARE) as [id, h] (id)}
-					<label class="choice"><input type="radio" name="base" value={id} bind:group={base} /><span><strong>{h.name[lang]}</strong><p>{h.fit[lang]}</p><span class="specs mono">{h.specs.join(' · ')}</span></span><span class="num">{chf(h.price)}</span></label>
+					<label class="choice box"><input type="radio" name="base" value={id} bind:group={base} /><span class="thumb">{#if id === 'minipc'}<img src="/images/photos/minipc.jpg" alt="" width="1920" height="1266" />{:else}<BoxSketch board={id as 'zimaboard' | 'zimablade'} />{/if}</span><span><strong>{h.name[lang]}</strong><p>{h.fit[lang]}</p><span class="specs mono">{h.specs.join(' · ')}</span></span><span class="num">{chf(h.price)}</span></label>
 				{/each}
 			</div>
+			<p class="small muted gap">{t.sketch}</p>
 		</fieldset>
 		<fieldset>
 			<legend>{t.storage}</legend>
@@ -82,6 +91,9 @@
 </form>
 
 <style>
+	.box { grid-template-columns: auto 9rem 1fr auto; column-gap: 1.25rem; }
+	.thumb { display: grid; grid-template: 100% / 100%; height: 7rem; padding: 0.625rem; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+	.thumb img { width: auto; max-width: 100%; height: 100%; margin: auto; object-fit: contain; mask: linear-gradient(to left, transparent, #000 5%); }
 	.config { display: grid; grid-template-columns: minmax(0, 8fr) minmax(18rem, 4fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; padding-bottom: clamp(3.5rem, 8vw, 6rem); }
 	.steps { display: grid; gap: 3rem; }
 	legend { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 1rem; }
@@ -94,5 +106,5 @@
 	aside { position: sticky; top: 1.5rem; display: grid; gap: 1rem; }
 	aside h2 { font-size: 1.25rem; }
 	@media (max-width: 60rem) { .config { grid-template-columns: 1fr; } aside { position: static; } }
-	@media (max-width: 45rem) { .two { grid-template-columns: 1fr; } .extras li { grid-template-columns: 1fr; gap: 0.5rem; padding: 0.9rem 0; } .extras .num { text-align: left; } }
+	@media (max-width: 45rem) { .box { grid-template-columns: auto 1fr auto; } .thumb { grid-area: 2 / 2 / auto / -1; height: 8.5rem; margin-top: 0.5rem; } .two { grid-template-columns: 1fr; } .extras li { grid-template-columns: 1fr; gap: 0.5rem; padding: 0.9rem 0; } .extras .num { text-align: left; } }
 </style>
