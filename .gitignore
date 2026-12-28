@@ -1,0 +1,8 @@
+result
+result-*
+node_modules/
+build/
+.svelte-kit/
+.data/
+*.sqlite*
+.direnv/
