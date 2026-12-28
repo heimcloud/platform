@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Credit from '#lib/components/Credit.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Reasons from '#lib/components/Reasons.svelte';
 	import Shot from '#lib/components/Shot.svelte';
 	import Summary from '#lib/components/Summary.svelte';
 	import { MAX_DOMAINS, emptyCart, priceCart } from '#lib/cart.ts';
@@ -42,7 +43,7 @@
 </script>
 
 <svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
-<div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p><p><a class="btn quiet" href="#club">{t.choose}</a></p></div>
+<div class="wrap page-head head"><img src="/images/heimcloud-logo.svg" alt="" width="128" height="128" /><div><h1>{t.title}</h1><p class="lead">{t.lead}</p><p class="row"><a class="btn quiet" href="#club">{t.choose}</a><a href="#verein">{c.home.whyMore}</a></p></div></div>
 
 <section class="fit" aria-labelledby="fit">
 	<img class="lake" src="/images/photos/swiss-alps.jpg" alt="" width="1920" height="1083" decoding="async" />
@@ -116,7 +117,23 @@
 	</aside>
 </div>
 
+<section class="why" id="verein" aria-labelledby="why">
+	<div class="wrap">
+		<h2 id="why">{c.home.vereinTitle}</h2>
+		<p class="lead">{c.home.verein}</p>
+		<Reasons {lang} />
+	</div>
+</section>
+
 <style>
+	.head { grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; }
+	.head > img { width: clamp(4.5rem, 10vw, 8rem); height: auto; }
+	.head > div { display: grid; gap: 1.25rem; }
+	.head p { margin: 0; }
+	.head .row { gap: 0.75rem 1.5rem; max-width: none; }
+	.why { border-top: 1px solid var(--line); background: #fcfbf9; padding-block: clamp(3rem, 7vw, 5.5rem); }
+	.why > div { display: grid; gap: 1.25rem; }
+	.why :global(ul) { margin-top: 1.25rem; }
 	.fit { padding-bottom: clamp(3rem, 7vw, 5.5rem); }
 	.lake { display: block; width: 100%; height: clamp(11rem, 22vw, 19rem); object-fit: cover; object-position: 50% 56%; }
 	.inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
@@ -150,5 +167,5 @@
 	aside h2 { font-size: 1.25rem; }
 	@media (max-width: 64rem) { .cols { grid-template-columns: 1fr; grid-template-areas: 'services' 'domains' 'aside'; grid-template-rows: none; } aside { position: static; margin-top: 2.5rem; } }
 	@media (max-width: 60rem) { .inner { grid-template-columns: minmax(0, 1fr); } }
-	@media (max-width: 45rem) { fieldset { grid-template-columns: 1fr; } .results li { grid-template-columns: 1fr auto; } .buy { grid-column: 1 / -1; justify-content: space-between; } }
+	@media (max-width: 45rem) { .head { grid-template-columns: minmax(0, 1fr); } fieldset { grid-template-columns: 1fr; } .results li { grid-template-columns: 1fr auto; } .buy { grid-column: 1 / -1; justify-content: space-between; } }
 </style>

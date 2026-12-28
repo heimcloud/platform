@@ -55,7 +55,9 @@
 	<div class="wrap foot">
 		<div><Logo /><p class="small muted">{t.footer.line}</p></div>
 		<nav aria-label="Footer">
+			<a href="/#verein">{t.footer.why}</a>
 			<a href="/credits">{t.nav.credits}</a>
+			<a href="https://github.com/madebydamo/neo">{t.home.neoLink}</a>
 			<a href="/legal">{t.footer.legal}</a>
 			<a href="https://github.com/heimcloud/platform">{t.footer.source}</a>
 			<a href="mailto:{data.contact}">{data.contact}</a>

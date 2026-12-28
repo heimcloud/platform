@@ -10,10 +10,10 @@
 <svelte:head><title>{t.title} · Heimcloud</title></svelte:head>
 <div class="wrap page-head"><h1>{t.title}</h1><p class="muted">{t.draft}</p></div>
 <div class="wrap cols">
-	<nav aria-label={t.title}><a href="#impressum">{de ? 'Impressum' : 'Imprint'}</a>{#each sections as s (s.id)}<a href="#{s.id}">{s.title}</a>{/each}</nav>
+	<nav aria-label={t.title}><a href="#impressum">{de ? 'Impressum' : 'Legal notice'}</a>{#each sections as s (s.id)}<a href="#{s.id}">{s.title}</a>{/each}</nav>
 	<div class="text">
 		<section id="impressum">
-			<h2>{de ? 'Impressum' : 'Imprint'}</h2>
+			<h2>{de ? 'Impressum' : 'Legal notice'}</h2>
 			<address>{data.verein.name}{#if data.verein.address}<br />{#each data.verein.address.split('\n') as l, i (i)}{l}<br />{/each}{:else}<br />{/if}<a href="mailto:{data.verein.email}">{data.verein.email}</a></address>
 			{#if !data.verein.address}<p class="note warn">{de ? 'Die Postadresse des Vereins folgt vor der Eröffnung des Shops.' : 'The postal address of the Verein will be added before the shop opens.'}</p>{/if}
 			<p>{de ? 'Verein nach Art. 60 ff. des Schweizerischen Zivilgesetzbuches (ZGB), nicht gewinnorientiert.' : 'Association under Art. 60 ff. of the Swiss Civil Code (ZGB), not for profit.'}</p>

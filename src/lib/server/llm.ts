@@ -42,7 +42,7 @@ export function authenticate(request: Request): { member: string } | Response {
 	const key = /^Bearer\s+(hc_llm_\S+)$/i.exec(request.headers.get('authorization') ?? '')?.[1];
 	const row = key && get<{ member_id: string }>('SELECT member_id FROM llm_keys WHERE key_hash = ?', sha256(key));
 	if (!row) return fail(401, 'This Heimcloud LLM key is not valid.', 'invalid_api_key');
-	if (!entitled(row.member_id, 'llm')) return fail(403, 'The LLM tokens service is not active.', 'subscription_required');
+	if (!entitled(row.member_id, 'llm')) return fail(403, 'The AI credit service is not active.', 'subscription_required');
 	return { member: row.member_id };
 }
 export const models = () => ({
@@ -85,7 +85,7 @@ export async function chat(request: Request): Promise<Response> {
 	const affordable = Math.floor((left - inputCost) / perOutput);
 	// An answer shorter than this is no use, so stop before paying for the input.
 	if (affordable < 16)
-		return fail(402, `This month's LLM budget of ${chf(Math.round(budget.limitMicro / MICRO))} is used up. Add credit at ${config().siteUrl}/account#llm, or wait until next month.`, 'insufficient_quota', { topup_url: `${config().siteUrl}/account#llm` });
+		return fail(402, `This month's AI budget of ${chf(Math.round(budget.limitMicro / MICRO))} is used up. Add credit at ${config().siteUrl}/account#llm, or wait until next month.`, 'insufficient_quota', { topup_url: `${config().siteUrl}/account#llm` });
 	const asked = Number(body.max_completion_tokens ?? body.max_tokens) || 16384;
 	const maxTokens = Math.min(asked, affordable);
 	const hold = Math.ceil(inputCost + maxTokens * perOutput);

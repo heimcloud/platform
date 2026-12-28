@@ -76,7 +76,7 @@ export function priceCart(cart: Cart): { lines: Line[]; total: number } {
 	for (const d of cart.renewals)
 		lines.push({ sku: `renew-${d}`, category: 'domain', domain: d, amount: domainPrice(d)!, name: { de: `Verlängerung ${d}, 1 Jahr`, en: `Renewal ${d}, 1 year` } });
 	if (cart.topup)
-		lines.push({ sku: `topup-${cart.topup}`, category: 'topup', amount: cart.topup, name: { de: 'LLM-Guthaben, einmalig', en: 'LLM credit, one-time' } });
+		lines.push({ sku: `topup-${cart.topup}`, category: 'topup', amount: cart.topup, name: { de: 'KI-Guthaben, einmalig', en: 'AI credit, one-time' } });
 	return { lines, total: lines.reduce((s, l) => s + l.amount, 0) };
 }
 

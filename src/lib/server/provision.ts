@@ -1,4 +1,4 @@
-import { TLDS, normalizeHost, plan, tldOf, type PlanId, type ServiceId } from '#lib/catalog.ts';
+import { TLDS, normalizeHost, plan, tldOf, type PlanId, type ServiceId, type Text } from '#lib/catalog.ts';
 import { stripe } from './checkout.ts';
 import { config, isDev } from './config.ts';
 import { seal, sha256, token, uid, unseal } from './crypto.ts';
@@ -13,7 +13,10 @@ import { parseWireguard, VPN_DEVICES } from './providers/vpn.ts';
 import { addDays, nextPeriod, now, today } from './time.ts';
 import { bookOrder } from './workbench.ts';
 
-export const SERVICE_NAMES: Record<ServiceId, string> = { streamproxy: 'Streamproxy', llm: 'LLM-Tokens', vpn: 'AirVPN', backup: 'Offsite-Backup', mail: 'Managed Mail' };
+export const SERVICE_NAMES: Record<ServiceId, Text> = {
+	streamproxy: { de: 'Streamproxy', en: 'Streamproxy' }, llm: { de: 'KI-Guthaben', en: 'AI credit' }, vpn: { de: 'AirVPN', en: 'AirVPN' },
+	backup: { de: 'Offsite-Backup', en: 'Offsite backup' }, mail: { de: 'Managed Mail', en: 'Managed mail' }
+};
 export interface Machine {
 	id: string; member_id: string; label: string; hostname: string; ssh_host_public_key: string; neo_version: string; plugin_prefix: string; is_public: number;
 	applied_hash: string | null; applied_services: string; status: string; last_error: string | null; last_heartbeat_at: string | null; enrolled_at: string; revoked_at: string | null;
@@ -34,7 +37,7 @@ export function startEntitlement(o: { memberId: string; orderId?: string | null;
 	const existing = entitled(o.memberId, p.service);
 	if (existing) {
 		// Paid twice (two browser tabs). Keep one service running and tell an admin.
-		enqueue('admin.note', { text: `${memberById(o.memberId)?.email} paid for ${SERVICE_NAMES[p.service]} twice (order ${o.orderId}). Cancel the extra subscription ${o.subscription ?? ''} in Stripe and refund it.` }, { member: o.memberId, key: `twice:${o.orderId}:${o.plan}` });
+		enqueue('admin.note', { text: `${memberById(o.memberId)?.email} paid for ${SERVICE_NAMES[p.service].en} twice (order ${o.orderId}). Cancel the extra subscription ${o.subscription ?? ''} in Stripe and refund it.` }, { member: o.memberId, key: `twice:${o.orderId}:${o.plan}` });
 		return existing.id;
 	}
 	const id = uid('ent');
@@ -67,7 +70,7 @@ export function endEntitlement(id: string, after: (() => Promise<unknown>)[] = [
 		if (!isDev()) enqueue('admin.note', { text: `The AirVPN service of ${m.email} has ended. Do not renew that AirVPN account.` }, { member: m.id, key: `vpn-end:${e.id}` });
 	}
 	if (e.service === 'mail' && !isDev()) enqueue('admin.note', { text: `The mail service of ${m.email} has ended. Close the mailbox at the mail host.` }, { member: m.id, key: `mail-end:${e.id}` });
-	after.push(() => send({ to: m.email, ...mails.serviceEnded(SERVICE_NAMES[e.service], e.service === 'backup')(m.lang) }));
+	after.push(() => send({ to: m.email, ...mails.serviceEnded(SERVICE_NAMES[e.service][m.lang], e.service === 'backup')(m.lang) }));
 }
 
 /** Ends one service at the close of its paid period. */

@@ -50,13 +50,13 @@ type Text2 = Record<Lang, string>;
 export const mails = {
 	login: tpl(
 		{ de: 'Dein Anmeldelink für Heimcloud', en: 'Your Heimcloud sign-in link' },
-		{ de: 'Mit diesem Link meldest du dich an. Er gilt 20 Minuten und nur einmal. Wenn du ihn nicht angefordert hast, lösche diese Mail.', en: 'Use this link to sign in. It is valid for 20 minutes and works once. If you did not ask for it, delete this message.' }
+		{ de: 'Mit diesem Link meldest du dich an. Er gilt 20 Minuten und nur einmal. Hast du ihn nicht angefordert? Dann ignoriere diese Mail.', en: 'Use this link to sign in. It is valid for 20 minutes and works once. If you did not ask for it, ignore this email.' }
 	),
 	paid: (id: string, kind: string, total: string) => tpl(
 		{ de: `Bestellung ${id} ist bezahlt`, en: `Order ${id} is paid` },
 		{
-			de: `Danke. Wir haben ${total} für die Bestellung ${id} erhalten.\n` + { kit: 'Wir bestellen jetzt die Teile, bauen deine Box und melden uns, sobald sie verschickt ist.', 'mail-in': 'Drucke den Begleitschein aus, lege ihn zu deinem Gerät und schicke es uns. Sichere vorher alle Daten: Wir löschen die Disk.', digital: 'Wir richten deine Dienste ein. Den Stand siehst du in deinem Konto.' }[kind],
-			en: `Thank you. We received ${total} for order ${id}.\n` + { kit: 'We now order the parts, build your box and write again when it ships.', 'mail-in': 'Print the packing slip, put it in with your device and send it to us. Back up all data first: we erase the drive.', digital: 'We are setting up your services. You can follow the progress in your account.' }[kind]
+			de: `Danke. Wir haben ${total} für die Bestellung ${id} erhalten.\n` + { kit: 'Wir bestellen jetzt die Teile, bauen deine Box und melden uns, sobald sie verschickt ist.', 'mail-in': 'Sichere zuerst alle Daten, denn wir löschen die Disk. Drucke dann den Begleitschein aus, lege ihn zu deinem Gerät ins Paket und schicke es uns.', digital: 'Wir richten deine Dienste ein. Wie weit wir sind, siehst du in deinem Konto.' }[kind],
+			en: `Thank you. We received ${total} for order ${id}.\n` + { kit: 'We now order the parts, build your box and write again when it ships.', 'mail-in': 'First back up all your data, because we erase the drive. Then print the packing slip, put it in the parcel with your device and send it to us.', digital: 'We are setting up your services. You can follow the progress in your account.' }[kind]
 		}
 	),
 	shipped: (id: string, tracking: string) => tpl(
@@ -69,11 +69,11 @@ export const mails = {
 	),
 	domainRenewal: (domain: string, date: string) => tpl(
 		{ de: `${domain} läuft am ${date} ab`, en: `${domain} expires on ${date}` },
-		{ de: `Die Domain ${domain} ist bis ${date} bezahlt. Verlängere sie in deinem Konto, wenn du sie behalten willst. Wir verlängern nicht von selbst.`, en: `The domain ${domain} is paid until ${date}. Renew it in your account if you want to keep it. We do not renew it on our own.` }
+		{ de: `Die Domain ${domain} ist bis ${date} bezahlt. Verlängere sie in deinem Konto, wenn du sie behalten willst. Wir verlängern sie nicht ungefragt.`, en: `The domain ${domain} is paid until ${date}. Renew it in your account if you want to keep it. We never renew it without asking.` }
 	),
 	paymentFailed: tpl(
 		{ de: 'Deine Zahlung hat nicht geklappt', en: 'Your payment did not go through' },
-		{ de: 'Stripe konnte dein Abo nicht abbuchen. Prüfe bitte dein Zahlungsmittel. Deine Dienste laufen vorerst weiter.', en: 'Stripe could not charge your subscription. Please check your payment method. Your services keep running for now.' }
+		{ de: 'Der Betrag für dein Abo konnte nicht abgebucht werden. Prüfe bitte dein Zahlungsmittel. Deine Dienste laufen vorerst weiter.', en: 'We could not collect the payment for your subscription. Please check your payment method. Your services keep running for now.' }
 	),
 	serviceEnded: (service: string, backup: boolean) => tpl(
 		{ de: `${service} ist beendet`, en: `${service} has ended` },

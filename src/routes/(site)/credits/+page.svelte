@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { APP_GROUPS } from '#lib/apps.ts';
+	import { APPS } from '#lib/apps.ts';
 	import { ASSETS, PARTNERS, PROJECTS } from '#lib/credits.ts';
 	import { dict } from '#lib/i18n.ts';
 	let { data } = $props();
@@ -32,7 +32,7 @@
 	<section aria-labelledby="apps">
 		<h2 id="apps">{t.apps}</h2>
 		<ul class="apps">
-			{#each APP_GROUPS.flatMap((g) => g.apps) as a (a.name)}<li><img src="/images/icons/{a.icon}" alt="" width="28" height="28" loading="lazy" /><a href={a.url}>{a.name}</a><a class="num" href={a.licenceUrl}>{a.licence}</a></li>{/each}
+			{#each Object.values(APPS) as a (a.name)}<li><img src="/images/icons/{a.icon}" alt="" width="28" height="28" loading="lazy" /><a href={a.url}>{a.name}</a><a class="num" href={a.licenceUrl}>{a.licence}</a></li>{/each}
 		</ul>
 	</section>
 	<section aria-labelledby="assets">
@@ -40,7 +40,7 @@
 		<table>
 			<thead><tr><th>{t.asset}</th><th>{t.author}</th><th>{t.use}</th><th>{t.licence}</th></tr></thead>
 			<tbody>
-				{#each ASSETS as a (a.url)}<tr><th scope="row"><a href={a.url}>{a.name[lang]}</a></th><td>{a.author}</td><td class="muted">{a.use[lang]}</td><td class="num"><a href={a.licenceUrl}>{a.licence}</a></td></tr>{/each}
+				{#each ASSETS as a (a.url)}<tr><th scope="row"><a href={a.url}>{a.name[lang]}</a></th><td>{#if a.authorUrl}<a href={a.authorUrl}>{a.author}</a>{:else}{a.author}{/if}</td><td class="muted">{a.use[lang]}</td><td class="num"><a href={a.licenceUrl}>{a.licence}</a></td></tr>{/each}
 			</tbody>
 		</table>
 		<p class="small muted icons">{t.icons}</p>

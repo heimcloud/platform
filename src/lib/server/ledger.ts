@@ -5,11 +5,11 @@ import { all, get, run, setting } from './db.ts';
 import { now, today, zurichDate } from './time.ts';
 
 export const INCOME = {
-	hardware: 'Hardware', flash: 'Einsende-Service', shipping: 'Versand', service: 'Club-Dienste', domain: 'Domains', topup: 'LLM-Guthaben',
+	hardware: 'Hardware', flash: 'Einsende-Service', shipping: 'Versand', service: 'Club-Dienste', domain: 'Domains', topup: 'KI-Guthaben',
 	donation: 'Spenden', dues: 'Mitgliederbeiträge', interest: 'Zinsen', other_income: 'Übrige Einnahmen', refund: 'Rückerstattungen (Minderung)'
 } as const;
 export const EXPENSE = {
-	stripe_fee: 'Stripe-Gebühren', llm_cogs: 'LLM-Einkauf (OpenRouter)', domain_cost: 'Domain-Einkauf', vps: 'Server und VPS', airvpn: 'AirVPN',
+	stripe_fee: 'Stripe-Gebühren', llm_cogs: 'KI-Einkauf (OpenRouter)', domain_cost: 'Domain-Einkauf', vps: 'Server und VPS', airvpn: 'AirVPN',
 	rsyncnet: 'rsync.net', parts: 'Hardware-Einkauf', post: 'Schweizer Post', bank: 'Bankspesen', other_expense: 'Übriger Aufwand'
 } as const;
 export type Kind = 'income' | 'expense';

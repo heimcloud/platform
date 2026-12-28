@@ -52,7 +52,7 @@
 			{const on = $derived(r.id === chosen)}
 			<g class={['route', { on }]}>
 				<path d="{r.d}{mid[r.id] ? 114 : 206}" pathLength="1" />
-				{#if mid[r.id]}<path d="M190 {r.y} H206" pathLength="1" /><rect x="114" y={r.y - 21} width="76" height="42" /><text x="152" y={r.y + 4} text-anchor="middle" class="tiny">{r.id === 'llm' ? 'Meter' : 'Edge'}</text>{/if}
+				{#if mid[r.id]}<path d="M190 {r.y} H206" pathLength="1" /><rect x="114" y={r.y - 21} width="76" height="42" /><text x="152" y={r.y + 4} text-anchor="middle" class="tiny">{r.id === 'llm' ? n.budget : 'Edge'}</text>{/if}
 				<rect x="206" y={r.y - 21} width="148" height="42" /><text x="280" y={r.y + 4} text-anchor="middle" class="tiny">{end[r.id]}</text>
 			</g>
 		{/each}

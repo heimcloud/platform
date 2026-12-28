@@ -10,8 +10,8 @@ export const HARDWARE = {
 		price: 29900,
 		name: { de: 'ZimaBoard 832 Kit', en: 'ZimaBoard 832 Kit' },
 		fit: {
-			de: 'Der kleine Einstieg: Fotos, Passwörter, Kalender für einen Haushalt.',
-			en: 'The small start: photos, passwords and calendars for one household.'
+			de: 'Der günstige Einstieg: Fotos, Passwörter und Kalender für einen Haushalt.',
+			en: 'The affordable start: photos, passwords and calendars for one household.'
 		},
 		specs: ['Intel Celeron N3450', '8 GB RAM', '2 × Gigabit Ethernet', '2 × SATA, 1 × PCIe'],
 		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own']
@@ -23,17 +23,17 @@ export const HARDWARE = {
 			de: 'Für grosse Sammlungen: zwei Festplatten im offenen Rahmen.',
 			en: 'For large collections: two hard drives in an open frame.'
 		},
-		specs: ['Intel Celeron, 4 Cores', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA, 1 × PCIe'],
+		specs: ['Intel Celeron, Quad-Core', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA, 1 × PCIe'],
 		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own']
 	},
 	minipc: {
 		price: 54900,
 		name: { de: 'Compact x86 Mini-PC', en: 'Compact x86 Mini-PC' },
 		fit: {
-			de: 'Am meisten Rechenleistung, geschlossenes Gehäuse, sehr leise.',
-			en: 'The most computing power, closed case, very quiet.'
+			de: 'Die meiste Rechenleistung, im geschlossenen Gehäuse und sehr leise.',
+			en: 'The most computing power, in a closed case and very quiet.'
 		},
-		specs: ['x86-64, 4 Cores', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'],
+		specs: ['x86-64, Quad-Core', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'],
 		storage: ['nvme1', 'nvme2', 'own']
 	}
 } as const;
@@ -44,7 +44,7 @@ export const STORAGE = {
 	nvme2: { price: 15900, name: { de: '2 TB NVMe', en: '2 TB NVMe' }, means: { de: '≈ 500 000 Fotos', en: '≈ 500,000 photos' } },
 	hdd4: { price: 11900, name: { de: '4 TB NAS-HDD', en: '4 TB NAS HDD' }, means: { de: '≈ 1 Million Fotos oder 800 Filme', en: '≈ 1 million photos or 800 films' } },
 	hdd8: { price: 19900, name: { de: '8 TB NAS-HDD', en: '8 TB NAS HDD' }, means: { de: '≈ 2 Millionen Fotos oder 1600 Filme', en: '≈ 2 million photos or 1,600 films' } },
-	own: { price: 0, name: { de: 'Eigene Disk', en: 'Bring my own drive' }, means: { de: 'Du baust deine Disk selbst ein', en: 'You fit your own drive' } }
+	own: { price: 0, name: { de: 'Eigene Disk', en: 'Bring my own drive' }, means: { de: 'Du baust deine Disk selbst ein', en: 'You install your own drive' } }
 } as const;
 export type StorageId = keyof typeof STORAGE;
 
@@ -68,7 +68,7 @@ export interface Plan {
 }
 export const PLANS = {
 	'streamproxy-year': { service: 'streamproxy', price: 3000, interval: 'year', name: { de: 'Streamproxy (öffentlicher Zugang)', en: 'Streamproxy (public access)' } },
-	'llm-month': { service: 'llm', price: 500, interval: 'month', name: { de: 'LLM-Tokens für Hermes', en: 'LLM tokens for Hermes' } },
+	'llm-month': { service: 'llm', price: 500, interval: 'month', name: { de: 'KI-Guthaben für Hermes', en: 'AI credit for Hermes' } },
 	'vpn-year': { service: 'vpn', price: 6000, interval: 'year', name: { de: 'AirVPN-Konto, Jahresabo', en: 'AirVPN account, yearly' } },
 	'vpn-month': { service: 'vpn', price: 900, interval: 'month', name: { de: 'AirVPN-Konto, monatlich', en: 'AirVPN account, monthly' } },
 	'backup-250': { service: 'backup', price: 500, interval: 'month', quotaGb: 250, name: { de: 'Offsite-Backup 250 GB', en: 'Offsite backup 250 GB' } },

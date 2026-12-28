@@ -7,9 +7,9 @@
 			? de ? 'Diese Seite gibt es nicht.' : 'This page does not exist.'
 			: page.status === 403
 				? de ? 'Diese Seite gehört nicht zu deinem Konto.' : 'This page does not belong to your account.'
-				: de ? 'Auf unserem Server ist etwas schiefgegangen.' : 'Something went wrong on our server.'
+				: de ? 'Bei uns ist etwas schiefgelaufen.' : 'Something went wrong on our side.'
 	);
-	const next = $derived(page.status >= 500 ? (de ? 'Lade die Seite in einer Minute neu.' : 'Reload the page in a minute.') : de ? 'Prüfe die Adresse oder beginne auf der Startseite.' : 'Check the address or start from the home page.');
+	const next = $derived(page.status >= 500 ? (de ? 'Bitte lade die Seite in einer Minute neu.' : 'Reload the page in a minute.') : de ? 'Prüfe die Adresse oder beginne auf der Startseite.' : 'Check the address or start from the home page.');
 </script>
 
 <svelte:head><title>{page.status} · Heimcloud</title></svelte:head>

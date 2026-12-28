@@ -3,8 +3,9 @@
 	import Credit from '#lib/components/Credit.svelte';
 	import Diagram from '#lib/components/Diagram.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Reasons from '#lib/components/Reasons.svelte';
 	import Shot from '#lib/components/Shot.svelte';
-	import { APP_GROUPS } from '#lib/apps.ts';
+	import { APPS, USES } from '#lib/apps.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
 	import { PLANS, TLDS } from '#lib/catalog.ts';
@@ -31,38 +32,53 @@
 			<p class="lead">{t.lead}</p>
 			<div class="row">
 				<a class="btn primary" href="/hardware">{t.cta}</a>
-				<a class="btn quiet" href="#map">{t.cta2}</a>
+				<a class="btn quiet" href="#neo">{t.cta2}</a>
 			</div>
 		</div>
 		<div class="showcase"><Shot shot="services" lang={data.lang} eager>{t.shot}</Shot></div>
 	</div>
 </section>
 
-<section class="section wrap" aria-labelledby="apps">
-	<div class="intro"><h2 id="apps">{t.appsTitle}</h2><p class="muted">{t.appsLead}</p></div>
-	<div class="apps">
-		{#each APP_GROUPS as g (g.title.en)}
-			<div>
-				<h3>{g.title[data.lang]}</h3>
-				<ul>
-					{#each g.apps as a (a.name)}
-						<li><img src="/images/icons/{a.icon}" alt="" width="44" height="44" loading="lazy" /><span><strong>{a.name}</strong><span class="small muted">{a.instead[data.lang]}</span></span></li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
-	</div>
-</section>
-
-<section class="section tint" aria-labelledby="neo">
+<section class="section tint" id="neo" aria-labelledby="neo-title">
 	<div class="wrap">
-		<div class="intro"><h2 id="neo">{t.neoTitle}</h2><p class="muted">{t.neoLead}</p></div>
+		<div class="built">
+			<div class="about">
+				<img src="/images/neo-logo.svg" alt="" width="144" height="144" />
+				<h2 id="neo-title">{t.neoTitle}</h2>
+				<p class="lead">{t.neoLead}</p>
+				<p>{t.neoRole}</p>
+				<div class="row">
+					<a class="btn solid" href="https://github.com/madebydamo/neo">{t.neoLink}<Icon name="external" size={16} /></a>
+					<a class="badge" href="https://github.com/madebydamo/neo/blob/master/LICENSE">{t.neoBadge}</a>
+				</div>
+				<p class="mono"><a href="https://github.com/madebydamo/neo">github.com/madebydamo/neo</a></p>
+			</div>
+			<Shot shot="guides" lang={data.lang}>{t.neoGuides}</Shot>
+		</div>
 		<div class="gallery">
 			{#each ['app', 'versioning', 'access'] as const as id (id)}
 				<article><Shot shot={id} lang={data.lang} /><div><h3>{t.neo[id].t}</h3><p class="muted">{t.neo[id].d}</p></div></article>
 			{/each}
 		</div>
 	</div>
+</section>
+
+<section class="section wrap" aria-labelledby="apps">
+	<div class="intro"><h2 id="apps">{t.appsTitle}</h2><p class="muted">{t.appsLead}</p></div>
+	<ul class="uses">
+		{#each USES as u (u.title.en)}
+			<li>
+				<span class="icons">{#each u.apps as a (a)}<img src="/images/icons/{APPS[a].icon}" alt="" width="44" height="44" loading="lazy" />{/each}</span>
+				<div>
+					<h3>{u.title[data.lang]}</h3>
+					<p class="by-app">{u.apps.map((a) => APPS[a].name).join(' & ')}</p>
+					<p>{u.text[data.lang]}</p>
+					<p class="small muted">{t.replaces} {u.instead[data.lang]}</p>
+				</div>
+			</li>
+		{/each}
+	</ul>
+	<p class="more">{t.appsMore} <a href="https://github.com/madebydamo/neo#apps">{t.appsAll}</a></p>
 </section>
 
 <section class="section wrap start" aria-labelledby="paths">
@@ -76,6 +92,13 @@
 		</ul>
 	</div>
 </section>
+
+<section class="verein" id="verein" aria-labelledby="verein-title">
+	<img src="/images/photos/swiss-alps.jpg" alt="" width="1920" height="1083" loading="lazy" decoding="async" />
+	<div class="wrap"><h2 id="verein-title">{t.vereinTitle}</h2><p>{t.verein}</p></div>
+	<p class="wrap by">{t.vereinPhoto} <Credit photo="alps" lang={data.lang} /></p>
+</section>
+<div class="wrap reasons"><Reasons lang={data.lang} /><p><a href="/club">{t.whyClub}</a></p></div>
 
 <section class="section tint" id="map" aria-labelledby="map-title">
 	<div class="wrap">
@@ -98,12 +121,6 @@
 	</div>
 </section>
 
-<section class="verein" aria-labelledby="verein">
-	<img src="/images/photos/swiss-alps.jpg" alt="" width="1920" height="1083" loading="lazy" decoding="async" />
-	<div class="wrap"><h2 id="verein">{t.vereinTitle}</h2><p>{t.verein}</p></div>
-	<p class="wrap by">{t.vereinPhoto} <Credit photo="alps" lang={data.lang} /></p>
-</section>
-
 <section class="section wrap">
 	<div class="split">
 		<h2>{t.splitTitle}</h2>
@@ -121,20 +138,30 @@
 	.words h1 span { display: block; text-wrap: balance; }
 	/* On a wide screen the picture uses part of the page margin. */
 	.showcase { margin-right: calc(-1 * clamp(0rem, (100vw - var(--wide)) / 2 - var(--gutter), 8rem)); }
-	.apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem clamp(1.5rem, 3vw, 2.75rem); }
-	.apps h3 { padding-top: 0.875rem; border-top: 1px solid var(--ink); font-size: 1rem; }
-	.apps ul { margin-top: 0.75rem; }
-	.apps li { display: flex; gap: 1rem; align-items: center; padding: 0.875rem 0; }
-	.apps li + li { border-top: 1px solid var(--line); }
-	.apps img { width: 2.75rem; height: 2.75rem; object-fit: contain; flex: none; }
-	.apps li span { display: grid; }
-	.apps strong { font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
-	/* One large picture with its text beside it, then two halves. */
-	.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem); }
+	#neo, #verein { scroll-margin-top: 1rem; }
+	.built { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+	.about { display: grid; gap: 1.25rem; justify-items: start; }
+	.about img { width: clamp(6rem, 11vw, 9rem); height: auto; margin-left: -0.5rem; }
+	.about h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.035em; }
+	.about p { margin: 0; }
+	.about .row { gap: 0.75rem 1.25rem; margin-top: 0.25rem; }
+	.solid { background: var(--ink); color: var(--surface); }
+	.solid:hover { background: #000; }
+	.badge { display: inline-flex; align-items: center; min-height: 2rem; padding: 0.25rem 0.75rem; border-radius: 3px; background: var(--pine-tint); color: #114a33; font-size: 0.875rem; font-weight: 550; text-decoration: none; }
+	.badge:hover { text-decoration: underline; }
+	.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 3vw, 2.75rem); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 	article { display: grid; gap: 1.25rem; align-content: start; }
 	article > div { display: grid; gap: 0.5rem; align-content: start; }
-	article:first-child { grid-column: 1 / -1; grid-template-columns: 8fr 4fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
-	article:first-child h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); letter-spacing: -0.025em; }
+	.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.5rem, 3vw, 2.75rem); }
+	.uses li { display: grid; gap: 1.125rem; align-content: start; padding: 1.5rem 0 2.25rem; border-top: 1px solid var(--line-strong); }
+	.uses li > div { display: grid; gap: 0.5rem; align-content: start; }
+	.uses p { margin: 0; }
+	.uses .by-app { order: -1; font-size: 0.875rem; font-weight: 550; color: var(--graphite); }
+	.uses .small { margin-top: 0.25rem; }
+	.icons { display: flex; gap: 0.75rem; }
+	.icons img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+	.more { padding-top: 1.25rem; border-top: 1px solid var(--line-strong); max-width: none; }
+	.reasons { padding-block: clamp(2rem, 4vw, 3rem) clamp(3.5rem, 8vw, 6.5rem); display: grid; gap: 2rem; }
 	.start { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 	.paths { margin-top: 2rem; border-top: 1px solid var(--ink); }
 	.paths a { display: grid; grid-template-columns: 5fr 6fr 1.5rem; gap: 0.5rem 2rem; align-items: baseline; padding: 1.75rem 0; border-bottom: 1px solid var(--line-strong); text-decoration: none; transition: background 0.25s var(--ease); }
@@ -162,8 +189,8 @@
 	.split h3 { margin-bottom: 0.9rem; }
 	.split p { grid-column: 2 / -1; }
 	@media (max-width: 60rem) {
-		.grid, .intro, .split, .start, article:first-child, .verein > div { grid-template-columns: minmax(0, 1fr); }
-		.apps { grid-template-columns: 1fr 1fr; }
+		.grid, .intro, .split, .start, .built, .verein > div { grid-template-columns: minmax(0, 1fr); }
+		.uses, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.drawing { max-width: 26rem; }
 		.split p { grid-column: 1; }
 	}
@@ -171,13 +198,9 @@
 		.paths a { grid-template-columns: 1fr 1.5rem; }
 		.paths p, .paths .num { grid-column: 1; }
 		.paths a :global(svg) { grid-area: 1 / 2; }
-		.apps, .gallery { grid-template-columns: minmax(0, 1fr); }
-		/* Icon above name, three in a row, like the home screen of a phone. */
-		.apps ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-		.apps li { display: grid; gap: 0.625rem; align-content: start; justify-items: start; }
-		.apps li + li { border-top: 0; }
-		.apps strong { font-size: 0.9375rem; }
-		.apps li .small { font-size: 0.8125rem; line-height: 1.4; }
+		.uses, .gallery { grid-template-columns: minmax(0, 1fr); }
+		.uses li { grid-template-columns: 2.75rem minmax(0, 1fr); padding-block: 1.25rem 1.5rem; }
+		.icons { flex-direction: column; }
 		/* Too narrow for text on the cloud: the photo follows below it. */
 		.verein { min-height: 0; padding-top: 0; }
 		.verein > div { padding-bottom: 2rem; }

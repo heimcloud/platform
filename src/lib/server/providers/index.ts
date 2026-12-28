@@ -29,7 +29,7 @@ export function providerStatus(): ProviderStatus[] {
 		{ name: c.backupStore.url ? 'Neo backup store' : 'rsync.net', state: 'manual', note: 'New accounts become admin tasks.' },
 		{ name: 'Mail hosting', state: c.migadu.apiKey ? 'live' : 'manual', note: c.migadu.apiKey ? 'Migadu API.' : 'New mailboxes become admin tasks.' },
 		{ name: 'RustiCal', state: c.rustical.url ? 'live' : 'missing', note: c.rustical.url ? 'Jobs are booked in your calendar.' : 'Jobs are only kept in this app.' },
-		{ name: 'OpenRouter', state: c.llm.apiKey ? 'live' : 'missing', note: c.llm.apiKey ? 'LLM tokens work.' : 'Members get an error until an API key is set.' },
+		{ name: 'OpenRouter', state: c.llm.apiKey ? 'live' : 'missing', note: c.llm.apiKey ? 'AI credit works.' : 'Members get an error until an API key is set.' },
 		{ name: 'Email (SMTP)', state: c.smtp.host ? 'live' : 'missing', note: c.smtp.host ? c.smtp.host : 'Nobody can sign in without email.' },
 		{ name: 'Verein postal address', state: c.verein.address ? 'live' : 'missing', note: c.verein.address ? 'Printed on packing slips.' : 'Packing slips and the imprint have no address yet.' }
 	];
