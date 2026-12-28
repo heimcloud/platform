@@ -44,7 +44,7 @@ export const STORAGE = {
 	nvme2: { price: 15900, name: { de: '2 TB NVMe', en: '2 TB NVMe' }, means: { de: '≈ 500 000 Fotos', en: '≈ 500,000 photos' } },
 	hdd4: { price: 11900, name: { de: '4 TB NAS-HDD', en: '4 TB NAS HDD' }, means: { de: '≈ 1 Million Fotos oder 800 Filme', en: '≈ 1 million photos or 800 films' } },
 	hdd8: { price: 19900, name: { de: '8 TB NAS-HDD', en: '8 TB NAS HDD' }, means: { de: '≈ 2 Millionen Fotos oder 1600 Filme', en: '≈ 2 million photos or 1,600 films' } },
-	own: { price: 0, name: { de: 'Eigene Disk', en: 'Bring my own drive' }, means: { de: 'Du baust deine Disk selbst ein', en: 'You install your own drive' } }
+	own: { price: 0, name: { de: 'Eigene Disk', en: 'Bring my own drive' }, means: { de: 'Ohne vorinstalliertes Neo. Du baust deine Disk selbst ein.', en: 'Without Neo pre-installed. You install your own drive.' } }
 } as const;
 export type StorageId = keyof typeof STORAGE;
 
@@ -62,8 +62,8 @@ export interface Plan {
 export const PLANS = {
 	'streamproxy-year': { service: 'streamproxy', price: 3000, interval: 'year', name: { de: 'Streamproxy (öffentlicher Zugang)', en: 'Streamproxy (public access)' } },
 	'llm-month': { service: 'llm', price: 500, interval: 'month', name: { de: 'KI-Guthaben für Hermes', en: 'AI credit for Hermes' } },
-	'vpn-year': { service: 'vpn', price: 6000, interval: 'year', name: { de: 'AirVPN-Konto, Jahresabo', en: 'AirVPN account, yearly' } },
-	'vpn-month': { service: 'vpn', price: 900, interval: 'month', name: { de: 'AirVPN-Konto, monatlich', en: 'AirVPN account, monthly' } },
+	'vpn-year': { service: 'vpn', price: 6000, interval: 'year', name: { de: 'VPN, Jahresabo', en: 'VPN, yearly' } },
+	'vpn-month': { service: 'vpn', price: 900, interval: 'month', name: { de: 'VPN, monatlich', en: 'VPN, monthly' } },
 	'backup-250': { service: 'backup', price: 500, interval: 'month', quotaGb: 250, name: { de: 'Offsite-Backup 250 GB', en: 'Offsite backup 250 GB' } },
 	'backup-1000': { service: 'backup', price: 1500, interval: 'month', quotaGb: 1000, name: { de: 'Offsite-Backup 1 TB', en: 'Offsite backup 1 TB' } },
 	'backup-2000': { service: 'backup', price: 2800, interval: 'month', quotaGb: 2000, name: { de: 'Offsite-Backup 2 TB', en: 'Offsite backup 2 TB' } },

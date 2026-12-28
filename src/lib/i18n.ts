@@ -19,11 +19,11 @@ const de = {
 	bar: {
 		label: 'Deine Auswahl', own: 'Eigener Neo', ownHint: 'Box hinzufügen', mailIn: 'Dein Gerät', mailInHint: 'wird eingesendet', change: 'Box ändern', removeBox: 'Box entfernen',
 		noDomain: 'Keine Domain', domain: 'Domain', nothing: 'Noch nichts gewählt', nothingHint: 'Wähle zuerst eine Box, einen Dienst oder eine Domain.', checkout: 'Zur Kasse', chosen: 'gewählt',
-		s: { streamproxy: 'Proxy', llm: 'KI', vpn: 'AirVPN', backup: 'Backup', mail: 'Mail' },
-		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Eigene Disk' }
+		s: { streamproxy: 'Proxy', llm: 'KI', vpn: 'VPN', backup: 'Backup', mail: 'Mail' },
+		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Eigene Disk' }, withoutNeo: 'ohne Neo'
 	},
 	sandbox: 'DEV / SANDBOX MODE — Stripe-Testkarte 4242 4242 4242 4242 · Alle Anbieter sind simuliert, es wird nichts gekauft',
-	nav: { hardware: 'Hardware', flash: 'Gerät einsenden', club: 'Club-Dienste', credits: 'Wer was macht', account: 'Konto', cart: 'Warenkorb', menu: 'Menü', other: 'English' },
+	nav: { hardware: 'Hardware', flash: 'Gerät einsenden', club: 'Club-Dienste', verein: 'Der Verein', credits: 'Wer macht was?', account: 'Konto', cart: 'Warenkorb', menu: 'Menü', other: 'English' },
 	footer: { line: 'Ein Schweizer Verein, der Self-Hosting einfach macht. Nicht gewinnorientiert.', legal: 'Impressum, Datenschutz, AGB', source: 'Quellcode', why: 'Warum ein Verein?', built: 'Läuft auf Neo, NixOS, SvelteKit und SQLite.' },
 	home: {
 		title: 'Heimcloud: dein eigener Server zuhause',
@@ -53,30 +53,30 @@ const de = {
 		vereinTitle: 'Warum ein Verein und keine Firma?',
 		verein: 'Weil wir dasselbe wollen wie Neo: echte Privatsphäre und digitale Unabhängigkeit, auch für Leute ohne Technikwissen. Dafür braucht es keine Investoren, sondern Menschen, die einander helfen.',
 		why: [
-			{ t: 'Dasselbe Ziel wie Neo', d: 'Privatsphäre, digitale Souveränität, Open Source und ein eigener Server, den alle bedienen können. Kein Risikokapital, kein Wachstum um jeden Preis, keine Abofalle.' },
-			{ t: 'Kein Gewinn für Aktionäre', d: 'Ein Verein nach Art. 60 ff. ZGB hat keine Aktionäre, die Gewinn herausziehen. Was übrig bleibt, fliesst in gemeinsame Infrastruktur, bessere Anleitungen und Open-Source-Arbeit.' },
-			{ t: 'Du kannst jederzeit gehen', d: 'Box und Daten gehören zu 100 % dir. Du kannst jeden Dienst jederzeit kündigen und Neo gratis selbst weiterbetreiben.' }
+			{ t: 'Privatsphäre als Hauptziel', d: 'Dasselbe Ideal wie bei Neo: echte Privatsphäre, digitale Souveränität, Open Source und ein eigener Server, den auch Nicht-Techniker bedienen können.' },
+			{ t: 'Kein Bedarf für externes Kapital', d: 'Ein Verein nach Art. 60 ff. ZGB hat keine Aktionäre und braucht kein Risikokapital. Die Beiträge decken die realen laufenden Kosten: Leider ist es bis heute nicht gratis, Dienste im Internet zu veröffentlichen und gleichzeitig privat zu bleiben — eine öffentliche IP und eine Domain kosten praktisch immer Geld. VPN, KI und Backups sind optional; sobald private Daten auf der Box liegen, gehören Backups aber natürlich dazu. Was übrig bleibt, fliesst zurück in Infrastruktur, Anleitungen und Open Source.' },
+			{ t: 'Du kannst jederzeit gehen', d: 'Box, Daten und Software gehören zu 100 % dir. Du kannst jeden Dienst jederzeit kündigen und Neo gratis selbst weiterbetreiben.' }
 		],
 		whyMore: 'Warum wir ein Verein sind', whyClub: 'Club-Dienste ansehen',
 		vereinPhoto: 'Zürichsee und Alpen.',
 		mapTitle: 'So ist deine Box mit der Welt verbunden',
 		mapLead: 'Auf deinem Neo läuft das Plugin github:heimcloud/club. Es holt nur die Einstellungen der Dienste, die du gebucht hast. Wähle einen Dienst und sieh, welchen Weg die Daten nehmen.',
 		map: {
-			streamproxy: { t: 'Zugang von unterwegs', d: 'Deine Box baut selbst einen Tunnel zu unseren Edge-Servern auf. Darüber erreichst du deine Apps von überall. Am Router musst du nichts einstellen. Entschlüsselt wird erst auf deiner Box, wir können nicht mitlesen.' },
-			backup: { t: 'Offsite-Backup', d: 'Jede Nacht geht eine Kopie deiner Daten nach Zürich. Deine Box verschlüsselt sie vorher. Den Schlüssel hast nur du.' },
-			vpn: { t: 'AirVPN', d: 'Die Apps, die du auswählst, gehen über einen VPN-Server ins Internet statt direkt über deinen Anschluss. Jede Box bekommt eigene Schlüssel und einen eigenen weitergeleiteten Port.' },
+			streamproxy: { t: 'Zugang von unterwegs', d: 'Deine Box baut selbst einen Tunnel zu unseren Edge-Servern auf. Er ist notwendig, damit du deine Apps über das öffentliche Internet öffnen kannst — ohne Portfreigaben am Router und ohne eigenen Mietserver. Ohne ihn erreichst du sie nur im WLAN zuhause (oder über Tailscale/NetBird). Entschlüsselt wird erst auf deiner Box, wir können nicht mitlesen.' },
+			backup: { t: 'Offsite-Backup', d: 'Sichert jede Nacht eine verschlüsselte Kopie deiner Fotos, Dokumente und App-Daten in Zürich. Wenn dein Server kaputtgeht, gestohlen wird oder es brennt, kannst du alles wiederherstellen. Den Schlüssel hast nur du.' },
+			vpn: { t: 'VPN', d: 'Verbessert deine Privatsphäre im offenen Web: Die Apps, die du auswählst, gehen über einen VPN-Server ins Internet statt über deinen Heimanschluss. Jede Box bekommt eigene Schlüssel und einen eigenen weitergeleiteten Port.' },
 			llm: { t: 'KI-Guthaben', d: 'Dein Assistent Hermes nutzt Sprachmodelle über OpenRouter. Ist dein Monatsbudget aufgebraucht, macht er Pause. Wir speichern nur Anzahl und Kosten der Anfragen, nie den Text.' },
 			mail: { t: 'Managed Mail', d: 'Ein spezialisierter Mail-Anbieter empfängt und versendet deine Mails. Du liest und schreibst sie im Webmail auf deiner eigenen Box.' }
 		},
-		mapNodes: { home: 'Bei dir zuhause', box: 'Deine Neo-Box', edge: 'Heimcloud Edge', net: 'Internet', meter: 'KI-Monatsbudget', budget: 'Budget', backup: 'rsync.net Zürich', vpn: 'AirVPN', llm: 'OpenRouter', mail: 'Mail-Anbieter', visitors: 'Familie, Freunde, Handy' },
+		mapNodes: { home: 'Bei dir zuhause', box: 'Deine Neo-Box', edge: 'Heimcloud Edge', net: 'Internet', meter: 'KI-Monatsbudget', budget: 'Budget', backup: 'rsync.net Zürich', vpn: 'VPN-Server', llm: 'OpenRouter', mail: 'Mail-Anbieter', visitors: 'Familie, Freunde, Handy' },
 		priceTitle: 'Was es kostet und wer dahintersteht',
 		priceLead: 'Du buchst nur, was du brauchst, und kündigst jeden Dienst einzeln. Eine Grundgebühr gibt es nicht.',
 		priceHead: { service: 'Dienst', does: 'Was du bekommst', who: 'Betrieben von', price: 'Preis' },
 		does: {
-			streamproxy: 'Deine Apps sind von überall erreichbar, ohne Einstellungen am Router.',
+			streamproxy: 'Notwendig, damit du deine Apps über das öffentliche Internet öffnen kannst — ohne Portfreigaben am Router und ohne eigenen Mietserver.',
 			llm: 'Guthaben für deinen KI-Assistenten. Mehr als CHF 5.00 im Monat zahlst du nur, wenn du selbst nachlädst.',
-			vpn: 'Ein eigenes AirVPN-Konto für bis zu 5 Geräte, auch für Handy und Laptop.',
-			backup: '250 GB, 1 TB oder 2 TB, verschlüsselt auf deiner Box.',
+			vpn: 'Mehr Privatsphäre im offenen Web, für ausgewählte Apps auf deinem Server und bis zu 4 weitere Geräte.',
+			backup: 'Jede Nacht eine verschlüsselte Kopie deiner Daten ausserhalb deines Hauses, damit du alles wiederherstellen kannst. 250 GB, 1 TB oder 2 TB.',
 			mail: 'Ein Postfach mit deiner Domain, Spamfilter und Webmail auf deiner Box.',
 			domain: 'Beliebte Endungen wie .ch, .com und .swiss, fertig eingerichtet für deine Box.'
 		},
@@ -92,6 +92,8 @@ const de = {
 			zimablade: 'Das ZimaBlade auf dem Foto des Herstellers. Beim NAS-Kit kommt der offene Rahmen für zwei Festplatten dazu.',
 			minipc: 'Ein Beispiel für den Compact x86 Mini-PC: Intel NUC8. Dein Modell kann anders aussehen.'
 		} as Record<HardwareId, string>,
+		ownShort: 'Ohne vorinstalliertes Neo',
+		ownNote: 'Ohne Disk liefern wir nur die Hardware — wir können Neo nicht vorinstallieren. Hardware über den Verein zu bestellen ist trotzdem völlig in Ordnung; du baust deine Disk ein und installierst Neo selbst (gratis, Open Source).', ownPick: 'Für eine startklare Box wähle oben eine SSD oder Festplatte.',
 		neoTitle: 'Neo ist schon drauf', neo: 'Einstecken, im Browser öffnen, Apps einschalten. Mehr ist es nicht.',
 		base: 'Box', storage: 'Speicher', next: 'Weiter: Dienste & Domain wählen', skip: 'Direkt zur Kasse', servicesHint: 'Dienste und Domain sind freiwillig. Du kannst sie auch später dazubuchen.',
 		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', adapter: 'Beim ZimaBoard und beim ZimaBlade steckt die NVMe-SSD auf einer PCIe-Karte. Die Karte ist im Preis inbegriffen.',
@@ -118,17 +120,17 @@ const de = {
 	club: {
 		title: 'Club-Dienste', lead: 'Für jedes Neo, egal ob von uns oder selbst gebaut. Du buchst nur, was du brauchst, und kündigst, wann du willst.',
 		accessTitle: 'So passen die Dienste in dein Neo', access: [
-			{ t: 'Streamproxy', d: 'Macht deine Apps von unterwegs erreichbar. In Neo bestimmst du, welche App offen ist und welche eine Anmeldung verlangt.' },
+			{ t: 'Streamproxy', d: 'Notwendig, damit du deine Apps über das öffentliche Internet öffnen kannst — ohne Portfreigaben am Router und ohne eigenen Mietserver. Ohne Streamproxy erreichst du sie nur im WLAN zuhause (oder über Tailscale/NetBird). In Neo bestimmst du pro App, was offen ist und was eine Anmeldung braucht.' },
 			{ t: 'Domain', d: 'Gibt deiner Box und jeder App eine eigene Adresse.' },
-			{ t: 'AirVPN', d: 'Schickt die Apps, die du auswählst, über einen VPN-Server ins Internet.' },
-			{ t: 'Backup', d: 'Geht verschlüsselt aus dem Haus. Von aussen kommt auf diesem Weg niemand herein.' }
+			{ t: 'VPN', d: 'Verbessert deine Privatsphäre im offenen Web: Ausgewählte Apps auf deinem Server (z. B. Browser, Suche) und bis zu 4 weitere Geräte (Handy, Laptop) gehen über einen VPN-Server ins Internet statt über deinen Heimanschluss.' },
+			{ t: 'Backup', d: 'Sichert jede Nacht eine verschlüsselte Kopie aller deiner Fotos, Dokumente und App-Daten ausserhalb deines Hauses. Wenn dein Server kaputtgeht, gestohlen wird oder es brennt, kannst du alles wiederherstellen.' }
 		], accessCaption: 'Die Zugangskarte in Neo: links das Internet und dein Heimnetz, in der Mitte die Firewall, rechts deine Apps.',
 		choose: 'Dienste auswählen', none: 'Brauche ich nicht', addBox: 'Box dazu bestellen', changeBox: 'Box ändern', usesDomain: 'Läuft unter', needsDomain: 'Dafür brauchst du eine Domain.', pickDomain: 'Domain wählen',
 		s: {
-			streamproxy: { t: 'Streamproxy', d: 'Deine Apps sind von überall erreichbar, unter deiner eigenen Domain. Deine Box baut den Tunnel selbst auf, am Router musst du nichts ändern.', f: 'Entspricht CHF 2.50 pro Monat. Braucht eine Domain.' },
+			streamproxy: { t: 'Streamproxy', d: 'Notwendig, damit du deine Apps über das öffentliche Internet öffnen kannst — ohne Portfreigaben am Router und ohne eigenen Mietserver. Ohne Streamproxy erreichst du sie nur im WLAN zuhause (oder über Tailscale/NetBird). In Neo bestimmst du pro App, was offen ist und was eine Anmeldung braucht.', f: 'Entspricht CHF 2.50 pro Monat. Braucht eine Domain. Deine Box baut den Tunnel selbst auf.' },
 			llm: { t: 'KI-Guthaben für Hermes', d: 'Guthaben für den KI-Assistenten auf deiner Box. Ist das Monatsbudget aufgebraucht, macht er Pause. Eine Nachrechnung gibt es nicht.', f: 'Von CHF 5.00 gehen CHF 3.80 an OpenRouter. Der Rest deckt Zahlungsgebühren und Betrieb. Du kannst jederzeit CHF 5.00 oder CHF 10.00 nachladen.' },
-			vpn: { t: 'AirVPN', d: 'Ein eigenes Konto bei AirVPN für bis zu 5 Geräte. Jedes Neo bekommt eigene WireGuard-Schlüssel und einen eigenen weitergeleiteten Port. Handy und Laptop richtest du direkt bei AirVPN ein.', f: 'Der Jahrespreis entspricht CHF 5.00 pro Monat.' },
-			backup: { t: 'Offsite-Backup', d: 'Deine Box verschlüsselt die Daten mit restic und age und schickt sie jede Nacht nach Zürich. Ohne deinen Schlüssel kann sie niemand lesen, auch wir nicht.', f: 'Der Speicher liegt bei rsync.net in Zürich. Trage in Neo deinen eigenen SSH-Schlüssel ein: Geht die Box kaputt, kommst du nur damit an deine Backups. Nach einer Kündigung bewahren wir sie noch 30 Tage auf.' },
+			vpn: { t: 'VPN', d: 'Verbessert deine Privatsphäre im offenen Web: Ausgewählte Apps auf deinem Server (z. B. Browser, Suche) und bis zu 4 weitere Geräte (Handy, Laptop) gehen über einen VPN-Server ins Internet statt über deinen Heimanschluss.', f: 'Der Jahrespreis entspricht CHF 5.00 pro Monat. Eigenes Konto bei AirVPN für bis zu 5 Geräte; jeder Neo erhält eigene WireGuard-Schlüssel und einen weitergeleiteten Port. Handy und Laptop richtest du dort selbst ein:' },
+			backup: { t: 'Offsite-Backup', d: 'Sichert jede Nacht eine verschlüsselte Kopie aller deiner Fotos, Dokumente und App-Daten ausserhalb deines Hauses. Wenn dein Server kaputtgeht, gestohlen wird oder es brennt, kannst du alles wiederherstellen.', f: 'Auf deiner Box verschlüsselt, bevor etwas dein Haus verlässt — niemand ausser dir kann die Daten lesen. Speicherplatz bei rsync.net in Zürich. Trage in Neo deinen eigenen SSH-Schlüssel ein: Geht die Box kaputt, kommst du nur damit an deine Backups. Nach einer Kündigung bewahren wir sie noch 30 Tage auf.' },
 			mail: { t: 'Managed Mail', d: 'Ein Postfach mit deiner Domain. Der Mail-Anbieter filtert Spam und sorgt dafür, dass deine Mails ankommen. Das Webmail SnappyMail läuft auf deiner Box.', f: 'Braucht eine Domain. MX, SPF, DKIM und DMARC tragen wir ein.' }
 		},
 		planLabel: { 'streamproxy-year': 'Jahresabo', 'llm-month': 'Monatlich', 'vpn-year': 'Jahresabo, empfohlen', 'vpn-month': 'Monatlich kündbar', 'backup-250': '250 GB', 'backup-1000': '1 TB', 'backup-2000': '2 TB', 'mail-month': 'Monatlich kündbar', 'mail-year': 'Jahresabo' } as Record<string, string>,
@@ -139,7 +141,7 @@ const de = {
 		domIncl: 'Preis pro Jahr, inklusive DNS-Einträgen und Einrichtung auf deiner Box. Wir erinnern dich 30 Tage vor Ablauf und verlängern nie ungefragt.', summary: 'Deine Auswahl', nothing: 'Noch nichts gewählt.', live: 'Verfügbarkeit laut Registry (RDAP).', mock: 'Sandbox: erfundene Ergebnisse.'
 	},
 	credits: {
-		title: 'Wer was macht', lead: 'Heimcloud baut auf der Arbeit vieler anderer auf. Hier stehen alle Projekte und Partner, mit Lizenz und Link.',
+		title: 'Wer macht was?', lead: 'Heimcloud baut auf der Arbeit vieler anderer auf. Hier stehen alle Projekte und Partner, mit Lizenz und Link.',
 		projects: 'Open-Source-Projekte', apps: 'Apps in Neo, die wir auf der Startseite zeigen', assets: 'Fotos und Bilder', asset: 'Bild', author: 'Urheber', icons: 'Die App-Symbole stammen aus den oben genannten Projekten und sind in Neo enthalten. Die Zeichnung der Box auf der Startseite ist von uns.', use: 'Verwendung', partners: 'Firmen, deren Dienste wir einkaufen', does: 'Was es macht', we: 'Was Heimcloud damit macht', licence: 'Lizenz', terms: 'AGB', name: 'Projekt', partner: 'Partner',
 		ours: 'Von uns selbst geschrieben', oursText: 'Diese Website mit Shop, Mitgliederbereich, Buchhaltung und KI-Guthaben sowie das Neo-Plugin heimcloud/club. Neo selbst ist ein eigenes Projekt von madebydamo.',
 		marks: 'Alle Namen und Marken gehören ihren Inhabern. Ihre Nennung bedeutet keine Partnerschaft oder Empfehlung durch diese Firmen und Projekte.', font: 'Schriften'
@@ -167,7 +169,7 @@ const de = {
 		online: 'Verbunden', offline: 'Meldet sich nicht', never: 'Noch keine Meldung', last: 'Letzte Meldung', version: 'Neo-Version', hash: 'Einstellungen', inSync: 'aktuell', outSync: 'Neue Einstellungen sind noch nicht übernommen', key: 'SSH-Fingerabdruck', inspect: 'Übermittelte Einstellungen ansehen', inspectHint: 'Genau diese Werte holt dein Server bei uns ab. Passwörter und Schlüssel sind verdeckt.', isPublic: 'Öffentlicher Server', makePublic: 'Als öffentlichen Server verwenden', publicHint: 'Tunnel, Domain und Webmail laufen auf einem Server.', revoke: 'Verbindung trennen', revokeSure: 'Trennen? Der Server verliert seinen VPN-Port und bekommt keine Einstellungen mehr.', err: 'Der Server meldet',
 		reason: { off: 'Nicht gebucht', provisioning: 'Wird eingerichtet', needs_domain: 'Wartet auf eine Domain', needs_mailbox: 'Wartet auf deine Adresse', other_machine: 'Läuft auf deinem anderen Server' } as Record<string, string>,
 		services: 'Meine Dienste', noServices: 'Du hast noch keine Dienste gebucht.', book: 'Dienste ansehen', paidTo: 'Bezahlt bis', until: 'Läuft aus am', pastDue: 'Zahlung offen', cancel: 'Kündigen', cancelSure: 'Kündigen? Der Dienst läuft bis zum Ende der bezahlten Zeit weiter.',
-		vpnTitle: 'AirVPN', vpnText: 'Dieses Konto gehört nur dir. Bis zu 5 Geräte sind möglich. Deine Neo-Server richten wir ein, Handy und Laptop verwaltest du direkt bei AirVPN.', vpnLink: 'AirVPN-Kundenbereich öffnen', reveal: 'Zugangsdaten anzeigen', hide: 'Zugangsdaten verbergen', user: 'Benutzername', pass: 'Passwort', server: 'Server', ip: 'WireGuard-IP', port: 'Port', device: 'Gerät', vpnWait: 'Wir richten dein AirVPN-Konto ein. Du bekommst Bescheid, sobald es bereit ist.', vpnNone: 'Verbinde zuerst einen Neo-Server.',
+		vpnTitle: 'VPN', vpnText: 'Dein eigenes Konto bei AirVPN. Es gehört nur dir. Bis zu 5 Geräte sind möglich. Deine Neo-Server richten wir ein, Handy und Laptop verwaltest du direkt bei AirVPN.', vpnLink: 'AirVPN-Kundenbereich öffnen', reveal: 'Zugangsdaten anzeigen', hide: 'Zugangsdaten verbergen', user: 'Benutzername', pass: 'Passwort', server: 'Server', ip: 'WireGuard-IP', port: 'Port', device: 'Gerät', vpnWait: 'Wir richten dein AirVPN-Konto ein. Du bekommst Bescheid, sobald es bereit ist.', vpnNone: 'Verbinde zuerst einen Neo-Server.',
 		llmTitle: 'KI-Guthaben', llmSpent: 'Diesen Monat verbraucht', llmReq: 'Anfragen', llmModels: 'Modelle', topup: (v: string) => `${v} nachladen`, llmNote: 'Am Ersten jedes Monats startet dein Monatsbudget neu. Nachgeladenes Guthaben gilt bis Ende Monat.',
 		domTitle: 'Domains und Zugang', domNone: 'Noch keine Domain.', domOwn: 'Eigene Domain verbinden', domOwnHint: 'Eine Domain, die du schon besitzt, zum Beispiel home.muster.ch.', connect: 'Verbinden', primary: 'Hauptdomain', makePrimary: 'Zur Hauptdomain machen', expires: 'Bezahlt bis', renew: 'Um ein Jahr verlängern', pending: 'Wird registriert', dns: 'DNS-Einträge', dnsLive: 'Von uns eingetragen', dnsSim: 'Simuliert', dnsManual: 'Bitte trage diese Einträge bei deinem Domain-Anbieter ein.', dnsNone: 'Noch keine Einträge. Sie entstehen mit Streamproxy oder Managed Mail.', badDomain: 'Das ist keine gültige Domain.', domExists: 'Diese Domain ist hier schon eingetragen.', tunnel: 'Tunnel', edges: 'Edge-Server',
 		bkTitle: 'Offsite-Backup', bkHost: 'Ziel', bkQuota: 'Speicher', bkFor: 'Eingerichtet für', bkWait: 'Wird eingerichtet, sobald ein Neo-Server verbunden ist.',
@@ -196,11 +198,11 @@ const en: Dict = {
 	bar: {
 		label: 'Your selection', own: 'Own Neo', ownHint: 'Add a box', mailIn: 'Your device', mailInHint: 'you send it in', change: 'Change the box', removeBox: 'Remove the box',
 		noDomain: 'No domain', domain: 'Domain', nothing: 'Nothing chosen yet', nothingHint: 'Choose a box, a service or a domain first.', checkout: 'Checkout', chosen: 'chosen',
-		s: { streamproxy: 'Proxy', llm: 'AI', vpn: 'AirVPN', backup: 'Backup', mail: 'Mail' },
-		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Own drive' }
+		s: { streamproxy: 'Proxy', llm: 'AI', vpn: 'VPN', backup: 'Backup', mail: 'Mail' },
+		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Own drive' }, withoutNeo: 'without Neo'
 	},
 	sandbox: 'DEV / SANDBOX MODE — Stripe test card 4242 4242 4242 4242 · All providers are simulated, nothing is bought',
-	nav: { hardware: 'Hardware', flash: 'Send us your device', club: 'Club services', credits: 'Who does what', account: 'Account', cart: 'Cart', menu: 'Menu', other: 'Deutsch' },
+	nav: { hardware: 'Hardware', flash: 'Send us your device', club: 'Club services', verein: 'The club', credits: 'Who does what', account: 'Account', cart: 'Cart', menu: 'Menu', other: 'Deutsch' },
 	footer: { line: 'A Swiss Verein that makes self-hosting easy. Not for profit.', legal: 'Legal notice, privacy, terms', source: 'Source code', why: 'Why a club?', built: 'Runs on Neo, NixOS, SvelteKit and SQLite.' },
 	home: {
 		title: 'Heimcloud: your own server at home',
@@ -230,30 +232,30 @@ const en: Dict = {
 		vereinTitle: 'Why a Swiss club (Verein), not a company?',
 		verein: 'Because we want the same thing as Neo: real privacy and digital independence, for people without a technical background too. That does not take investors. It takes people who help each other.',
 		why: [
-			{ t: 'The same goal as Neo', d: 'Privacy, digital sovereignty, open source, and a server of your own that anyone can use. No venture capital, no growth at all costs, no subscription trap.' },
-			{ t: 'No profit for shareholders', d: 'A Verein under Art. 60 ff. of the Swiss Civil Code (ZGB) has no shareholders who take out profits. Any surplus goes into shared infrastructure, better guides and open-source work.' },
-			{ t: 'Free to leave at any time', d: 'Your box and your data belong 100% to you. You can cancel any service at any time and keep running Neo on your own, for free.' }
+			{ t: 'Privacy as the main goal', d: 'The same ideal as Neo: real privacy, digital sovereignty, open source and a home server that non-technical people can use.' },
+			{ t: 'No need for outside capital', d: 'A Swiss Verein (Art. 60 ff. ZGB) has no shareholders and needs no venture capital. Member fees cover real running costs: publishing on the internet while staying private is still not free — a public IP and a domain almost always cost money. VPN, AI and backups are optional, though as soon as private data lives on the box, backing it up is essential. Any surplus goes back into shared infrastructure, guides and open source.' },
+			{ t: 'You can leave at any time', d: 'Hardware, data and software are 100% yours. You can cancel any club service at any time and keep running Neo yourself for free.' }
 		],
 		whyMore: 'Why we are a club', whyClub: 'See the club services',
 		vereinPhoto: 'Lake Zurich and the Alps.',
 		mapTitle: 'How your box connects to the world',
 		mapLead: 'Your Neo runs the plugin github:heimcloud/club. It fetches only the settings for the services you use. Pick a service to see the route your data takes.',
 		map: {
-			streamproxy: { t: 'Access from anywhere', d: 'Your box opens a tunnel to our edge servers by itself. Through it you reach your apps from anywhere. You change nothing on your router. Traffic is only decrypted on your box, so we cannot read it.' },
-			backup: { t: 'Offsite backup', d: 'Every night a copy of your data goes to Zurich. Your box encrypts it first. Only you have the key.' },
-			vpn: { t: 'AirVPN', d: 'The apps you choose go online through a VPN server instead of your home connection. Each box gets its own keys and its own forwarded port.' },
+			streamproxy: { t: 'Access from anywhere', d: 'Your box opens a tunnel to our edge servers by itself. It is required to open your apps from the public internet — without router port forwarding or renting your own VPS. Without it, you reach them only on your home Wi-Fi (or through Tailscale/NetBird). Traffic is only decrypted on your box, so we cannot read it.' },
+			backup: { t: 'Offsite backup', d: 'Saves an encrypted copy of your photos, documents and app data in Zurich every night. If your server breaks, is stolen or damaged, you can restore everything. Only you have the key.' },
+			vpn: { t: 'VPN', d: 'Improves your privacy on the open web: the apps you choose go online through a VPN server instead of your home IP. Each box gets its own keys and its own forwarded port.' },
 			llm: { t: 'AI credit', d: 'Your assistant Hermes uses language models through OpenRouter. When your monthly budget is used up, it takes a break. We store only the number and cost of requests, never the text.' },
 			mail: { t: 'Managed mail', d: 'A specialised mail provider receives and sends your mail. You read and write it in the webmail on your own box.' }
 		},
-		mapNodes: { home: 'In your home', box: 'Your Neo box', edge: 'Heimcloud edge', net: 'Internet', meter: 'Monthly AI budget', budget: 'Budget', backup: 'rsync.net Zurich', vpn: 'AirVPN', llm: 'OpenRouter', mail: 'Mail provider', visitors: 'Family, friends, phone' },
+		mapNodes: { home: 'In your home', box: 'Your Neo box', edge: 'Heimcloud edge', net: 'Internet', meter: 'Monthly AI budget', budget: 'Budget', backup: 'rsync.net Zurich', vpn: 'VPN server', llm: 'OpenRouter', mail: 'Mail provider', visitors: 'Family, friends, phone' },
 		priceTitle: 'What it costs and who runs it',
 		priceLead: 'You pay only for what you need and can cancel each service separately. There is no base fee.',
 		priceHead: { service: 'Service', does: 'What you get', who: 'Operated by', price: 'Price' },
 		does: {
-			streamproxy: 'Reach your apps from anywhere, without touching your router.',
+			streamproxy: 'Required to open your apps from the public internet — without router port forwarding or renting your own VPS.',
 			llm: 'Credit for your AI assistant. You never pay more than CHF 5.00 a month unless you top up yourself.',
-			vpn: 'Your own AirVPN account for up to 5 devices, phone and laptop included.',
-			backup: '250 GB, 1 TB or 2 TB, encrypted on your box.',
+			vpn: 'More privacy on the open web, for chosen apps on your server and up to 4 personal devices.',
+			backup: 'An encrypted copy of your data off-site every night, so you can restore everything. 250 GB, 1 TB or 2 TB.',
 			mail: 'A mailbox on your domain, spam filter, and webmail on your box.',
 			domain: 'Popular endings such as .ch, .com and .swiss, set up for your box.'
 		},
@@ -269,6 +271,8 @@ const en: Dict = {
 			zimablade: 'The ZimaBlade in a photo by its maker. The NAS kit adds the open frame for two hard drives.',
 			minipc: 'An example of the Compact x86 Mini-PC: an Intel NUC8. Your model may look different.'
 		},
+		ownShort: 'Without Neo pre-installed',
+		ownNote: 'Without a drive we ship hardware only — we cannot pre-install Neo. Ordering hardware through the club is still completely fine; you install your own drive and Neo yourself (free, open source).', ownPick: 'Pick an SSD or HDD above for a ready-to-plug box.',
 		neoTitle: 'Neo is already on it', neo: 'Plug it in, open it in your browser, turn on your apps. That is all.',
 		base: 'Box', storage: 'Storage', next: 'Next: Add club services & domain', skip: 'Skip to checkout', servicesHint: 'Services and domain are optional. You can also add them later.',
 		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', adapter: 'On the ZimaBoard and the ZimaBlade, the NVMe drive sits on a PCIe card. The card is included in the price.',
@@ -295,17 +299,17 @@ const en: Dict = {
 	club: {
 		title: 'Club services', lead: 'For every Neo, whether from us or built by you. Pick only what you need and cancel whenever you like.',
 		accessTitle: 'How the services fit into your Neo', access: [
-			{ t: 'Streamproxy', d: 'Lets you reach your apps when you are away. In Neo you decide which app is open and which one needs a login.' },
+			{ t: 'Streamproxy', d: 'Required to open your apps from the public internet — without router port forwarding or renting your own VPS. Without Streamproxy you reach them only on your home Wi-Fi (or through Tailscale/NetBird). In Neo you decide per app what is public and what needs a login.' },
 			{ t: 'Domain', d: 'Gives your box and each app its own address.' },
-			{ t: 'AirVPN', d: 'Sends the apps you choose to the internet through a VPN server.' },
-			{ t: 'Backup', d: 'Leaves your home encrypted. Nobody can get in this way.' }
+			{ t: 'VPN', d: 'Improves your privacy on the open web: chosen apps on your server (such as browser or search) plus up to 4 personal devices (phone, laptop) go online through a VPN server instead of your home IP.' },
+			{ t: 'Backup', d: 'Saves an encrypted copy of all your photos, documents and app data off-site every night. If your server breaks, is stolen or damaged, you can restore everything.' }
 		], accessCaption: 'The access map in Neo: the internet and your home network on the left, the firewall in the middle, your apps on the right.',
 		choose: 'Choose services', none: 'I do not need this', addBox: 'Add a box to the order', changeBox: 'Change the box', usesDomain: 'Runs on', needsDomain: 'You need a domain for this.', pickDomain: 'Choose a domain',
 		s: {
-			streamproxy: { t: 'Streamproxy', d: 'Reach your apps from anywhere, on your own domain. Your box opens the tunnel itself, so you change nothing on your router.', f: 'Works out at CHF 2.50 per month. Needs a domain.' },
+			streamproxy: { t: 'Streamproxy', d: 'Required to open your apps from the public internet — without router port forwarding or renting your own VPS. Without Streamproxy you reach them only on your home Wi-Fi (or through Tailscale/NetBird). In Neo you decide per app what is public and what needs a login.', f: 'Works out at CHF 2.50 per month. Needs a domain. Your box opens the tunnel itself.' },
 			llm: { t: 'AI credit for Hermes', d: 'Credit for the AI assistant on your box. When the monthly budget is used up, it takes a break. You never get a surprise bill.', f: 'Of CHF 5.00, CHF 3.80 goes to OpenRouter. The rest covers payment fees and running costs. You can top up CHF 5.00 or CHF 10.00 at any time.' },
-			vpn: { t: 'AirVPN', d: 'Your own account with AirVPN for up to 5 devices. Each Neo gets its own WireGuard keys and its own forwarded port. You set up phone and laptop directly with AirVPN.', f: 'The yearly plan works out at CHF 5.00 per month.' },
-			backup: { t: 'Offsite backup', d: 'Your box encrypts the data with restic and age and sends it to Zurich every night. Without your key nobody can read it, not even us.', f: 'The storage is with rsync.net in Zurich. Add your own SSH key in Neo: if the box breaks, only that key opens your backups. After you cancel, we keep them for another 30 days.' },
+			vpn: { t: 'VPN', d: 'Improves your privacy on the open web: chosen apps on your server (such as browser or search) plus up to 4 personal devices (phone, laptop) go online through a VPN server instead of your home IP.', f: 'The yearly plan works out at CHF 5.00 per month. Your own account with AirVPN for up to 5 devices; each Neo gets its own WireGuard keys and a forwarded port. You set up phone and laptop there yourself:' },
+			backup: { t: 'Offsite backup', d: 'Saves an encrypted copy of all your photos, documents and app data off-site every night. If your server breaks, is stolen or damaged, you can restore everything.', f: 'Encrypted on your box before it leaves home — nobody else can read your data. Stored at rsync.net in Zurich. Add your own SSH key in Neo: if the box breaks, only that key opens your backups. After you cancel, we keep them for another 30 days.' },
 			mail: { t: 'Managed mail', d: 'A mailbox on your domain. The mail provider filters spam and makes sure your mail arrives. The webmail SnappyMail runs on your box.', f: 'Needs a domain. We set up MX, SPF, DKIM and DMARC.' }
 		},
 		planLabel: { 'streamproxy-year': 'Yearly', 'llm-month': 'Monthly', 'vpn-year': 'Yearly, recommended', 'vpn-month': 'Cancel any month', 'backup-250': '250 GB', 'backup-1000': '1 TB', 'backup-2000': '2 TB', 'mail-month': 'Cancel any month', 'mail-year': 'Yearly' },
@@ -344,7 +348,7 @@ const en: Dict = {
 		online: 'Connected', offline: 'Not reporting', never: 'No report yet', last: 'Last report', version: 'Neo version', hash: 'Settings', inSync: 'up to date', outSync: 'New settings have not been applied yet', key: 'SSH fingerprint', inspect: 'See the settings we send', inspectHint: 'Your server fetches exactly these values from us. Passwords and keys are hidden.', isPublic: 'Public server', makePublic: 'Use as public server', publicHint: 'Tunnel, domain and webmail run on one server.', revoke: 'Disconnect', revokeSure: 'Disconnect? The server loses its VPN port and gets no more settings.', err: 'The server reports',
 		reason: { off: 'Not subscribed', provisioning: 'Being set up', needs_domain: 'Waiting for a domain', needs_mailbox: 'Waiting for your address', other_machine: 'Runs on your other server' },
 		services: 'My services', noServices: 'You have no services yet.', book: 'See the services', paidTo: 'Paid until', until: 'Ends on', pastDue: 'Payment due', cancel: 'Cancel', cancelSure: 'Cancel? The service keeps running until the end of the paid period.',
-		vpnTitle: 'AirVPN', vpnText: 'This account is yours alone. It covers up to 5 devices. We set up your Neo servers. You manage phone and laptop directly with AirVPN.', vpnLink: 'Open the AirVPN client area', reveal: 'Show login', hide: 'Hide login', user: 'Username', pass: 'Password', server: 'Server', ip: 'WireGuard IP', port: 'Port', device: 'Device', vpnWait: 'We are setting up your AirVPN account. We will let you know when it is ready.', vpnNone: 'Connect a Neo server first.',
+		vpnTitle: 'VPN', vpnText: 'Your own account with AirVPN. It is yours alone. It covers up to 5 devices. We set up your Neo servers. You manage phone and laptop directly with AirVPN.', vpnLink: 'Open the AirVPN client area', reveal: 'Show login', hide: 'Hide login', user: 'Username', pass: 'Password', server: 'Server', ip: 'WireGuard IP', port: 'Port', device: 'Device', vpnWait: 'We are setting up your AirVPN account. We will let you know when it is ready.', vpnNone: 'Connect a Neo server first.',
 		llmTitle: 'AI credit', llmSpent: 'Used this month', llmReq: 'Requests', llmModels: 'Models', topup: (v: string) => `Top up ${v}`, llmNote: 'Your monthly budget starts again on the first of each month. Top-ups are valid until the end of the month.',
 		domTitle: 'Domains and access', domNone: 'No domain yet.', domOwn: 'Connect your own domain', domOwnHint: 'A domain you already own, for example home.smith.ch.', connect: 'Connect', primary: 'Main domain', makePrimary: 'Make main domain', expires: 'Paid until', renew: 'Renew for one year', pending: 'Being registered', dns: 'DNS records', dnsLive: 'Set by us', dnsSim: 'Simulated', dnsManual: 'Please add these records at your domain provider.', dnsNone: 'No records yet. Streamproxy or managed mail creates them.', badDomain: 'This is not a valid domain.', domExists: 'This domain is already listed here.', tunnel: 'Tunnel', edges: 'Edge servers',
 		bkTitle: 'Offsite backup', bkHost: 'Target', bkQuota: 'Storage', bkFor: 'Set up for', bkWait: 'This is set up as soon as a Neo server is connected.',

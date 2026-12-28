@@ -62,12 +62,13 @@
 						<label class="choice"><input type="radio" name="storage" value={id} bind:group={storage} /><span><strong>{STORAGE[id].name[lang]}</strong><p>{STORAGE[id].means[lang]}</p></span><span class="num">{STORAGE[id].price ? `+ ${chf(STORAGE[id].price)}` : c.common.free}</span></label>
 					{/each}
 				</div>
-				{#if base !== 'minipc'}<p class="small muted gap">{t.adapter}</p>{/if}
+				{#if cart.hardware?.storage === 'own'}<p class="note warn gap" role="status">{t.ownNote} {t.ownPick}</p>
+				{:else if base !== 'minipc'}<p class="small muted gap">{t.adapter}</p>{/if}
 			</fieldset>
 		</div>
 		<aside class="panel">
 			<h2>{t.yourBox}</h2>
-			<Summary lines={priceCart(cart).lines} existingDomain={cart.existingDomain} {lang} />
+			<Summary lines={priceCart(cart).lines} existingDomain={cart.existingDomain} {lang} brief />
 			<div class="go">
 				<button class="btn primary" name="to" value="club">{t.next}<Icon name="arrow" /></button>
 				<button class="btn quiet" name="to" value="checkout">{t.skip}<Icon name="arrow" /></button>
@@ -77,10 +78,12 @@
 	</div>
 </form>
 
+{#if cart.hardware?.storage !== 'own'}
 <section class="wrap ready" aria-labelledby="ready">
 	<div><h2 id="ready">{t.neoTitle}</h2><p class="lead">{t.neo}</p></div>
 	<Shot shot="services" {lang} />
 </section>
+{/if}
 
 <style>
 	.pick { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; padding-bottom: clamp(2.5rem, 5vw, 4rem); }

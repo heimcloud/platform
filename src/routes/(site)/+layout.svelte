@@ -6,7 +6,7 @@
 	let { data, children } = $props();
 	const t = $derived(dict[data.lang]);
 	const links = $derived([
-		['/hardware', t.nav.hardware], ['/flash-service', t.nav.flash], ['/club', t.nav.club], ['/credits', t.nav.credits]
+		['/hardware', t.nav.hardware], ['/flash-service', t.nav.flash], ['/club', t.nav.club], ['/#verein', t.nav.verein]
 	]);
 	let open = $state(false);
 	$effect(() => {
@@ -42,7 +42,7 @@
 	</div>
 	{#if open}
 		<nav id="menu" class="wrap narrow" aria-label={t.nav.menu}>
-			{#each links as [href, label] (href)}<a {href} aria-current={current(href)}>{label}</a>{/each}
+			{#each links as [href, label] (href)}<a {href} onclick={() => (open = false)} aria-current={current(href)}>{label}</a>{/each}
 			<a href="/account">{t.nav.account}</a>
 			{@render language()}
 		</nav>
@@ -57,8 +57,8 @@
 		<nav aria-label="Footer">
 			<a href="/#verein">{t.footer.why}</a>
 			<a href="/credits">{t.nav.credits}</a>
-			<a href="https://github.com/madebydamo/neo">{t.home.neoLink}</a>
 			<a href="/legal">{t.footer.legal}</a>
+			<a href="https://github.com/madebydamo/neo">{t.home.neoLink}</a>
 			<a href="https://github.com/heimcloud/platform">{t.footer.source}</a>
 			<a href="mailto:{data.contact}">{data.contact}</a>
 		</nav>

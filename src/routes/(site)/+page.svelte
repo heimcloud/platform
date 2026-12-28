@@ -16,7 +16,7 @@
 	const rows = $derived([
 		{ t: c.club.s.streamproxy.t, d: t.does.streamproxy, who: 'Heimcloud', p: [chf(PLANS['streamproxy-year'].price) + yr] },
 		{ t: c.club.s.llm.t, d: t.does.llm, who: 'OpenRouter, Heimcloud', p: [chf(PLANS['llm-month'].price) + mo] },
-		{ t: 'AirVPN', d: t.does.vpn, who: 'AirVPN', p: [chf(PLANS['vpn-year'].price) + yr, chf(PLANS['vpn-month'].price) + mo] },
+		{ t: c.club.s.vpn.t, d: t.does.vpn, who: 'AirVPN', p: [chf(PLANS['vpn-year'].price) + yr, chf(PLANS['vpn-month'].price) + mo] },
 		{ t: c.club.s.backup.t, d: t.does.backup, who: 'rsync.net', p: [chf(PLANS['backup-250'].price) + mo, chf(PLANS['backup-1000'].price) + mo, chf(PLANS['backup-2000'].price) + mo] },
 		{ t: 'Managed Mail', d: t.does.mail, who: 'Migadu / Purelymail', p: [chf(PLANS['mail-month'].price) + mo, chf(PLANS['mail-year'].price) + yr] },
 		{ t: 'Domain', d: t.does.domain, who: 'Hosttech', p: [`.ch ${chf(TLDS.ch.price)}${yr}`] }

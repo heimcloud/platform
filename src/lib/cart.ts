@@ -102,4 +102,7 @@ export const splitTotals = (lines: Line[]): Record<Cadence, number> => {
 /** Every domain the buyer picked, the one they bring along first. */
 export const cartDomains = (c: Cart): string[] => [...(c.existingDomain ? [c.existingDomain] : []), ...c.domains];
 
+/** A box ordered without a drive ships without Neo: there is nothing to install it on. */
+export const withoutDrive = (lines: Pick<Line, 'sku'>[]) => lines.some((l) => l.sku === 'storage-own');
+
 export const needsShipping = (c: Cart) => !!(c.hardware || c.flash);

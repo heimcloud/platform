@@ -39,7 +39,7 @@
 		<div class="build">
 			<div class="slot box">
 				<a href="{hardware}#box" onclick={onleave} title={hw ? t.change : t.ownHint}>
-					{#if hw}<BoxThumb id={hw.base} size="2.75rem" /><span class="text"><strong>{SHORT[hw.base]}</strong><small>Neo</small></span>
+					{#if hw}<BoxThumb id={hw.base} size="2.75rem" /><span class="text"><strong>{SHORT[hw.base]}</strong><small>{hw.storage === 'own' ? t.withoutNeo : 'Neo'}</small></span>
 					{:else}<span class="neo"><img src="/images/neo-logo.svg" alt="" width="26" height="26" /></span><span class="text"><strong>{cart.flash ? t.mailIn : t.own}</strong><small>{cart.flash ? t.mailInHint : `+ ${t.ownHint}`}</small></span>{/if}
 				</a>
 				{#if hw && onremovebox}<button type="button" class="drop" onclick={onremovebox} aria-label={t.removeBox} title={t.removeBox}><Icon name="close" size={14} /></button>{/if}

@@ -1,12 +1,15 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import CadenceTag from '#lib/components/CadenceTag.svelte';
-	import { CADENCES, splitLines, splitTotals, sum, type Line } from '#lib/cart.ts';
+	import { CADENCES, splitLines, splitTotals, sum, withoutDrive, type Line } from '#lib/cart.ts';
 	import type { Lang } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
-	/** `action` adds a control below a line, for example "remove" in the checkout. */
-	let { lines, lang, existingDomain, action }: { lines: Line[]; lang: Lang; existingDomain?: string; action?: Snippet<[{ sku: string; name: string }]> } = $props();
+	/**
+	 * `action` adds a control below a line, for example "remove" in the checkout.
+	 * `brief` leaves out the note about a box without a drive, where the page shows it already.
+	 */
+	let { lines, lang, existingDomain, brief, action }: { lines: Line[]; lang: Lang; existingDomain?: string; brief?: boolean; action?: Snippet<[{ sku: string; name: string }]> } = $props();
 	const t = $derived(dict[lang]);
 	const groups = $derived(splitLines(lines));
 	const totals = $derived(splitTotals(lines));
@@ -20,10 +23,11 @@
 		<h3>{t.cad.title[k]}</h3>
 		<ul>
 			{#each groups[k] as l (l.sku)}
-				<li><span>{l.name[lang]}{@render action?.({ sku: l.sku, name: l.name[lang] })}</span><span class="num">{l.amount ? chf(l.amount) : t.common.free}</span></li>
+				<li><span>{l.name[lang]}{#if withoutDrive([l])}<small>{t.hw.ownShort}</small>{/if}{@render action?.({ sku: l.sku, name: l.name[lang] })}</span><span class="num">{l.amount ? chf(l.amount) : t.common.free}</span></li>
 			{/each}
 		</ul>
 		<p class="sub"><CadenceTag kind={k} {lang} /><span class="num">{chf(totals[k])} {t.cad.unit[k]}</span></p>
+		{#if !brief && withoutDrive(groups[k])}<p class="note warn drive">{t.hw.ownNote}</p>{/if}
 	</section>
 {/each}
 {#if existingDomain}
@@ -46,6 +50,8 @@
 	h3 { font-size: 0.9375rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line-strong); }
 	li, .sub, .own, .total { display: flex; justify-content: space-between; gap: 1rem; margin: 0; max-width: none; font-size: 0.9375rem; line-height: 1.4; }
 	li { padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+	li small { display: block; color: var(--amber-ink); font-size: 0.8125rem; }
+	.drive { margin-top: 1rem; max-width: none; font-size: 0.875rem; }
 	.num { text-align: right; }
 	.sub { padding-top: 0.625rem; align-items: center; font-weight: 600; }
 	.own { margin-top: 1rem; padding: 0.625rem 0; border-block: 1px solid var(--line); overflow-wrap: anywhere; }

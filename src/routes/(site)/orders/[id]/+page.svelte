@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { refreshAll } from '$app/navigation';
 	import CadenceTag from '#lib/components/CadenceTag.svelte';
-	import { cadenceOf } from '#lib/cart.ts';
+	import { cadenceOf, withoutDrive } from '#lib/cart.ts';
 	import { dateTimeText, dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
 	let { data } = $props();
@@ -63,6 +63,7 @@
 				{#if o.refunded}<tr><td>{t.refunded}</td><td class="num">{chf(-o.refunded)}</td></tr>{/if}
 			</tfoot>
 		</table>
+		{#if withoutDrive(o.lines) && !closed}<p class="note warn drive">{c.hw.ownNote}</p>{/if}
 	</aside>
 </div>
 
@@ -72,6 +73,7 @@
 	h2 { font-size: 1.375rem; margin-bottom: 0.75rem; }
 	aside h2 { margin-bottom: 0.25rem; }
 	aside table { margin-top: 0.75rem; }
+	.drive { margin-top: 1rem; font-size: 0.875rem; }
 	ol { border-top: 1px solid var(--line-strong); }
 	li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.75rem 0 0.75rem 1.75rem; border-bottom: 1px solid var(--line); position: relative; color: var(--graphite); }
 	li::before { content: ''; position: absolute; left: 0.25rem; top: 1.25rem; width: 0.625rem; height: 0.625rem; border: 1.5px solid var(--line-strong); border-radius: 50%; }

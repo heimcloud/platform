@@ -51,7 +51,7 @@ export interface Partner { name: string; url: string; terms: string; does: Text;
 export const PARTNERS: Partner[] = [
 	{ name: 'AirVPN', url: 'https://airvpn.org', terms: 'https://airvpn.org/tos/',
 		does: { de: 'Betreibt das VPN-Netz, die Konten und die Portweiterleitung.', en: 'Runs the VPN network, the accounts and the port forwarding.' },
-		we: { de: 'Wir kaufen für dich ein eigenes Konto und richten deine Box ein. Mehr nicht.', en: 'We buy an account for you alone and set up your box. Nothing more.' } },
+		we: { de: 'Wir kaufen für dich ein eigenes Konto für bis zu 5 Geräte und richten deine Box ein. Jeder Neo erhält eigene WireGuard-Schlüssel und einen weitergeleiteten Port.', en: 'We buy an account for you alone, for up to 5 devices, and set up your box. Each Neo gets its own WireGuard keys and a forwarded port.' } },
 	{ name: 'rsync.net', url: 'https://www.rsync.net', terms: '',
 		does: { de: 'Speichert die verschlüsselten Backups in Zürich.', en: 'Stores the encrypted backups in Zurich.' },
 		we: { de: 'Wir mieten den Platz und teilen ihn auf. Verschlüsselt wird auf deiner Box.', en: 'We rent the space and share it out. Your box does the encryption.' } },

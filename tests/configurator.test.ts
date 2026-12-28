@@ -1,6 +1,6 @@
 import type { Cookies } from '@sveltejs/kit';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { cartDomains, parseCart, priceCart, type Cart } from '../src/lib/cart.ts';
+import { cartDomains, parseCart, priceCart, withoutDrive, type Cart } from '../src/lib/cart.ts';
 import { patchCart } from '../src/lib/cartCookie.ts';
 import { POPULAR_TLDS, domainPrice, normalizeOwnDomain } from '../src/lib/catalog.ts';
 import { readCart } from '../src/lib/server/http.ts';
@@ -59,6 +59,12 @@ test('a domain the buyer owns is free and never registered as well', () => {
 	expect(parseCart({ existingDomain: 'keine domain' })).not.toHaveProperty('existingDomain');
 	expect(normalizeOwnDomain('home.muster.ch')).toBe('home.muster.ch');
 	expect(normalizeOwnDomain('www.ch')).toBe('www.ch');
+});
+test('only a box with the buyer\'s own drive is marked as shipped without Neo', () => {
+	const marked = (cart: object) => withoutDrive(priceCart(parseCart(cart)).lines);
+	expect(marked({ hardware: { base: 'minipc', storage: 'own' }, plans: ['vpn-year'] })).toBe(true);
+	expect(marked({ hardware: { base: 'minipc', storage: 'nvme1' } })).toBe(false);
+	expect(marked({ flash: { device: 'NUC' }, plans: ['vpn-year'] })).toBe(false);
 });
 test('the domain search offers every ending with a yearly price, the typed one first', async () => {
 	const url = new URL('https://dev.heimcloud.site/api/domains/check?query=meinefamilie.dev');
