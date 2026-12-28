@@ -74,13 +74,12 @@ export const PARTNERS: Partner[] = [
 
 export interface Asset { name: Text; url: string; author: string; authorUrl?: string; licence: string; licenceUrl: string; use: Text }
 const CC = { licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/' };
-const ZIMA = { author: 'IceWhaleTech / ZimaSpace', authorUrl: 'https://github.com/IceWhaleTech/ZimaDocs', licence: 'MIT', licenceUrl: 'https://github.com/IceWhaleTech/ZimaDocs/blob/main/LICENSE',
-	use: { de: 'Produktfoto des Herstellers aus den ZimaDocs. Als Ausschnitt gezeigt.', en: 'Product photo by the maker, from ZimaDocs. Shown cropped.' } };
 const NEO = { author: 'madebydamo/neo', authorUrl: 'https://github.com/madebydamo/neo', licence: 'MIT', licenceUrl: 'https://github.com/madebydamo/neo/blob/master/LICENSE' };
 /** Photos need their author next to the picture too: see Credit.svelte. */
 export const PHOTOS = {
-	zimaboard: { name: { de: 'ZimaBoard mit Zubehör', en: 'ZimaBoard with accessories' }, url: 'https://github.com/IceWhaleTech/ZimaDocs/blob/main/source/images/Get-Started-with-ZimaBoard/quickstart-preparation.jpg', ...ZIMA },
-	zimablade: { name: { de: 'ZimaBlade', en: 'ZimaBlade' }, url: 'https://github.com/IceWhaleTech/ZimaDocs/blob/main/source/images/guides/zimablade-single-board-server-for-cyber-native.jpg', ...ZIMA },
+	// A shop photo, not from the MIT-licensed ZimaDocs: the rights stay with the maker.
+	zimablade: { name: { de: 'ZimaBlade NAS Kit', en: 'ZimaBlade NAS Kit' }, url: 'https://shop.zimaspace.com', author: 'IceWhale / ZimaSpace', licence: '© IceWhale', licenceUrl: 'https://shop.zimaspace.com',
+		use: { de: 'Offizielles Produktfoto des Herstellers (DeskBuild NAS Kit). Teils als Ausschnitt gezeigt.', en: 'Official product photo by the maker (DeskBuild NAS Kit). Partly shown cropped.' } },
 	minipc: { name: { de: 'Mini-PC «Intel NUC8»', en: 'Mini PC “Intel NUC8”' }, url: 'https://commons.wikimedia.org/wiki/File:Intel_NUC8.jpg', author: 'Laserlicht', ...CC,
 		use: { de: 'Wikimedia Commons. Verkleinert.', en: 'Wikimedia Commons. Reduced in size.' } },
 	alps: { name: { de: 'Zürichsee «Alps from Zurich»', en: 'Lake Zurich “Alps from Zurich”' }, url: 'https://commons.wikimedia.org/wiki/File:Alps_from_zurich.jpg', author: 'Matias Senger (Yabqnoc6fty)', ...CC,
@@ -92,7 +91,6 @@ export const ASSETS: Asset[] = [
 		use: { de: 'Unverändert aus der Dokumentation von Neo.', en: 'Unchanged, from the Neo documentation.' } },
 	{ name: { de: 'Logo von Neo', en: 'Neo logo' }, url: 'https://github.com/madebydamo/neo/blob/master/cli/static/neo-icon.svg', ...NEO,
 		use: { de: 'Unverändert. Auch das Logo von Heimcloud ist daraus entstanden: Wir haben Farben und Schweizerkreuz ergänzt.', en: 'Unchanged. The Heimcloud logo is based on it: we changed the colours and added the Swiss cross.' } },
-	PHOTOS.zimaboard,
 	PHOTOS.zimablade,
 	PHOTOS.minipc,
 	PHOTOS.alps

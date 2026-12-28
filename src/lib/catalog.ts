@@ -5,39 +5,50 @@ export type Text = Record<Lang, string>;
 export type Interval = 'month' | 'year';
 export type ServiceId = 'streamproxy' | 'llm' | 'vpn' | 'backup' | 'mail';
 
+/** `photo` names the picture in shots.ts, its caption in i18n.ts and its author in credits.ts. */
 export const HARDWARE = {
-	zimaboard: {
-		price: 29900,
-		name: { de: 'ZimaBoard 832 Kit', en: 'ZimaBoard 832 Kit' },
+	zimablade8: {
+		price: 21900,
+		name: { de: 'ZimaBlade NAS Kit (8 GB RAM)', en: 'ZimaBlade NAS Kit (8 GB RAM)' },
 		fit: {
-			de: 'Der günstige Einstieg: Fotos, Passwörter und Kalender für einen Haushalt.',
-			en: 'The affordable start: photos, passwords and calendars for one household.'
+			de: 'Der günstige Einstieg mit 2-Bay-NAS-Rahmen: Fotos, Passwörter, Kalender und Backups für einen Haushalt.',
+			en: 'The affordable start with 2-bay NAS tray: photos, passwords, calendars and backups for one household.'
 		},
-		specs: ['Intel Celeron N3450', '8 GB RAM', '2 × Gigabit Ethernet', '2 × SATA, 1 × PCIe'],
-		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own']
+		specs: {
+			de: ['Intel Celeron 7700 (Quad-Core)', '8 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-Bay-Rahmen), 1 × PCIe'],
+			en: ['Intel Celeron 7700 (Quad-Core)', '8 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-bay tray), 1 × PCIe']
+		},
+		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own'],
+		photo: 'zimablade'
 	},
-	zimablade: {
-		price: 44900,
-		name: { de: 'ZimaBlade NAS Kit', en: 'ZimaBlade NAS Kit' },
+	zimablade16: {
+		price: 24900,
+		name: { de: 'ZimaBlade NAS Kit (16 GB RAM)', en: 'ZimaBlade NAS Kit (16 GB RAM)' },
 		fit: {
-			de: 'Für grosse Sammlungen: zwei Festplatten im offenen Rahmen.',
-			en: 'For large collections: two hard drives in an open frame.'
+			de: 'Mehr Arbeitsspeicher für grössere Fotosammlungen, Immich-Suche, Paperless und mehrere Nutzer.',
+			en: 'More memory for larger photo libraries, Immich search, Paperless and multiple users.'
 		},
-		specs: ['Intel Celeron, Quad-Core', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA, 1 × PCIe'],
-		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own']
+		specs: {
+			de: ['Intel Celeron 7700 (Quad-Core)', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-Bay-Rahmen), 1 × PCIe'],
+			en: ['Intel Celeron 7700 (Quad-Core)', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-bay tray), 1 × PCIe']
+		},
+		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own'],
+		photo: 'zimablade'
 	},
 	minipc: {
-		price: 54900,
-		name: { de: 'Compact x86 Mini-PC', en: 'Compact x86 Mini-PC' },
+		price: 39900,
+		name: { de: 'Compact x86 Mini-PC (16 GB RAM)', en: 'Compact x86 Mini-PC (16 GB RAM)' },
 		fit: {
 			de: 'Die meiste Rechenleistung, im geschlossenen Gehäuse und sehr leise.',
 			en: 'The most computing power, in a closed case and very quiet.'
 		},
-		specs: ['x86-64, Quad-Core', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'],
-		storage: ['nvme1', 'nvme2', 'own']
+		specs: { de: ['x86-64, Quad-Core', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'], en: ['x86-64, Quad-Core', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'] },
+		storage: ['nvme1', 'nvme2', 'own'],
+		photo: 'minipc'
 	}
 } as const;
 export type HardwareId = keyof typeof HARDWARE;
+export type BoxPhoto = (typeof HARDWARE)[HardwareId]['photo'];
 
 export const STORAGE = {
 	nvme1: { price: 8900, name: { de: '1 TB NVMe', en: '1 TB NVMe' }, means: { de: '≈ 250 000 Fotos', en: '≈ 250,000 photos' } },
@@ -47,6 +58,8 @@ export const STORAGE = {
 	own: { price: 0, name: { de: 'Eigene Disk', en: 'Bring my own drive' }, means: { de: 'Ohne vorinstalliertes Neo. Du baust deine Disk selbst ein.', en: 'Without Neo pre-installed. You install your own drive.' } }
 } as const;
 export type StorageId = keyof typeof STORAGE;
+/** The cheapest box with a drive, so with Neo on it. The home page shows it as the starting price. */
+export const BOX_FROM = HARDWARE.zimablade8.price + STORAGE.nvme1.price;
 
 export const SHIPPING_CHF15 = 1500;
 export const FLASH_PRICE = 8900;

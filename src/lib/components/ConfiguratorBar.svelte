@@ -17,7 +17,7 @@
 		onremovebox?: () => void;
 	}
 	let { cart, lang, page, form, onleave, onremovebox }: Props = $props();
-	const SHORT: Record<HardwareId, string> = { zimaboard: 'ZimaBoard', zimablade: 'ZimaBlade', minipc: 'Mini-PC' };
+	const SHORT: Record<HardwareId, string> = { zimablade8: 'ZimaBlade 8 GB', zimablade16: 'ZimaBlade 16 GB', minipc: 'Mini-PC' };
 	const c = $derived(dict[lang]);
 	const t = $derived(c.bar);
 	const lines = $derived(priceCart(cart).lines);

@@ -1,4 +1,5 @@
-import type { HardwareId, Lang } from '#lib/catalog.ts';
+import { BOX_FROM, type BoxPhoto, type Lang } from '#lib/catalog.ts';
+import { chf } from '#lib/money.ts';
 
 const de = {
 	common: {
@@ -32,7 +33,7 @@ const de = {
 		cta: 'Box zusammenstellen', cta2: 'Was ist Neo?',
 		pathsTitle: 'So fängst du an',
 		paths: [
-			{ href: '/hardware', t: 'Fertige Box kaufen', d: 'Wir bauen sie zusammen, installieren Neo und testen sie. Du steckst zwei Kabel ein.', p: 'ab CHF 299.00' },
+			{ href: '/hardware', t: 'Fertige Box kaufen', d: 'Wir bauen sie zusammen, installieren Neo und testen sie. Du steckst zwei Kabel ein.', p: `ab ${chf(BOX_FROM)}` },
 			{ href: '/flash-service', t: 'Dein Gerät einsenden', d: 'Du hast schon einen passenden Mini-PC? Schick ihn uns. Wir installieren Neo und senden ihn versichert zurück.', p: 'CHF 89.00' },
 			{ href: '/club', t: 'Nur die Dienste nutzen', d: 'Dein Neo läuft schon? Hol dir dazu, was du brauchst: Zugang von unterwegs, Backups, Mail oder KI-Guthaben.', p: 'ab CHF 30.00 / Jahr' }
 		],
@@ -88,15 +89,14 @@ const de = {
 	hw: {
 		title: 'Stell deine Box zusammen', lead: 'Wir bestellen die Teile, bauen die Box zusammen, installieren Neo und testen alles. Dann schicken wir sie dir per PostPac Priority.',
 		photo: {
-			zimaboard: 'Das ZimaBoard auf dem Foto des Herstellers. Netzteil, Kabel und Disk können bei deiner Box anders aussehen.',
-			zimablade: 'Das ZimaBlade auf dem Foto des Herstellers. Beim NAS-Kit kommt der offene Rahmen für zwei Festplatten dazu.',
+			zimablade: 'Das ZimaBlade NAS Kit auf dem Foto des Herstellers, ohne Disk. Netzteil und Kabel können bei deiner Box anders aussehen.',
 			minipc: 'Ein Beispiel für den Compact x86 Mini-PC: Intel NUC8. Dein Modell kann anders aussehen.'
-		} as Record<HardwareId, string>,
+		} as Record<BoxPhoto, string>,
 		ownShort: 'Ohne vorinstalliertes Neo',
 		ownNote: 'Ohne Disk liefern wir nur die Hardware — wir können Neo nicht vorinstallieren. Hardware über den Verein zu bestellen ist trotzdem völlig in Ordnung; du baust deine Disk ein und installierst Neo selbst (gratis, Open Source).', ownPick: 'Für eine startklare Box wähle oben eine SSD oder Festplatte.',
 		neoTitle: 'Neo ist schon drauf', neo: 'Einstecken, im Browser öffnen, Apps einschalten. Mehr ist es nicht.',
 		base: 'Box', storage: 'Speicher', next: 'Weiter: Dienste & Domain wählen', skip: 'Direkt zur Kasse', servicesHint: 'Dienste und Domain sind freiwillig. Du kannst sie auch später dazubuchen.',
-		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', adapter: 'Beim ZimaBoard und beim ZimaBlade steckt die NVMe-SSD auf einer PCIe-Karte. Die Karte ist im Preis inbegriffen.',
+		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', adapter: 'Beim ZimaBlade steckt die NVMe-SSD auf einer PCIe-Karte. Die Karte ist im Preis inbegriffen.',
 		note: 'Garantie: 2 Jahre auf neue Hardware.'
 	},
 	flash: {
@@ -211,7 +211,7 @@ const en: Dict = {
 		cta: 'Build your box', cta2: 'What is Neo?',
 		pathsTitle: 'How to get started',
 		paths: [
-			{ href: '/hardware', t: 'Buy a ready-made box', d: 'We assemble it, install Neo and test it. You plug in two cables.', p: 'from CHF 299.00' },
+			{ href: '/hardware', t: 'Buy a ready-made box', d: 'We assemble it, install Neo and test it. You plug in two cables.', p: `from ${chf(BOX_FROM)}` },
 			{ href: '/flash-service', t: 'Send us your device', d: 'Already have a suitable mini PC? Send it to us. We install Neo and return it insured.', p: 'CHF 89.00' },
 			{ href: '/club', t: 'Just use the services', d: 'Already running Neo? Add what you need: access from anywhere, backups, mail or AI credit.', p: 'from CHF 30.00 / year' }
 		],
@@ -267,15 +267,14 @@ const en: Dict = {
 	hw: {
 		title: 'Build your box', lead: 'We order the parts, put the box together, install Neo and test everything. Then we send it to you by PostPac Priority.',
 		photo: {
-			zimaboard: 'The ZimaBoard in a photo by its maker. Power supply, cables and drive may look different in your box.',
-			zimablade: 'The ZimaBlade in a photo by its maker. The NAS kit adds the open frame for two hard drives.',
+			zimablade: 'The ZimaBlade NAS Kit in a photo by its maker, without a drive. Power supply and cables may look different in your box.',
 			minipc: 'An example of the Compact x86 Mini-PC: an Intel NUC8. Your model may look different.'
 		},
 		ownShort: 'Without Neo pre-installed',
 		ownNote: 'Without a drive we ship hardware only — we cannot pre-install Neo. Ordering hardware through the club is still completely fine; you install your own drive and Neo yourself (free, open source).', ownPick: 'Pick an SSD or HDD above for a ready-to-plug box.',
 		neoTitle: 'Neo is already on it', neo: 'Plug it in, open it in your browser, turn on your apps. That is all.',
 		base: 'Box', storage: 'Storage', next: 'Next: Add club services & domain', skip: 'Skip to checkout', servicesHint: 'Services and domain are optional. You can also add them later.',
-		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', adapter: 'On the ZimaBoard and the ZimaBlade, the NVMe drive sits on a PCIe card. The card is included in the price.',
+		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', adapter: 'On the ZimaBlade, the NVMe drive sits on a PCIe card. The card is included in the price.',
 		note: 'Warranty: 2 years on new hardware.'
 	},
 	flash: {

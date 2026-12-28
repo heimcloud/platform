@@ -15,12 +15,14 @@
 	import { SHOTS } from '#lib/shots.ts';
 	let { data } = $props();
 	const BOXES = Object.keys(HARDWARE) as HardwareId[];
+	const PICTURES = [...new Set(BOXES.map((id) => HARDWARE[id].photo))];
 	const lang = $derived(data.lang);
 	const c = $derived(dict[lang]);
 	const t = $derived(c.hw);
-	const init = () => data.cart.hardware ?? { base: 'zimaboard' as HardwareId, storage: 'nvme1' as StorageId };
+	const init = () => data.cart.hardware ?? { base: 'zimablade8' as HardwareId, storage: 'nvme1' as StorageId };
 	let base = $state<HardwareId>(init().base);
 	let storage = $state<StorageId>(init().storage);
+	const photo = $derived(HARDWARE[base].photo);
 	const drives = $derived(HARDWARE[base].storage as readonly StorageId[]);
 	$effect(() => {
 		if (!drives.includes(storage)) storage = 'nvme1';
@@ -38,17 +40,17 @@
 
 <form method="POST" action="/hardware" class="wrap below-bar" id="box" onchange={save}>
 	<div class="pick">
-		<!-- All three photos are there from the start, so a click changes the picture at once. -->
+		<!-- All photos are there from the start, so a click changes the picture at once. -->
 		<figure>
-			<div class="stage">{#each BOXES as id (id)}<img class={[id, { on: id === base }]} src={SHOTS[id].src} alt={SHOTS[id].alt[lang]} width={SHOTS[id].w} height={SHOTS[id].h} fetchpriority={id === base ? 'high' : 'auto'} />{/each}</div>
-			<figcaption>{t.photo[base]} <Credit photo={base} {lang} /></figcaption>
+			<div class="stage">{#each PICTURES as id (id)}<img class={[id, { on: id === photo }]} src={SHOTS[id].src} alt={SHOTS[id].alt[lang]} width={SHOTS[id].w} height={SHOTS[id].h} fetchpriority={id === photo ? 'high' : 'auto'} />{/each}</div>
+			<figcaption>{t.photo[photo]} <Credit {photo} {lang} /></figcaption>
 		</figure>
 		<fieldset>
 			<legend>{t.base} <CadenceTag kind="once" {lang} /></legend>
 			<div class="choices">
 				{#each BOXES as id (id)}
 					{const h = $derived(HARDWARE[id])}
-					<label class="choice box"><input type="radio" name="base" value={id} bind:group={base} /><BoxThumb {id} size="var(--thumb)" /><span><strong>{h.name[lang]}</strong><p>{h.fit[lang]}</p><span class="specs mono">{h.specs.join(' · ')}</span></span><span class="num">{chf(h.price)}</span></label>
+					<label class="choice box"><input type="radio" name="base" value={id} bind:group={base} /><BoxThumb {id} size="var(--thumb)" /><span><strong>{h.name[lang]}</strong><p>{h.fit[lang]}</p><span class="specs mono">{h.specs[lang].join(' · ')}</span></span><span class="num">{chf(h.price)}</span></label>
 				{/each}
 			</div>
 		</fieldset>
@@ -92,6 +94,8 @@
 	.stage { display: grid; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 18px 40px -24px rgb(74 58 32 / 0.35); }
 	.stage img { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; visibility: hidden; opacity: 0; transition: opacity 0.3s var(--ease); }
 	.stage img.on { visibility: visible; opacity: 1; }
+	/* The photo is square. The empty part at its top is cut off, not the parts at the bottom. */
+	.stage .zimablade { object-position: 50% 83%; }
 	/* The mini PC fills its photo to the edge, so it gets some white around it. */
 	.stage .minipc { object-fit: contain; padding: 5%; }
 	/* Its shadow runs out of the photo. The mask ends it softly on the white. */
