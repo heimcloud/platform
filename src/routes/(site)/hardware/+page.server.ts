@@ -9,7 +9,8 @@ export const actions: Actions = {
 		const f = await request.formData();
 		// Only the box changes here. Services and domains stay as they are.
 		const storage2 = text(f, 'storage2');
-		writeCart(cookies, parseCart({ ...readCart(cookies), hardware: { base: text(f, 'base'), storage: text(f, 'storage'), ...(storage2 ? { storage2 } : {}) } }));
+		const restore = f.get('restore') === '1';
+		writeCart(cookies, parseCart({ ...readCart(cookies), hardware: { base: text(f, 'base'), storage: text(f, 'storage'), ...(storage2 ? { storage2 } : {}), ...(restore ? { restore: true } : {}) } }));
 		redirect(303, f.get('to') === 'checkout' ? '/checkout' : '/club#domains');
 	}
 };

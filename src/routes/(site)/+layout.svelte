@@ -6,7 +6,7 @@
 	let { data, children } = $props();
 	const t = $derived(dict[data.lang]);
 	const links = $derived([
-		['/hardware', t.nav.hardware], ['/flash-service', t.nav.flash], ['/club', t.nav.club], ['/#verein', t.nav.verein]
+		['/hardware', t.nav.hardware], ['/flash-service', t.nav.flash], ['/club', t.nav.club], ['/apps', t.nav.apps], ['/#verein', t.nav.verein]
 	]);
 	let open = $state(false);
 	$effect(() => {
@@ -55,6 +55,7 @@
 	<div class="wrap foot">
 		<div><Logo /><p class="small muted">{t.footer.line}</p></div>
 		<nav aria-label="Footer">
+			<a href="/apps">{t.nav.apps}</a>
 			<a href="/#verein">{t.footer.why}</a>
 			<a href="/credits">{t.nav.credits}</a>
 			<a href="/legal">{t.footer.legal}</a>

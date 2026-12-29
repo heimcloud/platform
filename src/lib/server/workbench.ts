@@ -43,8 +43,13 @@ const MAIL_IN: Step[] = [
 ];
 
 export async function bookOrder(orderId: string, from = new Date()) {
-	const order = get<{ id: string; kind: string }>('SELECT id, kind FROM orders WHERE id = ?', orderId);
+	const order = get<{ id: string; kind: string; cart: string }>('SELECT id, kind, cart FROM orders WHERE id = ?', orderId);
 	if (!order || order.kind === 'digital') return [];
+	let restore = false;
+	try {
+		const parsed = JSON.parse(order.cart || '{}');
+		restore = Boolean(parsed?.hardware?.restore || parsed?.flash?.restore);
+	} catch {}
 	const cal = calendar();
 	const horizon = new Date(Date.parse(addDays(from.toISOString(), 75)));
 	const mine = all<{ starts_at: string; ends_at: string }>('SELECT starts_at, ends_at FROM calendar_events WHERE ends_at > ? AND (order_id IS NULL OR order_id <> ?)', from.toISOString(), orderId)
@@ -53,11 +58,14 @@ export async function bookOrder(orderId: string, from = new Date()) {
 	let earliest = from;
 	const booked = [];
 	for (const s of order.kind === 'kit' ? KIT : MAIL_IN) {
+		const addRestore = restore && (s.key === 'build' || s.key === 'flash');
+		const title = addRestore ? `${s.title} + Backup Restore` : s.title;
+		const minutes = addRestore ? s.minutes + 30 : s.minutes;
 		// The UID stays the same, so a repeated run moves the event and adds none.
 		const uid = `${order.id}-${s.key}@heimcloud`.toLowerCase();
-		const slot = findSlot(hours(), busy, new Date(earliest.getTime() + s.afterDays * 864e5), s.minutes);
+		const slot = findSlot(hours(), busy, new Date(earliest.getTime() + s.afterDays * 864e5), minutes);
 		if (!slot) throw new Error('No free workbench time in the next 60 days. Check the workbench hours.');
-		const event = { uid, title: `${s.title} · ${order.id}`, description: `Heimcloud order ${order.id}`, ...slot };
+		const event = { uid, title: `${title} · ${order.id}`, description: `Heimcloud order ${order.id}`, ...slot };
 		await cal.put(event);
 		saveEvent(event, order.id, cal.mode === 'live' ? 'rustical' : 'local');
 		busy.push(slot);

@@ -27,10 +27,12 @@ async function post(action: unknown, cookies: Cookies, fields: [string, string][
 
 test('the box and the services stay together on the way through the pages', async () => {
 	const c = jar();
-	expect(await post(hardware.default, c, [['base', 'zimablade16'], ['storage', 'sata1'], ['storage2', 'hdd4'], ['to', 'club']])).toBe('/club#domains');
+	expect(await post(hardware.default, c, [['base', 'zimablade16'], ['storage', 'sata1'], ['storage2', 'hdd4'], ['restore', '1'], ['to', 'club']])).toBe('/club#domains');
 	expect(await post(club.default, c, [['plan_streamproxy', 'streamproxy-year'], ['plan_llm', 'llm-month'], ['domain', 'meier.dev'], ['domain', 'meier.swiss'], ['existing', 'meinefamilie.ch']])).toBe('/checkout');
-	const full = { hardware: { base: 'zimablade16', storage: 'sata1', storage2: 'hdd4' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier.dev', 'meier.swiss'], renewals: [], existingDomain: 'meinefamilie.ch' };
+	const full = { hardware: { base: 'zimablade16', storage: 'sata1', storage2: 'hdd4', restore: true }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier.dev', 'meier.swiss'], renewals: [], existingDomain: 'meinefamilie.ch' };
 	expect(readCart(c)).toEqual(full);
+	await post(checkout.remove, c, [['sku', 'hw-restore']]);
+	expect(readCart(c).hardware).toEqual({ base: 'zimablade16', storage: 'sata1', storage2: 'hdd4' });
 	// Back to the hardware: another box, the same services and domains.
 	expect(await post(hardware.default, c, [['base', 'minipc'], ['storage', 'nvme2'], ['to', 'checkout']])).toBe('/checkout');
 	expect(readCart(c)).toEqual({ ...full, hardware: { base: 'minipc', storage: 'nvme2' } });

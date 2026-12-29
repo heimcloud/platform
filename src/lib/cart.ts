@@ -1,11 +1,11 @@
 import {
-	FLASH_PRICE, HARDWARE, SHIPPING_CHF15, STORAGE, domainPrice, normalizeDomain, normalizeOwnDomain, plan, PLANS,
+	FLASH_PRICE, HARDWARE, RESTORE_PRICE, SHIPPING_CHF15, STORAGE, domainPrice, normalizeDomain, normalizeOwnDomain, plan, PLANS,
 	type ExtraStorageId, type HardwareId, type Interval, type PlanId, type StorageId, type Text
 } from '#lib/catalog.ts';
 
 export interface Cart {
-	hardware?: { base: HardwareId; storage: StorageId; storage2?: ExtraStorageId };
-	flash?: { device: string };
+	hardware?: { base: HardwareId; storage: StorageId; storage2?: ExtraStorageId; restore?: boolean };
+	flash?: { device: string; restore?: boolean };
 	plans: PlanId[];
 	/** Names to register. */
 	domains: string[];
@@ -45,10 +45,15 @@ export function parseCart(raw: unknown): Cart {
 			const hw: NonNullable<Cart['hardware']> = { base: h.base as HardwareId, storage };
 			if (spec.bays > 1 && storage !== 'own' && own(STORAGE, h.storage2) && h.storage2 !== 'own' && allowed.includes(h.storage2))
 				hw.storage2 = h.storage2 as ExtraStorageId;
+			if (storage !== 'own' && h.restore === true) hw.restore = true;
 			c.hardware = hw;
 		}
 	}
-	if (r.flash && typeof r.flash === 'object') c.flash = { device: String(r.flash.device ?? '').slice(0, 120) };
+	if (r.flash && typeof r.flash === 'object') {
+		const f: NonNullable<Cart['flash']> = { device: String(r.flash.device ?? '').slice(0, 120) };
+		if (r.flash.restore === true) f.restore = true;
+		c.flash = f;
+	}
 	const byService = new Map<string, PlanId>();
 	for (const p of Array.isArray(r.plans) ? r.plans : []) if (own(PLANS, p)) byService.set(plan(p as PlanId).service, p as PlanId);
 	c.plans = [...byService.values()];
@@ -68,7 +73,7 @@ export function parseCart(raw: unknown): Cart {
 export function priceCart(cart: Cart): { lines: Line[]; total: number } {
 	const lines: Line[] = [];
 	if (cart.hardware) {
-		const { base, storage, storage2 } = cart.hardware;
+		const { base, storage, storage2, restore } = cart.hardware;
 		lines.push({ sku: `hw-${base}`, category: 'hardware', name: HARDWARE[base].name, amount: HARDWARE[base].price });
 		lines.push({ sku: `storage-${storage}`, category: 'hardware', name: STORAGE[storage].name, amount: STORAGE[storage].price });
 		if (storage2)
@@ -76,13 +81,24 @@ export function priceCart(cart: Cart): { lines: Line[]; total: number } {
 				sku: `storage2-${storage2}`, category: 'hardware', amount: STORAGE[storage2].price,
 				name: { de: `2. Disk: ${STORAGE[storage2].name.de}`, en: `2nd drive: ${STORAGE[storage2].name.en}` }
 			});
+		if (restore)
+			lines.push({
+				sku: 'hw-restore', category: 'hardware', amount: RESTORE_PRICE,
+				name: { de: 'Backup-Wiederherstellung auf der neuen Box', en: 'Backup restore onto the new box' }
+			});
 		lines.push({ sku: 'ship-postpac', category: 'shipping', name: { de: 'PostPac Priority Schweiz', en: 'PostPac Priority Switzerland' }, amount: SHIPPING_CHF15 });
 	}
-	if (cart.flash)
+	if (cart.flash) {
 		lines.push({
 			sku: 'flash-service', category: 'flash', amount: FLASH_PRICE,
 			name: { de: 'Einsende-Service: Neo-Installation inkl. Rückversand', en: 'Mail-in service: Neo installation incl. return shipping' }
 		});
+		if (cart.flash.restore)
+			lines.push({
+				sku: 'flash-restore', category: 'flash', amount: RESTORE_PRICE,
+				name: { de: 'Backup-Wiederherstellung auf deinem Gerät', en: 'Backup restore onto your device' }
+			});
+	}
 	for (const id of cart.plans) {
 		const p = plan(id);
 		lines.push({ sku: id, category: 'service', name: p.name, amount: p.price, interval: p.interval });

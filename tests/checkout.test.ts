@@ -58,6 +58,9 @@ test('the total matches the published prices', () => {
 	const dual = parseCart({ hardware: { base: 'zimablade8', storage: 'sata1', storage2: 'sata1' } });
 	expect(priceCart(dual).lines.map((l) => l.sku)).toEqual(['hw-zimablade8', 'storage-sata1', 'storage2-sata1', 'ship-postpac']);
 	expect(priceCart(dual).total).toBe(21900 + 8900 + 8900 + 1500);
+	const restored = parseCart({ hardware: { base: 'zimablade8', storage: 'sata1', restore: true }, flash: { device: 'NUC', restore: true } });
+	expect(priceCart(restored).lines.map((l) => l.sku)).toEqual(['hw-zimablade8', 'storage-sata1', 'hw-restore', 'ship-postpac', 'flash-service', 'flash-restore']);
+	expect(priceCart(restored).total).toBe(21900 + 8900 + 4900 + 1500 + 8900 + 4900);
 });
 test('monthly and yearly together: the yearly item is charged now and labelled as first year', () => {
 	const { lines } = priceCart(parseCart({ plans: ['streamproxy-year', 'llm-month'] }));
@@ -73,7 +76,7 @@ test('a cart from the browser cannot invent products, prices or impossible hardw
 		.toEqual({ plans: ['llm-month', 'vpn-month'], domains: ['ok.ch'], renewals: [] });
 	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'nvme1' } }).hardware).toBeUndefined();
 	expect(parseCart({ hardware: { base: 'zimablade16', storage: 'sata1', storage2: 'nvme1' } }).hardware).toEqual({ base: 'zimablade16', storage: 'sata1' });
-	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'own', storage2: 'sata1' } }).hardware).toEqual({ base: 'zimablade8', storage: 'own' });
+	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'own', storage2: 'sata1', restore: true } }).hardware).toEqual({ base: 'zimablade8', storage: 'own' });
 	expect(parseCart({ hardware: { base: 'minipc', storage: 'nvme1', storage2: 'nvme1' } }).hardware).toEqual({ base: 'minipc', storage: 'nvme1' });
 	expect(parseCart(null).plans).toEqual([]);
 });

@@ -98,6 +98,7 @@
 		<div class="content">
 			{#if problem('services')}<p class="note bad" role="alert">{t.portalFail}</p>{/if}
 			{#if data.services.length}
+				<p class="note good small">{t.memberActive}</p>
 				<table class="subs"><tbody>
 					{#each data.services as s (s.id)}
 						<tr>
@@ -181,6 +182,7 @@
 				<button class="btn sm">{t.connect}</button>
 			</form>
 			{#if problem('domains')}<p class="note bad" role="alert">{problem('domains') === 'exists' ? t.domExists : t.badDomain}</p>{/if}
+			<p class="small muted">{t.domTransfer}</p>
 		</div>
 	</section>
 

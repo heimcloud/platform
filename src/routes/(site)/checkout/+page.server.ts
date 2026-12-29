@@ -20,7 +20,9 @@ export const actions: Actions = {
 	remove: async ({ request, cookies }) => {
 		const sku = text(await request.formData(), 'sku');
 		const c = readCart(cookies);
-		if (/^(hw|storage2?|ship)-/.test(sku)) delete c.hardware;
+		if (sku === 'hw-restore' && c.hardware) delete c.hardware.restore;
+		else if (sku === 'flash-restore' && c.flash) delete c.flash.restore;
+		else if (/^(hw|storage2?|ship)-/.test(sku)) delete c.hardware;
 		if (sku === 'flash-service') delete c.flash;
 		if (sku === 'existing-domain') delete c.existingDomain;
 		if (sku.startsWith('topup-')) delete c.topup;

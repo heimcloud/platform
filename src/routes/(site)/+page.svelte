@@ -78,7 +78,7 @@
 			</li>
 		{/each}
 	</ul>
-	<p class="more">{t.appsMore} <a href="https://github.com/madebydamo/neo#apps">{t.appsAll}</a></p>
+	<p class="more">{t.appsMore} <a href="/apps">{t.appsAll}</a> {t.appsHermes}</p>
 </section>
 
 <section class="section wrap start" aria-labelledby="paths">

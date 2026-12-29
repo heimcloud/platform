@@ -52,6 +52,7 @@
 						<h2><span class="n">{i + 2}</span>{t.s[s].t}</h2>
 						<p>{t.s[s].d}</p>
 						<p class="small muted">{t.s[s].f}{#if s === 'vpn'}{' '}<a href="https://airvpn.org/client/">airvpn.org/client</a>{/if}</p>
+						{#if s === 'backup'}<p class="note good small">{t.backupPeerTip}</p>{/if}
 						{#if picks[s] && (s === 'streamproxy' || s === 'mail')}
 							{#if names.length}<p class="small">{t.usesDomain} <strong class="mono">{names.join(', ')}</strong></p>
 							{:else}<p class="small need">{t.needsDomain} <a href="#domains">{t.pickDomain}</a></p>{/if}

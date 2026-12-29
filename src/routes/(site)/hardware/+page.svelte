@@ -9,7 +9,7 @@
 	import Summary from '#lib/components/Summary.svelte';
 	import { priceCart, type Cart } from '#lib/cart.ts';
 	import { patchCart } from '#lib/cartCookie.ts';
-	import { HARDWARE, STORAGE, type ExtraStorageId, type HardwareId, type StorageId } from '#lib/catalog.ts';
+	import { HARDWARE, RESTORE_PRICE, STORAGE, type ExtraStorageId, type HardwareId, type StorageId } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
 	import { SHOTS } from '#lib/shots.ts';
@@ -23,6 +23,7 @@
 	let base = $state<HardwareId>(init().base);
 	let storage = $state<StorageId>(init().storage);
 	let storage2 = $state<ExtraStorageId | ''>(init().storage2 ?? '');
+	let restore = $state<boolean>(init().restore ?? false);
 	const spec = $derived(HARDWARE[base]);
 	const photo = $derived(spec.photo);
 	const drives = $derived(spec.storage as readonly StorageId[]);
@@ -30,10 +31,12 @@
 	$effect(() => {
 		if (!drives.includes(storage)) storage = spec.defaultStorage;
 		if (spec.bays < 2 || storage === 'own' || (storage2 && !extraDrives.includes(storage2))) storage2 = '';
+		if (storage === 'own' && restore) restore = false;
 	});
 	const picked1 = $derived(drives.includes(storage) ? storage : spec.defaultStorage);
 	const picked2 = $derived(spec.bays > 1 && picked1 !== 'own' && storage2 && extraDrives.includes(storage2) ? storage2 : undefined);
-	const cart = $derived<Cart>({ ...data.cart, hardware: { base, storage: picked1, ...(picked2 ? { storage2: picked2 } : {}) } });
+	const pickedRestore = $derived(picked1 !== 'own' && restore);
+	const cart = $derived<Cart>({ ...data.cart, hardware: { base, storage: picked1, ...(picked2 ? { storage2: picked2 } : {}), ...(pickedRestore ? { restore: true } : {}) } });
 	/** The box counts as chosen after a click on it or on a way forward, not from only looking at the page. */
 	function save() {
 		if (patchCart({ hardware: cart.hardware })) void invalidate('app:cart');
@@ -81,6 +84,14 @@
 						{#each extraDrives as id (id)}
 							<label class="choice"><input type="radio" name="storage2" value={id} bind:group={storage2} /><span><strong>{STORAGE[id].name[lang]}</strong><p>{STORAGE[id].means[lang]}</p></span><span class="num">+ {chf(STORAGE[id].price)}</span></label>
 						{/each}
+					</div>
+				</fieldset>
+			{/if}
+			{#if picked1 !== 'own'}
+				<fieldset id="restore" class="below-bar">
+					<legend>{t.restoreTitle} <CadenceTag kind="once" {lang} /></legend>
+					<div class="choices">
+						<label class="choice"><input type="checkbox" name="restore" value="1" bind:checked={restore} /><span><strong>{t.restoreLabel}</strong><p>{t.restoreHint}</p></span><span class="num">+ {chf(RESTORE_PRICE)}</span></label>
 					</div>
 				</fieldset>
 			{/if}

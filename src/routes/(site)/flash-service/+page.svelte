@@ -2,14 +2,16 @@
 	import Credit from '#lib/components/Credit.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Shot from '#lib/components/Shot.svelte';
-	import { FLASH_PRICE } from '#lib/catalog.ts';
+	import { FLASH_PRICE, RESTORE_PRICE } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
 	let { data } = $props();
 	const c = $derived(dict[data.lang]);
 	const t = $derived(c.flash);
 	const ok = $state<Record<string, boolean>>({ cpu: false, ram: false, net: false, ssd: false, bios: false });
+	let restore = $state<boolean>(data.restore ?? false);
 	const left = $derived(Object.values(ok).filter((v) => !v).length);
+	const total = $derived(FLASH_PRICE + (restore ? RESTORE_PRICE : 0));
 </script>
 
 <svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
@@ -32,10 +34,14 @@
 		<p class="small muted">{t.unsure} <a href="mailto:{data.contact}">{data.contact}</a></p>
 	</div>
 	<aside class="panel">
-		<p class="price"><span>{t.price}</span><span class="num">{chf(FLASH_PRICE)}</span></p>
+		<p class="price"><span>{t.price}</span><span class="num">{chf(total)}</span></p>
 		<ul>{#each t.includes as x (x)}<li><Icon name="check" />{x}</li>{/each}</ul>
 		<p class="small muted">{t.notIncluded}</p>
 		<label class="field"><span>{t.device}</span><input name="device" required maxlength="120" value={data.device} placeholder={t.deviceHint} /></label>
+		<label class="restore-box">
+			<input type="checkbox" name="restore" value="1" bind:checked={restore} />
+			<span><strong>{t.restoreLabel}</strong> <span class="num">+ {chf(RESTORE_PRICE)}</span><small>{t.restoreHint}</small></span>
+		</label>
 		<label class="check small"><input type="checkbox" required /><span>{t.erase}</span></label>
 		<button class="btn primary" disabled={left > 0}>{t.order}</button>
 	</aside>
@@ -59,6 +65,10 @@
 	aside li :global(svg) { color: var(--pine); flex: none; margin-top: 0.15rem; }
 	.price { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
 	.price .num { font-size: 1.75rem; letter-spacing: -0.03em; }
+	.restore-box { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--paper); cursor: pointer; font-size: 0.875rem; line-height: 1.45; }
+	.restore-box:has(input:checked) { background: var(--surface); border-color: var(--ink); }
+	.restore-box input { margin-top: 0.2rem; }
+	.restore-box small { display: block; margin-top: 0.25rem; color: var(--graphite); font-size: 0.8125rem; }
 	.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 0; margin-top: 2.25rem; }
 	.steps li { border-top: 1px solid var(--ink); padding: 1.125rem 1.75rem 0 0; display: grid; gap: 0.5rem; align-content: start; position: relative; }
 	.steps li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; background: var(--red); }

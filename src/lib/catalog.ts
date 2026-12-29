@@ -72,6 +72,7 @@ export const BOX_FROM = HARDWARE.zimablade8.price + STORAGE.sata1.price;
 
 export const SHIPPING_CHF15 = 1500;
 export const FLASH_PRICE = 8900;
+export const RESTORE_PRICE = 4900;
 export const LLM_BUDGET = 500;
 
 export interface Plan {
