@@ -6,6 +6,7 @@
   buildNpmPackage,
   curl,
   nodejs_22,
+  neoCatalog,
 }: let
   root = ../..;
   manifest = lib.importJSON (root + "/package.json");
@@ -28,6 +29,13 @@ in
       ];
     };
     npmDepsHash = "sha256-jkasv27QHRINvZzNgiHf9jL2RltwjjFOmwTbAzEDO2U=";
+
+    # Inject the real Neo service catalog and icons from inputs.neo before building/testing.
+    postPatch = ''
+      mkdir -p src/lib/generated static/images/icons
+      cp ${neoCatalog}/services.json src/lib/generated/neo-services.json
+      cp -r ${neoCatalog}/icons/. static/images/icons/
+    '';
 
     nativeInstallCheckInputs = [curl];
 

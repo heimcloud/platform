@@ -6,3 +6,5 @@ build/
 .data/
 *.sqlite*
 .direnv/
+src/lib/generated/
+static/images/icons/

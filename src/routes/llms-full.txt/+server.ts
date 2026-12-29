@@ -17,7 +17,7 @@ export const GET: RequestHandler = () => {
 	const tldLines = Object.entries(TLDS).map(([tld, p]) => `\`.${tld}\` (${chf(p.price)}/yr)`).join(', ');
 	const appLines = NEO_SERVICES.map(
 		(s) =>
-			`- **${s.name}** [${s.cat}] (${s.licence}${s.openSource ? '' : ', includes closed-source parts'}): ${s.tagline.en}${s.replaces ? ` Replaces: ${s.replaces.en}.` : ''} ${s.url}`
+			`- **${s.name}** [${s.category}] (${s.licence}${s.openSource ? '' : ', includes closed-source parts'}): ${s.tagline}${s.replaces.length ? ` Replaces: ${s.replaces.join(', ')}.` : ''} ${s.url}`
 	);
 	const projectLines = PROJECTS.map((p) => `- **${p.name}** (${p.licence}): ${p.does.en} Our role: ${p.we.en} ${p.url}`);
 	const partnerLines = PARTNERS.map((p) => `- **${p.name}**: ${p.does.en} Our role: ${p.we.en} ${p.url}`);

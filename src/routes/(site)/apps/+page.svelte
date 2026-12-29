@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import Icon from '#lib/components/Icon.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { APP_CATEGORIES, NEO_SERVICES, type AppCategory } from '#lib/apps.ts';
+	import { APP_CATEGORIES, NEO_SERVICE_BY_ID, NEO_SERVICES } from '#lib/apps.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { appsSchema, breadcrumbsSchema } from '#lib/seo.ts';
 	let { data } = $props();
@@ -10,19 +10,21 @@
 	const c = $derived(dict[lang]);
 	const t = $derived(c.apps);
 	let query = $state(page.url.searchParams.get('q') ?? '');
-	let cat = $state<AppCategory | 'all'>('all');
+	let cat = $state<string>('all');
 
+	const catLabel = (k: string) => (t.cats as Record<string, string>)[k] ?? k;
+	const hermesIcon = NEO_SERVICE_BY_ID.hermes?.icon ?? '/images/neo-logo.svg';
 	const q = $derived(query.trim().toLowerCase());
 	const matches = $derived(
 		NEO_SERVICES.filter((s) => {
-			if (cat !== 'all' && s.cat !== cat) return false;
+			if (cat !== 'all' && s.category !== cat) return false;
 			if (!q) return true;
-			const hay = [s.name, s.id, s.tagline.de, s.tagline.en, s.replaces?.de ?? '', s.replaces?.en ?? '', s.licence, t.cats[s.cat]].join(' ').toLowerCase();
+			const hay = [s.name, s.id, s.tagline, s.description, ...s.replaces, s.licence, s.category, catLabel(s.category)].join(' ').toLowerCase();
 			return q.split(/\s+/).every((part) => hay.includes(part));
 		})
 	);
 	const counts = $derived(
-		Object.fromEntries(APP_CATEGORIES.map((k) => [k, NEO_SERVICES.filter((s) => s.cat === k).length])) as Record<AppCategory, number>
+		Object.fromEntries(APP_CATEGORIES.map((k) => [k, NEO_SERVICES.filter((s) => s.category === k).length])) as Record<string, number>
 	);
 </script>
 
@@ -42,7 +44,7 @@
 
 <section class="wrap hermes" aria-labelledby="hermes-note">
 	<div class="panel banner">
-		<img src="/images/icons/hermes.png" alt="" width="52" height="52" />
+		<img src={hermesIcon} alt="" width="52" height="52" />
 		<div>
 			<h2 id="hermes-note">{t.hermesTitle}</h2>
 			<p>{t.hermesText}</p>
@@ -59,7 +61,7 @@
 		<div class="pills" role="group" aria-label={t.filterLabel}>
 			<button type="button" class={['pill', { on: cat === 'all' }]} aria-pressed={cat === 'all'} onclick={() => (cat = 'all')}>{t.all} <span class="num">{NEO_SERVICES.length}</span></button>
 			{#each APP_CATEGORIES as k (k)}
-				<button type="button" class={['pill', { on: cat === k }]} aria-pressed={cat === k} onclick={() => (cat = k)}>{t.cats[k]} <span class="num">{counts[k]}</span></button>
+				<button type="button" class={['pill', { on: cat === k }]} aria-pressed={cat === k} onclick={() => (cat = k)}>{catLabel(k)} <span class="num">{counts[k]}</span></button>
 			{/each}
 		</div>
 		<p class="small muted count" aria-live="polite">
@@ -78,15 +80,15 @@
 						<img src={s.icon} alt="" width="36" height="36" loading="lazy" />
 						<div class="title">
 							<h3><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<Icon name="external" size={14} /></a></h3>
-							<span class="cat">{t.cats[s.cat]}</span>
+							<span class="cat">{catLabel(s.category)}</span>
 						</div>
 					</div>
-					<p class="desc">{s.tagline[lang]}</p>
+					<p class="desc">{s.tagline}</p>
 					<div class="meta small">
-						{#if s.replaces}<span class="muted">{c.home.replaces} {s.replaces[lang]}</span>{:else}<span></span>{/if}
+						{#if s.replaces.length}<span class="muted">{c.home.replaces} {s.replaces.join(', ')}</span>{:else}<span></span>{/if}
 						<span class="lic">
 							<a class="num" href={s.licenceUrl} target="_blank" rel="noopener noreferrer">{s.licence}</a>
-							{#if !s.openSource}<span class="partial" title={t.partialHint}>{t.partial}</span>{/if}
+							{#if !s.openSource}<span class="partial" title={s.licenseNote || t.partialHint}>{t.partial}</span>{/if}
 						</span>
 					</div>
 				</li>

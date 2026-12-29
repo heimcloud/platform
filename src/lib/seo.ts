@@ -229,9 +229,9 @@ export function appsSchema(siteUrl: string, lang: Lang) {
 				item: {
 					'@type': 'SoftwareApplication',
 					name: s.name,
-					description: s.tagline[lang],
+					description: s.tagline,
 					url: s.url,
-					applicationCategory: s.cat,
+					applicationCategory: s.category,
 					operatingSystem: 'NixOS / Linux',
 					license: s.licenceUrl,
 					offers: { '@type': 'Offer', price: '0', priceCurrency: 'CHF' }

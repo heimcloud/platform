@@ -70,7 +70,7 @@
 	<ul class="uses">
 		{#each USES as u (u.title.en)}
 			<li>
-				<span class="icons">{#each u.apps as a (a)}<img src="/images/icons/{APPS[a].icon}" alt="" width="44" height="44" loading="lazy" />{/each}</span>
+				<span class="icons">{#each u.apps as a (a)}<img src={APPS[a].icon} alt="" width="44" height="44" loading="lazy" />{/each}</span>
 				<div>
 					<h3>{u.title[data.lang]}</h3>
 					<p class="by-app">{u.apps.map((a) => APPS[a].name).join(' & ')}</p>
