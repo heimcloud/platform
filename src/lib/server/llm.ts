@@ -13,8 +13,8 @@ const MICRO = 10000; // micro-CHF per Rappen
 
 /**
  * A member pays CHF 5.00 and may use models worth LLM_MONTHLY_BUDGET_CHF at
- * OpenRouter prices. The rest covers payment fees and running costs. Usage is
- * shown in the CHF 5.00 scale: upstream cost × markup.
+ * OpenRouter prices: by default the full CHF 5.00, so the markup is 1. With
+ * another budget, usage is still shown in the CHF 5.00 scale: upstream cost × markup.
  */
 export const markup = () => LLM_BUDGET / config().llm.monthlyBudgetRappen;
 

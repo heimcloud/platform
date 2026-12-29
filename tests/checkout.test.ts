@@ -43,9 +43,10 @@ test('every cart combination charges exactly the total, and no item is dropped',
 						if (items.filter((i) => i.price_data!.recurring).length > 20 || items.filter((i) => !i.price_data!.recurring).length > 20) throw new Error('too many items for Stripe');
 						n++;
 					}
-	expect(n).toBe(14 * 2 * 144 * 2 * 3);
+	expect(n).toBe(14 * 2 * 180 * 2 * 3);
 });
 test('the total matches the published prices', () => {
+	expect((['backup-250', 'backup-500', 'backup-1000', 'backup-2000'] as const).map((p) => priceCart(parseCart({ plans: [p] })).total)).toEqual([300, 500, 1000, 1900]);
 	const cart = parseCart({ hardware: { base: 'zimablade8', storage: 'nvme1' }, plans: ['vpn-year', 'llm-month'], domains: ['meier.ch'] });
 	expect(priceCart(cart).total).toBe(21900 + 8900 + 1500 + 6000 + 500 + 1500);
 });

@@ -14,7 +14,7 @@ import { addDays, nextPeriod, now, today } from './time.ts';
 import { bookOrder } from './workbench.ts';
 
 export const SERVICE_NAMES: Record<ServiceId, Text> = {
-	streamproxy: { de: 'Streamproxy', en: 'Streamproxy' }, llm: { de: 'KI-Guthaben', en: 'AI credit' }, vpn: { de: 'VPN', en: 'VPN' },
+	streamproxy: { de: 'Öffentlicher Zugang', en: 'Public Access' }, llm: { de: 'KI-Guthaben', en: 'AI credit' }, vpn: { de: 'VPN', en: 'VPN' },
 	backup: { de: 'Offsite-Backup', en: 'Offsite backup' }, mail: { de: 'Managed Mail', en: 'Managed mail' }
 };
 export interface Machine {

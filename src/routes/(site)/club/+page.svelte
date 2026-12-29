@@ -53,7 +53,7 @@
 						<p>{t.s[s].d}</p>
 						<p class="small muted">{t.s[s].f}{#if s === 'vpn'}{' '}<a href="https://airvpn.org/client/">airvpn.org/client</a>{/if}</p>
 						{#if picks[s] && (s === 'streamproxy' || s === 'mail')}
-							{#if names.length}<p class="small">{t.usesDomain} <strong class="mono">{names[0]}</strong></p>
+							{#if names.length}<p class="small">{t.usesDomain} <strong class="mono">{names.join(', ')}</strong></p>
 							{:else}<p class="small need">{t.needsDomain} <a href="#domains">{t.pickDomain}</a></p>{/if}
 						{/if}
 					</div>
@@ -127,6 +127,7 @@
 	.about .need { color: var(--amber-ink); }
 	.about p { font-size: 0.9375rem; line-height: 1.55; margin: 0; }
 	.about .small { font-size: 0.875rem; }
+	.about strong { overflow-wrap: anywhere; }
 	.choices { align-self: start; border-top-color: var(--line); }
 	.price { display: flex; align-items: center; gap: 0.5rem; }
 	.price .num { padding: 0; }

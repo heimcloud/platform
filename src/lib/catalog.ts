@@ -73,13 +73,14 @@ export interface Plan {
 	quotaGb?: number;
 }
 export const PLANS = {
-	'streamproxy-year': { service: 'streamproxy', price: 3000, interval: 'year', name: { de: 'Streamproxy (öffentlicher Zugang)', en: 'Streamproxy (public access)' } },
+	'streamproxy-year': { service: 'streamproxy', price: 3000, interval: 'year', name: { de: 'Öffentlicher Zugang', en: 'Public Access' } },
 	'llm-month': { service: 'llm', price: 500, interval: 'month', name: { de: 'KI-Guthaben für Hermes', en: 'AI credit for Hermes' } },
 	'vpn-year': { service: 'vpn', price: 6000, interval: 'year', name: { de: 'VPN, Jahresabo', en: 'VPN, yearly' } },
 	'vpn-month': { service: 'vpn', price: 900, interval: 'month', name: { de: 'VPN, monatlich', en: 'VPN, monthly' } },
-	'backup-250': { service: 'backup', price: 500, interval: 'month', quotaGb: 250, name: { de: 'Offsite-Backup 250 GB', en: 'Offsite backup 250 GB' } },
-	'backup-1000': { service: 'backup', price: 1500, interval: 'month', quotaGb: 1000, name: { de: 'Offsite-Backup 1 TB', en: 'Offsite backup 1 TB' } },
-	'backup-2000': { service: 'backup', price: 2800, interval: 'month', quotaGb: 2000, name: { de: 'Offsite-Backup 2 TB', en: 'Offsite backup 2 TB' } },
+	'backup-250': { service: 'backup', price: 300, interval: 'month', quotaGb: 250, name: { de: 'Offsite-Backup 250 GB', en: 'Offsite backup 250 GB' } },
+	'backup-500': { service: 'backup', price: 500, interval: 'month', quotaGb: 500, name: { de: 'Offsite-Backup 500 GB', en: 'Offsite backup 500 GB' } },
+	'backup-1000': { service: 'backup', price: 1000, interval: 'month', quotaGb: 1000, name: { de: 'Offsite-Backup 1 TB', en: 'Offsite backup 1 TB' } },
+	'backup-2000': { service: 'backup', price: 1900, interval: 'month', quotaGb: 2000, name: { de: 'Offsite-Backup 2 TB', en: 'Offsite backup 2 TB' } },
 	'mail-month': { service: 'mail', price: 400, interval: 'month', name: { de: 'Managed Mail, monatlich', en: 'Managed mail, monthly' } },
 	'mail-year': { service: 'mail', price: 3600, interval: 'year', name: { de: 'Managed Mail, Jahresabo', en: 'Managed mail, yearly' } }
 } as const satisfies Record<string, Plan>;

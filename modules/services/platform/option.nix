@@ -126,7 +126,7 @@
                 defaultModel = str "heimcloud-smart" 20 "Default model" "The model members' assistants use: heimcloud-smart, heimcloud-fast or heimcloud-coder.";
                 monthlyBudgetChf = mkOption {
                   type = types.numbers.positive;
-                  default = 3.80;
+                  default = 5.00;
                   rank = 30;
                   description = "What one member's use may cost at the provider per month, in CHF. After that the proxy stops until the next month or a top-up.";
                   ui = mkUi {label = "Budget per member and month (CHF)";};

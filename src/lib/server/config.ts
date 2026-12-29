@@ -66,7 +66,7 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 	const dbPath = e('PLATFORM_DB_PATH', '/data/platform.sqlite');
 	const dataDir = dbPath === ':memory:' ? e('PLATFORM_DATA_DIR', '/tmp/heimcloud-platform') : dirname(dbPath);
 	const siteUrl = e('SITE_URL', 'https://heimcloud.site').replace(/\/+$/, '');
-	const budget = Number(e('LLM_MONTHLY_BUDGET_CHF', '3.80'));
+	const budget = Number(e('LLM_MONTHLY_BUDGET_CHF', '5.00'));
 	const usdChf = Number(e('LLM_USD_CHF', '0.90'));
 	if (!(budget > 0) || !(usdChf > 0)) throw new Error('LLM_MONTHLY_BUDGET_CHF and LLM_USD_CHF must be positive numbers');
 	// A sandbox must never charge a real card, whatever the operator pasted.

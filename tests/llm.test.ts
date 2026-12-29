@@ -15,7 +15,7 @@ const setup = (env = {}) => {
 beforeEach(() => setup());
 afterEach(() => vi.unstubAllGlobals());
 const req = (body: object, k = key) => new Request('https://x/v1/chat/completions', { method: 'POST', headers: { authorization: `Bearer ${k}` }, body: JSON.stringify({ messages: [{ role: 'user', content: 'Hallo' }], ...body }) });
-const spend = (billed: number) => run('INSERT INTO llm_usage (member_id, month, model, prompt_tokens, completion_tokens, upstream_micro, billed_micro, mock, created_at) VALUES (?,?,?,1,1,?,?,1,?)', id, currentMonth(), 'x', Math.round(billed * 0.76), billed, now());
+const spend = (billed: number) => run('INSERT INTO llm_usage (member_id, month, model, prompt_tokens, completion_tokens, upstream_micro, billed_micro, mock, created_at) VALUES (?,?,?,1,1,?,?,1,?)', id, currentMonth(), 'x', billed, billed, now());
 
 test('only a valid key with an active service may call', async () => {
 	expect((await chat(req({}, 'hc_llm_wrong'))).status).toBe(401);
@@ -29,9 +29,16 @@ test('the sandbox answers in OpenAI format and records usage', async () => {
 	expect(j.usage.completion_tokens).toBeGreaterThan(0);
 	const u = get<any>('SELECT * FROM llm_usage')!;
 	expect(u).toMatchObject({ mock: 1, model: 'heimcloud-smart', prompt_tokens: j.usage.prompt_tokens });
-	// CHF 3.80 of model use is shown as CHF 5.00.
-	expect(u.billed_micro / u.upstream_micro).toBeCloseTo(500 / 380, 1);
+	// The whole CHF 5.00 goes into model use.
+	expect(u.billed_micro).toBe(u.upstream_micro);
 	expect(budgetOf(id)).toMatchObject({ requests: 1, limitMicro: 5_000_000 });
+});
+test('a smaller budget at the provider is still shown as CHF 5.00', async () => {
+	setup({ LLM_MONTHLY_BUDGET_CHF: '2.50' });
+	await chat(req({}));
+	const u = get<any>('SELECT * FROM llm_usage')!;
+	expect(u.billed_micro).toBe(u.upstream_micro * 2);
+	expect(budgetOf(id).limitMicro).toBe(5_000_000);
 });
 test('streams server-sent events with usage in the last chunk', async () => {
 	const r = await chat(req({ stream: true, model: 'heimcloud-fast' }));
@@ -67,8 +74,8 @@ test('production sends the alias to its model, caps the answer to the budget and
 	const j = await (await chat(req({ model: 'heimcloud-fast', max_tokens: 1e6, max_completion_tokens: 9e6 }))).json();
 	expect(j.model).toBe('heimcloud-fast');
 	expect(seen[0]).toMatchObject({ url: 'https://openrouter.ai/api/v1/chat/completions', auth: 'Bearer or-key', body: { model: 'anthropic/claude-haiku-5.5', provider: { data_collection: 'deny' } } });
-	// 10 000 micro-CHF left at CHF 0.59 per million output tokens.
-	expect(seen[0].body.max_tokens).toBeLessThan(17000);
+	// 10 000 micro-CHF left at CHF 0.45 per million output tokens.
+	expect(seen[0].body.max_tokens).toBeLessThan(22300);
 	expect(seen[0].body).not.toHaveProperty('max_completion_tokens');
 	expect(get<any>('SELECT * FROM llm_usage ORDER BY id DESC LIMIT 1')).toMatchObject({ prompt_tokens: 100, completion_tokens: 50, upstream_micro: 1800, mock: 0 });
 });
