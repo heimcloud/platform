@@ -55,9 +55,10 @@ const de = {
 		verein: 'Echte Privatsphäre und digitale Unabhängigkeit, auch für Leute ohne Technikwissen. Wer unsere Club-Dienste nutzt, ist automatisch Vereinsmitglied — mit Stimmrecht über die Zukunft von Heimcloud.',
 		why: [
 			{ t: 'Privatsphäre als Hauptziel', d: 'Echte Privatsphäre, digitale Souveränität, Open Source und ein eigener Server, den auch Nicht-Techniker bedienen können.' },
-			{ t: 'Kein Bedarf für externes Kapital', d: 'Ein Verein nach Art. 60 ff. ZGB hat keine Aktionäre und braucht kein Risikokapital. Mit dem Buchen von Club-Diensten wirst du automatisch Vereinsmitglied mit Stimmrecht an der Vereinsversammlung; deine monatlichen und jährlichen Gebühren sind dein Vereinsmitgliederbeitrag. Die Beiträge decken die realen laufenden Kosten: Leider ist es bis heute nicht gratis, Dienste im Internet zu veröffentlichen und gleichzeitig privat zu bleiben — eine öffentliche IP und eine Domain kosten praktisch immer Geld. VPN, KI und Backups sind optional; sobald private Daten auf der Box liegen, gehören Backups aber natürlich dazu. Was übrig bleibt, fliesst zurück in Infrastruktur, Anleitungen und Open Source.' },
+			{ t: 'Kein Bedarf für externes Kapital', d: 'Ein Verein nach Art. 60 ff. ZGB hat keine Aktionäre. Mit Club-Diensten wirst du automatisch Vereinsmitglied mit Stimmrecht — deine Gebühren sind dein Mitgliederbeitrag.' },
 			{ t: 'Du kannst jederzeit gehen', d: 'Box, Daten und Software gehören zu 100 % dir. Du kannst jeden Dienst jederzeit kündigen und Neo selbst weiterbetreiben.' }
 		],
+		whyCosts: 'Die Beiträge decken die realen laufenden Kosten: Leider ist es bis heute nicht gratis, Dienste im Internet zu veröffentlichen und gleichzeitig privat zu bleiben — eine feste öffentliche IP und eine Domain kosten praktisch immer Geld. VPN, KI und Backups sind optional; sobald private Daten auf der Box liegen, gehören Backups aber natürlich dazu. Was übrig bleibt, fliesst zurück in Infrastruktur, Anleitungen und Open Source.',
 		whyMore: 'Warum wir ein Verein sind', whyClub: 'Club-Dienste ansehen',
 		vereinPhoto: 'Zürichsee und Alpen.',
 		mapTitle: 'So ist deine Box mit der Welt verbunden',
@@ -267,9 +268,10 @@ const en: Dict = {
 		verein: 'Real privacy and digital independence, for people without a technical background too. Anyone who uses our club services is automatically a member of the Verein — with a vote on the future of Heimcloud.',
 		why: [
 			{ t: 'Privacy as the main goal', d: 'Real privacy, digital sovereignty, open source and a home server that non-technical people can use.' },
-			{ t: 'No need for outside capital', d: 'A Swiss Verein (Art. 60 ff. ZGB) has no shareholders and needs no venture capital. By booking club services you automatically become a voting member of the Verein; your monthly and yearly fees are your club membership fee (Vereinsmitgliederbeitrag). Fees cover real running costs: publishing on the internet while staying private is still not free — a public IP and a domain almost always cost money. VPN, AI and backups are optional, though as soon as private data lives on the box, backing it up is essential. Any surplus goes back into shared infrastructure, guides and open source.' },
+			{ t: 'No need for outside capital', d: 'A Swiss Verein (Art. 60 ff. ZGB) has no shareholders. Booking club services automatically makes you a voting member — your fees are your membership contribution.' },
 			{ t: 'You can leave at any time', d: 'Hardware, data and software are 100% yours. You can cancel any club service at any time and keep running Neo on your own.' }
 		],
+		whyCosts: 'Member fees cover real running costs: publishing on the internet while staying private is still not free — a fixed public IP and a domain almost always cost money. VPN, AI and backups are optional, though as soon as private data lives on the box, backing it up is essential. Any surplus goes back into shared infrastructure, guides and open source.',
 		whyMore: 'Why we are a club', whyClub: 'See the club services',
 		vereinPhoto: 'Lake Zurich and the Alps.',
 		mapTitle: 'How your box connects to the world',
