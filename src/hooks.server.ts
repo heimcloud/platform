@@ -41,7 +41,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const response = await resolve(event, { transformPageChunk: ({ html }) => html.replace('%lang%', locals.lang === 'de' ? 'de-CH' : 'en') });
 	response.headers.set('x-content-type-options', 'nosniff');
 	response.headers.set('referrer-policy', 'same-origin');
-	if (c.mode === 'dev' || ADMIN.test(path) || /^\/(account|orders|checkout)/.test(path)) response.headers.set('x-robots-tag', 'noindex');
+	if (c.mode === 'dev' || ADMIN.test(path) || /^\/(account|orders|order|checkout|login)/.test(path)) response.headers.set('x-robots-tag', 'noindex, nofollow');
 	if (locals.member || ADMIN.test(path) || path.startsWith('/orders')) response.headers.set('cache-control', 'private, no-store');
 	return response;
 };

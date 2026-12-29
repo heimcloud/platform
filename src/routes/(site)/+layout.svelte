@@ -3,8 +3,10 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Logo from '#lib/components/Logo.svelte';
 	import { dict } from '#lib/i18n.ts';
+	import { orgSchema, safeJsonLd } from '#lib/seo.ts';
 	let { data, children } = $props();
 	const t = $derived(dict[data.lang]);
+	const org = $derived(safeJsonLd(orgSchema(data.siteUrl, data.contact)));
 	const links = $derived([
 		['/hardware', t.nav.hardware], ['/flash-service', t.nav.flash], ['/club', t.nav.club], ['/apps', t.nav.apps], ['/#verein', t.nav.verein]
 	]);
@@ -24,6 +26,10 @@
 	</form>
 {/snippet}
 
+<svelte:head>
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html `<script type="application/ld+json">${org}</script>`}
+</svelte:head>
 <a class="skip" href="#main">{t.common.skip}</a>
 <header class="no-print">
 	<div class="wrap bar">

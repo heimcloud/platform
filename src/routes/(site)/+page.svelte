@@ -4,11 +4,13 @@
 	import Diagram from '#lib/components/Diagram.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import Shot from '#lib/components/Shot.svelte';
 	import { APPS, USES } from '#lib/apps.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
 	import { PLANS, TLDS } from '#lib/catalog.ts';
+	import { homeFaqSchema, websiteSchema } from '#lib/seo.ts';
 	let { data } = $props();
 	const c = $derived(dict[data.lang]);
 	const t = $derived(c.home);
@@ -23,7 +25,7 @@
 	]);
 </script>
 
-<svelte:head><title>{t.title}</title><meta name="description" content={t.lead} /></svelte:head>
+<Seo title={t.title} description={t.lead} siteUrl={data.siteUrl} lang={data.lang} mode={data.mode} schema={[websiteSchema(data.siteUrl, data.lang), homeFaqSchema(data.lang)]} />
 
 <section class="hero">
 	<div class="wrap grid">

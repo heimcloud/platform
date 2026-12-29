@@ -1,12 +1,15 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import Icon from '#lib/components/Icon.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import { APP_CATEGORIES, NEO_SERVICES, type AppCategory } from '#lib/apps.ts';
 	import { dict } from '#lib/i18n.ts';
+	import { appsSchema, breadcrumbsSchema } from '#lib/seo.ts';
 	let { data } = $props();
 	const lang = $derived(data.lang);
 	const c = $derived(dict[lang]);
 	const t = $derived(c.apps);
-	let query = $state('');
+	let query = $state(page.url.searchParams.get('q') ?? '');
 	let cat = $state<AppCategory | 'all'>('all');
 
 	const q = $derived(query.trim().toLowerCase());
@@ -23,7 +26,14 @@
 	);
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead(NEO_SERVICES.length)} /></svelte:head>
+<Seo
+	title="{t.title} · Heimcloud"
+	description={t.lead(NEO_SERVICES.length)}
+	siteUrl={data.siteUrl}
+	{lang}
+	mode={data.mode}
+	schema={[appsSchema(data.siteUrl, lang), breadcrumbsSchema(data.siteUrl, [{ name: 'Heimcloud', path: '/' }, { name: c.nav.apps, path: '/apps' }])]}
+/>
 
 <div class="wrap page-head">
 	<h1>{t.title}</h1>

@@ -9,6 +9,7 @@
 	const on = (href: string) => (href === '/admin' ? page.url.pathname === href : page.url.pathname.startsWith(href));
 </script>
 
+<svelte:head><meta name="robots" content="noindex, nofollow" /></svelte:head>
 <header class="no-print">
 	<div class="wrap">
 		<a class="home" href="/admin"><Logo /><em>Admin</em></a>

@@ -5,6 +5,7 @@
 	import ConfiguratorBar from '#lib/components/ConfiguratorBar.svelte';
 	import Credit from '#lib/components/Credit.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import Shot from '#lib/components/Shot.svelte';
 	import Summary from '#lib/components/Summary.svelte';
 	import { priceCart, type Cart } from '#lib/cart.ts';
@@ -12,6 +13,7 @@
 	import { HARDWARE, RESTORE_PRICE, STORAGE, type ExtraStorageId, type HardwareId, type StorageId } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
+	import { breadcrumbsSchema, hardwareSchema } from '#lib/seo.ts';
 	import { SHOTS } from '#lib/shots.ts';
 	let { data } = $props();
 	const BOXES = Object.keys(HARDWARE) as HardwareId[];
@@ -43,7 +45,14 @@
 	}
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
+<Seo
+	title="{t.title} · Heimcloud"
+	description={t.lead}
+	siteUrl={data.siteUrl}
+	{lang}
+	mode={data.mode}
+	schema={[hardwareSchema(data.siteUrl, lang), breadcrumbsSchema(data.siteUrl, [{ name: 'Heimcloud', path: '/' }, { name: c.nav.hardware, path: '/hardware' }])]}
+/>
 <ConfiguratorBar {cart} {lang} page="hardware" form="box" onleave={save} />
 <div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p></div>
 

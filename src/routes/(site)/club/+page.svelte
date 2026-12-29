@@ -5,6 +5,7 @@
 	import Credit from '#lib/components/Credit.svelte';
 	import DomainChooser from '#lib/components/DomainChooser.svelte';
 	import Reasons from '#lib/components/Reasons.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import Shot from '#lib/components/Shot.svelte';
 	import Summary from '#lib/components/Summary.svelte';
 	import { cartDomains, priceCart, type Cart } from '#lib/cart.ts';
@@ -12,6 +13,7 @@
 	import { PLANS, SERVICE_ORDER, plan, type PlanId, type ServiceId } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
+	import { breadcrumbsSchema, clubSchema } from '#lib/seo.ts';
 	let { data } = $props();
 	const lang = $derived(data.lang);
 	const c = $derived(dict[lang]);
@@ -31,7 +33,14 @@
 	});
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
+<Seo
+	title="{t.title} · Heimcloud"
+	description={t.lead}
+	siteUrl={data.siteUrl}
+	{lang}
+	mode={data.mode}
+	schema={[clubSchema(data.siteUrl, lang), breadcrumbsSchema(data.siteUrl, [{ name: 'Heimcloud', path: '/' }, { name: c.nav.club, path: '/club' }])]}
+/>
 <ConfiguratorBar {cart} {lang} page="club" form="club" onremovebox={() => (hardware = undefined)} />
 <div class="wrap page-head head"><img src="/images/heimcloud-logo.svg" alt="" width="128" height="128" /><div><h1>{t.title}</h1><p class="lead">{t.lead}</p><p class="row"><a class="btn quiet" href="#domains">{t.choose}</a><a href="#verein">{c.home.whyMore}</a></p></div></div>
 

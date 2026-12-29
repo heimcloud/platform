@@ -1,13 +1,27 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { dict } from '#lib/i18n.ts';
 	import { LEGAL } from '#lib/legal.ts';
+	import { breadcrumbsSchema } from '#lib/seo.ts';
 	let { data } = $props();
 	const de = $derived(data.lang === 'de');
 	const t = $derived(dict[data.lang].legal);
 	const sections = $derived(LEGAL[data.lang]);
+	const desc = $derived(
+		de
+			? 'Impressum, Datenschutz (DSG) und Allgemeine Geschäftsbedingungen des Vereins Heimcloud nach Art. 60 ff. ZGB.'
+			: 'Legal notice, privacy policy (Swiss FADP) and terms and conditions of the Heimcloud Verein (Art. 60 ff. ZGB).'
+	);
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title></svelte:head>
+<Seo
+	title="{t.title} · Heimcloud"
+	description={desc}
+	siteUrl={data.siteUrl}
+	lang={data.lang}
+	mode={data.mode}
+	schema={breadcrumbsSchema(data.siteUrl, [{ name: 'Heimcloud', path: '/' }, { name: t.title, path: '/legal' }])}
+/>
 <div class="wrap page-head"><h1>{t.title}</h1><p class="muted">{t.draft}</p></div>
 <div class="wrap cols">
 	<nav aria-label={t.title}><a href="#impressum">{de ? 'Impressum' : 'Legal notice'}</a>{#each sections as s (s.id)}<a href="#{s.id}">{s.title}</a>{/each}</nav>

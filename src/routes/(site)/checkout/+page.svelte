@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import Summary from '#lib/components/Summary.svelte';
 	import { dict } from '#lib/i18n.ts';
 	let { data, form } = $props();
@@ -15,7 +16,7 @@
 	const removable = (sku: string) => !/^(storage2?|ship)-/.test(sku);
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title></svelte:head>
+<Seo title="{t.title} · Heimcloud" description={c.home.lead} siteUrl={data.siteUrl} {lang} mode={data.mode} noindex />
 <svelte:window onpageshow={() => (busy = false)} />
 <div class="wrap page-head"><h1>{t.title}</h1></div>
 

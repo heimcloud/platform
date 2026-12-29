@@ -1,13 +1,23 @@
 <script lang="ts">
+	import Seo from '#lib/components/Seo.svelte';
 	import { NEO_SERVICES } from '#lib/apps.ts';
 	import { ASSETS, PARTNERS, PROJECTS } from '#lib/credits.ts';
 	import { dict } from '#lib/i18n.ts';
+	import { breadcrumbsSchema } from '#lib/seo.ts';
 	let { data } = $props();
 	const lang = $derived(data.lang);
-	const t = $derived(dict[lang].credits);
+	const c = $derived(dict[lang]);
+	const t = $derived(c.credits);
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
+<Seo
+	title="{t.title} · Heimcloud"
+	description={t.lead}
+	siteUrl={data.siteUrl}
+	{lang}
+	mode={data.mode}
+	schema={breadcrumbsSchema(data.siteUrl, [{ name: 'Heimcloud', path: '/' }, { name: c.nav.credits, path: '/credits' }])}
+/>
 <div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p></div>
 
 <div class="wrap body">

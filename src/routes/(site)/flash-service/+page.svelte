@@ -1,10 +1,12 @@
 <script lang="ts">
 	import Credit from '#lib/components/Credit.svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import Shot from '#lib/components/Shot.svelte';
 	import { FLASH_PRICE, RESTORE_PRICE } from '#lib/catalog.ts';
 	import { dict } from '#lib/i18n.ts';
 	import { chf } from '#lib/money.ts';
+	import { breadcrumbsSchema, flashServiceSchema } from '#lib/seo.ts';
 	let { data } = $props();
 	const c = $derived(dict[data.lang]);
 	const t = $derived(c.flash);
@@ -14,7 +16,14 @@
 	const total = $derived(FLASH_PRICE + (restore ? RESTORE_PRICE : 0));
 </script>
 
-<svelte:head><title>{t.title} · Heimcloud</title><meta name="description" content={t.lead} /></svelte:head>
+<Seo
+	title="{t.title} · Heimcloud"
+	description={t.lead}
+	siteUrl={data.siteUrl}
+	lang={data.lang}
+	mode={data.mode}
+	schema={[flashServiceSchema(data.siteUrl, data.lang), breadcrumbsSchema(data.siteUrl, [{ name: 'Heimcloud', path: '/' }, { name: c.nav.flash, path: '/flash-service' }])]}
+/>
 <div class="wrap page-head"><h1>{t.title}</h1><p class="lead">{t.lead}</p></div>
 
 <div class="wrap figures">
