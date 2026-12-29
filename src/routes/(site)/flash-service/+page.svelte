@@ -8,7 +8,7 @@
 	let { data } = $props();
 	const c = $derived(dict[data.lang]);
 	const t = $derived(c.flash);
-	const ok = $state<Record<string, boolean>>({ cpu: false, ram: false, net: false, ssd: false });
+	const ok = $state<Record<string, boolean>>({ cpu: false, ram: false, net: false, ssd: false, bios: false });
 	const left = $derived(Object.values(ok).filter((v) => !v).length);
 </script>
 
@@ -59,10 +59,10 @@
 	aside li :global(svg) { color: var(--pine); flex: none; margin-top: 0.15rem; }
 	.price { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
 	.price .num { font-size: 1.75rem; letter-spacing: -0.03em; }
-	.steps { display: grid; grid-template-columns: 1.3fr 1fr 1fr; margin-top: 2.25rem; }
-	.steps li { border-top: 1px solid var(--ink); padding: 1.125rem 2rem 0 0; display: grid; gap: 0.5rem; align-content: start; position: relative; }
+	.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 0; margin-top: 2.25rem; }
+	.steps li { border-top: 1px solid var(--ink); padding: 1.125rem 1.75rem 0 0; display: grid; gap: 0.5rem; align-content: start; position: relative; }
 	.steps li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; background: var(--red); }
 	.n { color: var(--graphite); }
-	@media (max-width: 60rem) { .cols { grid-template-columns: 1fr; } }
+	@media (max-width: 60rem) { .cols { grid-template-columns: 1fr; } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0; } }
 	@media (max-width: 45rem) { .steps { grid-template-columns: 1fr; gap: 2rem; } }
 </style>

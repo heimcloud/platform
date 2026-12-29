@@ -106,14 +106,16 @@ const de = {
 			{ k: 'cpu', q: 'Der Prozessor ist x86-64', h: 'Also Intel oder AMD, kein Raspberry Pi und kein Apple-Chip.' },
 			{ k: 'ram', q: 'Mindestens 4 GB RAM', h: 'Für Fotos und Passwörter reicht das. Für viele Apps empfehlen wir 8 GB.' },
 			{ k: 'net', q: 'Ein Ethernet-Anschluss', h: 'Die Box hängt per Kabel am Router.' },
-			{ k: 'ssd', q: 'SSD oder NVMe ab 64 GB, Netzteil dabei', h: 'Eine zusätzliche Festplatte im Gerät ist kein Problem.' }
+			{ k: 'ssd', q: 'SSD oder NVMe ab 64 GB, Netzteil dabei', h: 'Eine zusätzliche Festplatte im Gerät ist kein Problem.' },
+			{ k: 'bios', q: 'BIOS / UEFI ist nicht durch ein Passwort gesperrt', h: 'Wir müssen vom USB-Stick starten können (kein BIOS- oder Disk-Passwort). BitLocker unter Windows ist kein Problem — wir löschen die Disk vollständig.' }
 		],
 		ok: 'Dein Gerät passt. Du kannst den Service bestellen.', notYet: (n: number) => (n === 1 ? 'Noch ein Punkt offen.' : `Noch ${n} Punkte offen.`), unsure: 'Unsicher? Schreib uns das Modell, wir schauen nach.',
 		device: 'Welches Gerät ist es?', deviceHint: 'Zum Beispiel: Intel NUC8i5, 16 GB RAM', erase: 'Ich habe meine Daten gesichert. Die Disk wird bei der Installation vollständig gelöscht.',
 		price: 'Pauschal', includes: ['Installation von Neo', 'Verbindung mit dem Club (Plugin heimcloud/club)', 'Funktionstest: Netzwerk, Disk, Temperatur, Neustart', 'Versicherter Rückversand mit PostPac Priority'], notIncluded: 'Den Versand zu uns bezahlst du selbst.',
 		order: 'Service bestellen', stepsTitle: 'So läuft es ab', steps: [
 			{ t: 'Bestellen und Begleitschein drucken', d: 'Auf dem Schein stehen dein Code, eine Checkliste und unsere Adresse.' },
-			{ t: 'Gerät an unsere Werkstatt schicken', d: 'Leg den Schein und das Netzteil ins Paket. Du bekommst eine Mail, sobald es da ist.' },
+			{ t: 'Gerät an unsere Werkstatt schicken', d: 'Leg den Schein und das Netzteil ins Paket. Sobald das Paket ankommt, geben wir dir per Mail Bescheid.' },
+			{ t: 'Wir installieren Neo, testen und schicken zurück', d: 'Wir löschen die Disk, installieren Neo, richten gebuchte Club-Dienste ein und testen Netzwerk, Speicher, Temperatur und Neustart. Danach senden wir dein Gerät versichert mit PostPac Priority zurück — die Sendungsnummer bekommst du per Mail.' },
 			{ t: 'Zuhause einstecken', d: 'Netzwerkkabel und Netzteil anschliessen. Den Rest machst du im Browser.' }
 		]
 	},
@@ -284,14 +286,16 @@ const en: Dict = {
 			{ k: 'cpu', q: 'The processor is x86-64', h: 'That means Intel or AMD, not a Raspberry Pi or an Apple chip.' },
 			{ k: 'ram', q: 'At least 4 GB of RAM', h: 'Enough for photos and passwords. For many apps we recommend 8 GB.' },
 			{ k: 'net', q: 'An Ethernet port', h: 'The box connects to your router by cable.' },
-			{ k: 'ssd', q: 'SSD or NVMe of 64 GB or more, power supply included', h: 'An additional hard drive inside is fine.' }
+			{ k: 'ssd', q: 'SSD or NVMe of 64 GB or more, power supply included', h: 'An additional hard drive inside is fine.' },
+			{ k: 'bios', q: 'BIOS / UEFI is not locked with a password', h: 'We need to boot from a USB installer (no BIOS or drive password). Windows BitLocker is no problem — we wipe the drive completely.' }
 		],
 		ok: 'Your device is suitable. You can order the service.', notYet: (n: number) => (n === 1 ? 'One check left.' : `${n} checks left.`), unsure: 'Not sure? Send us the model name and we will check.',
 		device: 'Which device is it?', deviceHint: 'For example: Intel NUC8i5, 16 GB RAM', erase: 'I have backed up my data. The installation erases the whole drive.',
 		price: 'Flat fee', includes: ['Installation of Neo', 'Connection to the club (heimcloud/club plugin)', 'Test: network, drive, temperature, restart', 'Insured return with PostPac Priority'], notIncluded: 'You pay the postage to us.',
 		order: 'Order the service', stepsTitle: 'How it works', steps: [
 			{ t: 'Order and print the packing slip', d: 'The slip has your code, a checklist and our address.' },
-			{ t: 'Send the device to our workshop', d: 'Put the slip and the power supply in the parcel. You get an email when it arrives.' },
+			{ t: 'Send the device to our workshop', d: 'Put the slip and the power supply in the parcel. We email you as soon as it arrives.' },
+			{ t: 'We install Neo, test and ship back', d: 'We wipe the drive, install Neo, connect any booked club services and test network, storage, temperature and reboot. Then we ship your device back insured with PostPac Priority and email you the tracking number.' },
 			{ t: 'Plug it in at home', d: 'Connect the network cable and the power supply. You do the rest in your browser.' }
 		]
 	},
