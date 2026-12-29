@@ -20,7 +20,7 @@ const buyer = { email: 'mia@example.org', name: 'Mia', lang: 'de' as const };
 const ledger = () => all("SELECT category, amount FROM ledger_entries ORDER BY id");
 
 test('the same event twice, also at the same time, books and provisions once', async () => {
-	const { order } = await createOrder({ hardware: { base: 'zimablade8', storage: 'nvme1' }, plans: ['llm-month'], domains: ['meier-muster.li'] }, buyer);
+	const { order } = await createOrder({ hardware: { base: 'zimablade8', storage: 'sata1' }, plans: ['llm-month'], domains: ['meier-muster.li'] }, buyer);
 	const e = paid(order, { subscription: 'sub_1' });
 	const results = await Promise.all([handleEvent(e), handleEvent(e)]);
 	expect(results.sort()).toEqual(['duplicate', 'processed']);

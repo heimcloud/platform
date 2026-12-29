@@ -45,7 +45,7 @@
 				{#if hw && onremovebox}<button type="button" class="drop" onclick={onremovebox} aria-label={t.removeBox} title={t.removeBox}><Icon name="close" size={14} /></button>{/if}
 			</div>
 			{#if hw}
-				<a class="slot disk" href="{hardware}#storage" onclick={onleave} title={c.hw.storage}><DriveIcon id={hw.storage} /><span class="text"><strong>{t.disk[hw.storage]}</strong></span></a>
+				<a class="slot disk" href="{hardware}#storage" onclick={onleave} title={hw.storage2 ? `${t.disk[hw.storage]} + ${t.disk[hw.storage2]}` : c.hw.storage}><DriveIcon id={hw.storage} /><span class="text"><strong>{t.disk[hw.storage]}</strong>{#if hw.storage2}<small>+ {t.disk[hw.storage2]}</small>{/if}</span></a>
 			{/if}
 			<a class={['slot', 'domain', { off: !names.length }]} href="{club}#domains" onclick={onleave} title={names.join(', ') || t.noDomain}>
 				<Icon name="globe" size={22} /><span class="text"><strong>{names[0] ?? t.noDomain}</strong></span>

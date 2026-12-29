@@ -1,10 +1,10 @@
 import {
 	FLASH_PRICE, HARDWARE, SHIPPING_CHF15, STORAGE, domainPrice, normalizeDomain, normalizeOwnDomain, plan, PLANS,
-	type HardwareId, type Interval, type PlanId, type StorageId, type Text
+	type ExtraStorageId, type HardwareId, type Interval, type PlanId, type StorageId, type Text
 } from '#lib/catalog.ts';
 
 export interface Cart {
-	hardware?: { base: HardwareId; storage: StorageId };
+	hardware?: { base: HardwareId; storage: StorageId; storage2?: ExtraStorageId };
 	flash?: { device: string };
 	plans: PlanId[];
 	/** Names to register. */
@@ -38,8 +38,15 @@ export function parseCart(raw: unknown): Cart {
 	const r = raw as Record<string, any>;
 	const h = r.hardware;
 	if (h && own(HARDWARE, h.base) && own(STORAGE, h.storage)) {
-		if ((HARDWARE[h.base as HardwareId].storage as readonly string[]).includes(h.storage))
-			c.hardware = { base: h.base as HardwareId, storage: h.storage as StorageId };
+		const spec = HARDWARE[h.base as HardwareId];
+		const allowed = spec.storage as readonly string[];
+		if (allowed.includes(h.storage)) {
+			const storage = h.storage as StorageId;
+			const hw: NonNullable<Cart['hardware']> = { base: h.base as HardwareId, storage };
+			if (spec.bays > 1 && storage !== 'own' && own(STORAGE, h.storage2) && h.storage2 !== 'own' && allowed.includes(h.storage2))
+				hw.storage2 = h.storage2 as ExtraStorageId;
+			c.hardware = hw;
+		}
 	}
 	if (r.flash && typeof r.flash === 'object') c.flash = { device: String(r.flash.device ?? '').slice(0, 120) };
 	const byService = new Map<string, PlanId>();
@@ -61,9 +68,14 @@ export function parseCart(raw: unknown): Cart {
 export function priceCart(cart: Cart): { lines: Line[]; total: number } {
 	const lines: Line[] = [];
 	if (cart.hardware) {
-		const { base, storage } = cart.hardware;
+		const { base, storage, storage2 } = cart.hardware;
 		lines.push({ sku: `hw-${base}`, category: 'hardware', name: HARDWARE[base].name, amount: HARDWARE[base].price });
 		lines.push({ sku: `storage-${storage}`, category: 'hardware', name: STORAGE[storage].name, amount: STORAGE[storage].price });
+		if (storage2)
+			lines.push({
+				sku: `storage2-${storage2}`, category: 'hardware', amount: STORAGE[storage2].price,
+				name: { de: `2. Disk: ${STORAGE[storage2].name.de}`, en: `2nd drive: ${STORAGE[storage2].name.en}` }
+			});
 		lines.push({ sku: 'ship-postpac', category: 'shipping', name: { de: 'PostPac Priority Schweiz', en: 'PostPac Priority Switzerland' }, amount: SHIPPING_CHF15 });
 	}
 	if (cart.flash)

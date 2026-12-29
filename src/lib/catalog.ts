@@ -15,10 +15,12 @@ export const HARDWARE = {
 			en: 'The affordable start with 2-bay NAS tray: photos, passwords, calendars and backups for one household.'
 		},
 		specs: {
-			de: ['Intel Celeron 7700 (Quad-Core)', '8 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-Bay-Rahmen), 1 × PCIe'],
-			en: ['Intel Celeron 7700 (Quad-Core)', '8 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-bay tray), 1 × PCIe']
+			de: ['Intel Celeron 7700 (Quad-Core)', '8 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-Bay-Rahmen)'],
+			en: ['Intel Celeron 7700 (Quad-Core)', '8 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-bay tray)']
 		},
-		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own'],
+		bays: 2,
+		defaultStorage: 'sata1',
+		storage: ['sata1', 'sata2', 'hdd4', 'hdd8', 'own'],
 		photo: 'zimablade'
 	},
 	zimablade16: {
@@ -29,10 +31,12 @@ export const HARDWARE = {
 			en: 'More memory for larger photo libraries, Immich search, Paperless and multiple users.'
 		},
 		specs: {
-			de: ['Intel Celeron 7700 (Quad-Core)', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-Bay-Rahmen), 1 × PCIe'],
-			en: ['Intel Celeron 7700 (Quad-Core)', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-bay tray), 1 × PCIe']
+			de: ['Intel Celeron 7700 (Quad-Core)', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-Bay-Rahmen)'],
+			en: ['Intel Celeron 7700 (Quad-Core)', '16 GB RAM', '1 × Gigabit Ethernet', '2 × SATA (2-bay tray)']
 		},
-		storage: ['nvme1', 'nvme2', 'hdd4', 'hdd8', 'own'],
+		bays: 2,
+		defaultStorage: 'sata1',
+		storage: ['sata1', 'sata2', 'hdd4', 'hdd8', 'own'],
 		photo: 'zimablade'
 	},
 	minipc: {
@@ -43,6 +47,8 @@ export const HARDWARE = {
 			en: 'The most computing power, in a closed case and very quiet.'
 		},
 		specs: { de: ['x86-64, Quad-Core', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'], en: ['x86-64, Quad-Core', '16 GB RAM', '1 × Ethernet', '1 × M.2 NVMe'] },
+		bays: 1,
+		defaultStorage: 'nvme1',
 		storage: ['nvme1', 'nvme2', 'own'],
 		photo: 'minipc'
 	}
@@ -51,6 +57,8 @@ export type HardwareId = keyof typeof HARDWARE;
 export type BoxPhoto = (typeof HARDWARE)[HardwareId]['photo'];
 
 export const STORAGE = {
+	sata1: { price: 8900, name: { de: '1 TB SATA-SSD', en: '1 TB SATA SSD' }, means: { de: '≈ 250 000 Fotos', en: '≈ 250,000 photos' } },
+	sata2: { price: 15900, name: { de: '2 TB SATA-SSD', en: '2 TB SATA SSD' }, means: { de: '≈ 500 000 Fotos', en: '≈ 500,000 photos' } },
 	nvme1: { price: 8900, name: { de: '1 TB NVMe', en: '1 TB NVMe' }, means: { de: '≈ 250 000 Fotos', en: '≈ 250,000 photos' } },
 	nvme2: { price: 15900, name: { de: '2 TB NVMe', en: '2 TB NVMe' }, means: { de: '≈ 500 000 Fotos', en: '≈ 500,000 photos' } },
 	hdd4: { price: 11900, name: { de: '4 TB NAS-HDD', en: '4 TB NAS HDD' }, means: { de: '≈ 1 Million Fotos oder 800 Filme', en: '≈ 1 million photos or 800 films' } },
@@ -58,8 +66,9 @@ export const STORAGE = {
 	own: { price: 0, name: { de: 'Eigene Disk', en: 'Bring my own drive' }, means: { de: 'Ohne vorinstalliertes Neo. Du baust deine Disk selbst ein.', en: 'Without Neo pre-installed. You install your own drive.' } }
 } as const;
 export type StorageId = keyof typeof STORAGE;
+export type ExtraStorageId = Exclude<StorageId, 'own'>;
 /** The cheapest box with a drive, so with Neo on it. The home page shows it as the starting price. */
-export const BOX_FROM = HARDWARE.zimablade8.price + STORAGE.nvme1.price;
+export const BOX_FROM = HARDWARE.zimablade8.price + STORAGE.sata1.price;
 
 export const SHIPPING_CHF15 = 1500;
 export const FLASH_PRICE = 8900;

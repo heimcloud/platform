@@ -21,7 +21,7 @@ const de = {
 		label: 'Deine Auswahl', own: 'Eigener Neo', ownHint: 'Box hinzufügen', mailIn: 'Dein Gerät', mailInHint: 'wird eingesendet', change: 'Box ändern', removeBox: 'Box entfernen',
 		noDomain: 'Keine Domain', domain: 'Domain', nothing: 'Noch nichts gewählt', nothingHint: 'Wähle zuerst eine Box, einen Dienst oder eine Domain.', checkout: 'Zur Kasse', chosen: 'gewählt',
 		s: { streamproxy: 'Zugang', llm: 'KI', vpn: 'VPN', backup: 'Backup', mail: 'Mail' },
-		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Eigene Disk' }, withoutNeo: 'ohne Neo'
+		disk: { sata1: '1 TB SATA-SSD', sata2: '2 TB SATA-SSD', nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Eigene Disk' }, withoutNeo: 'ohne Neo'
 	},
 	sandbox: 'DEV / SANDBOX MODE — Stripe-Testkarte 4242 4242 4242 4242 · Alle Anbieter sind simuliert, es wird nichts gekauft',
 	nav: { hardware: 'Hardware', flash: 'Gerät einsenden', club: 'Club-Dienste', verein: 'Der Verein', credits: 'Wer macht was?', account: 'Konto', cart: 'Warenkorb', menu: 'Menü', other: 'English' },
@@ -95,8 +95,11 @@ const de = {
 		ownShort: 'Ohne vorinstalliertes Neo',
 		ownNote: 'Ohne Disk liefern wir nur die Hardware — wir können Neo nicht vorinstallieren. Hardware über den Verein zu bestellen ist trotzdem völlig in Ordnung; du baust deine Disk ein und installierst Neo selbst (gratis, Open Source).', ownPick: 'Für eine startklare Box wähle oben eine SSD oder Festplatte.',
 		neoTitle: 'Neo ist schon drauf', neo: 'Einstecken, im Browser öffnen, Apps einschalten. Mehr ist es nicht.',
-		base: 'Box', storage: 'Speicher', next: 'Weiter: Dienste & Domain wählen', skip: 'Direkt zur Kasse', servicesHint: 'Dienste und Domain sind freiwillig. Du kannst sie auch später dazubuchen.',
-		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung', adapter: 'Beim ZimaBlade steckt die NVMe-SSD auf einer PCIe-Karte. Die Karte ist im Preis inbegriffen.',
+		base: 'Box', storage: 'Speicher', storage1: '1. Disk (System)', storage2: '2. Disk (optional)',
+		storage2Hint: 'Das ZimaBlade NAS Kit hat Platz für zwei SATA-Laufwerke — optional für zusätzlichen Speicher.',
+		noSecondDrive: 'Keine zweite Disk', noSecondDriveHint: 'Eine Disk reicht für den Start.', recommended: 'Empfohlen',
+		next: 'Weiter: Dienste & Domain wählen', skip: 'Direkt zur Kasse', servicesHint: 'Dienste und Domain sind freiwillig. Du kannst sie auch später dazubuchen.',
+		shipping: 'PostPac Priority Schweiz', yourBox: 'Deine Bestellung',
 		note: 'Garantie: 2 Jahre auf neue Hardware.'
 	},
 	flash: {
@@ -201,7 +204,7 @@ const en: Dict = {
 		label: 'Your selection', own: 'Own Neo', ownHint: 'Add a box', mailIn: 'Your device', mailInHint: 'you send it in', change: 'Change the box', removeBox: 'Remove the box',
 		noDomain: 'No domain', domain: 'Domain', nothing: 'Nothing chosen yet', nothingHint: 'Choose a box, a service or a domain first.', checkout: 'Checkout', chosen: 'chosen',
 		s: { streamproxy: 'Public', llm: 'AI', vpn: 'VPN', backup: 'Backup', mail: 'Mail' },
-		disk: { nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Own drive' }, withoutNeo: 'without Neo'
+		disk: { sata1: '1 TB SATA SSD', sata2: '2 TB SATA SSD', nvme1: '1 TB NVMe', nvme2: '2 TB NVMe', hdd4: '4 TB HDD', hdd8: '8 TB HDD', own: 'Own drive' }, withoutNeo: 'without Neo'
 	},
 	sandbox: 'DEV / SANDBOX MODE — Stripe test card 4242 4242 4242 4242 · All providers are simulated, nothing is bought',
 	nav: { hardware: 'Hardware', flash: 'Send us your device', club: 'Club services', verein: 'The club', credits: 'Who does what', account: 'Account', cart: 'Cart', menu: 'Menu', other: 'Deutsch' },
@@ -275,8 +278,11 @@ const en: Dict = {
 		ownShort: 'Without Neo pre-installed',
 		ownNote: 'Without a drive we ship hardware only — we cannot pre-install Neo. Ordering hardware through the club is still completely fine; you install your own drive and Neo yourself (free, open source).', ownPick: 'Pick an SSD or HDD above for a ready-to-plug box.',
 		neoTitle: 'Neo is already on it', neo: 'Plug it in, open it in your browser, turn on your apps. That is all.',
-		base: 'Box', storage: 'Storage', next: 'Next: Add club services & domain', skip: 'Skip to checkout', servicesHint: 'Services and domain are optional. You can also add them later.',
-		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order', adapter: 'On the ZimaBlade, the NVMe drive sits on a PCIe card. The card is included in the price.',
+		base: 'Box', storage: 'Storage', storage1: '1st drive (system)', storage2: '2nd drive (optional)',
+		storage2Hint: 'The ZimaBlade NAS Kit holds two SATA drives — optional for extra storage.',
+		noSecondDrive: 'No second drive', noSecondDriveHint: 'One drive is enough to get started.', recommended: 'Recommended',
+		next: 'Next: Add club services & domain', skip: 'Skip to checkout', servicesHint: 'Services and domain are optional. You can also add them later.',
+		shipping: 'PostPac Priority Switzerland', yourBox: 'Your order',
 		note: 'Warranty: 2 years on new hardware.'
 	},
 	flash: {

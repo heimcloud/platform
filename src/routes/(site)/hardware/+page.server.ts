@@ -8,7 +8,8 @@ export const actions: Actions = {
 	default: async ({ request, cookies }) => {
 		const f = await request.formData();
 		// Only the box changes here. Services and domains stay as they are.
-		writeCart(cookies, parseCart({ ...readCart(cookies), hardware: { base: text(f, 'base'), storage: text(f, 'storage') } }));
+		const storage2 = text(f, 'storage2');
+		writeCart(cookies, parseCart({ ...readCart(cookies), hardware: { base: text(f, 'base'), storage: text(f, 'storage'), ...(storage2 ? { storage2 } : {}) } }));
 		redirect(303, f.get('to') === 'checkout' ? '/checkout' : '/club#domains');
 	}
 };

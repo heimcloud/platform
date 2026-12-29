@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from 'vitest';
 import { cadenceOf, parseCart, priceCart, splitLines, splitTotals, type Cart } from '../src/lib/cart.ts';
-import { BOX_FROM, HARDWARE, PLANS, STORAGE, type HardwareId, type PlanId } from '../src/lib/catalog.ts';
+import { BOX_FROM, HARDWARE, PLANS, STORAGE, type ExtraStorageId, type HardwareId, type PlanId } from '../src/lib/catalog.ts';
 import { createOrder, orderById, orderLines, sessionParams, toLineItems } from '../src/lib/server/checkout.ts';
 import { get, run } from '../src/lib/server/db.ts';
 import { simulatePayment } from '../src/lib/server/dev.ts';
@@ -12,8 +12,14 @@ beforeEach(() => void fresh());
 
 function* hardware(): Generator<Cart['hardware']> {
 	yield undefined;
-	for (const base of Object.keys(HARDWARE) as HardwareId[])
-		for (const storage of HARDWARE[base].storage) yield { base, storage };
+	for (const base of Object.keys(HARDWARE) as HardwareId[]) {
+		const spec = HARDWARE[base];
+		for (const storage of spec.storage) {
+			yield { base, storage };
+			if (spec.bays > 1 && storage !== 'own')
+				for (const storage2 of spec.storage) if (storage2 !== 'own') yield { base, storage, storage2: storage2 as ExtraStorageId };
+		}
+	}
 }
 /** Every choice per service, "none" included. */
 const planSets: PlanId[][] = (['streamproxy', 'llm', 'vpn', 'backup', 'mail'] as const).reduce<PlanId[][]>((sets, svc) => {
@@ -33,7 +39,7 @@ test('every cart combination charges exactly the total, and no item is dropped',
 						const items = toLineItems(lines, 'de');
 						const sum = items.reduce((s, i) => s + i.price_data!.unit_amount! * i.quantity!, 0);
 						if (sum !== total) throw new Error(`${JSON.stringify(cart)}: ${sum} != ${total}`);
-						const expected = (hw ? 3 : 0) + (flash ? 1 : 0) + plans.length + domains.length + (topup ? 1 : 0);
+						const expected = (hw ? (hw.storage2 ? 4 : 3) : 0) + (flash ? 1 : 0) + plans.length + domains.length + (topup ? 1 : 0);
 						if (items.length !== expected) throw new Error(`${JSON.stringify(cart)}: ${items.length} items, expected ${expected}`);
 						const split = splitTotals(lines);
 						if (split.once + split.month + split.year !== total) throw new Error(`${JSON.stringify(cart)}: the split does not add up`);
@@ -43,12 +49,15 @@ test('every cart combination charges exactly the total, and no item is dropped',
 						if (items.filter((i) => i.price_data!.recurring).length > 20 || items.filter((i) => !i.price_data!.recurring).length > 20) throw new Error('too many items for Stripe');
 						n++;
 					}
-	expect(n).toBe(14 * 2 * 180 * 2 * 3);
+	expect(n).toBe(46 * 2 * 180 * 2 * 3);
 });
 test('the total matches the published prices', () => {
 	expect((['backup-250', 'backup-500', 'backup-1000', 'backup-2000'] as const).map((p) => priceCart(parseCart({ plans: [p] })).total)).toEqual([300, 500, 1000, 1900]);
-	const cart = parseCart({ hardware: { base: 'zimablade8', storage: 'nvme1' }, plans: ['vpn-year', 'llm-month'], domains: ['meier.ch'] });
+	const cart = parseCart({ hardware: { base: 'zimablade8', storage: 'sata1' }, plans: ['vpn-year', 'llm-month'], domains: ['meier.ch'] });
 	expect(priceCart(cart).total).toBe(21900 + 8900 + 1500 + 6000 + 500 + 1500);
+	const dual = parseCart({ hardware: { base: 'zimablade8', storage: 'sata1', storage2: 'sata1' } });
+	expect(priceCart(dual).lines.map((l) => l.sku)).toEqual(['hw-zimablade8', 'storage-sata1', 'storage2-sata1', 'ship-postpac']);
+	expect(priceCart(dual).total).toBe(21900 + 8900 + 8900 + 1500);
 });
 test('monthly and yearly together: the yearly item is charged now and labelled as first year', () => {
 	const { lines } = priceCart(parseCart({ plans: ['streamproxy-year', 'llm-month'] }));
@@ -62,6 +71,10 @@ test('monthly and yearly together: the yearly item is charged now and labelled a
 test('a cart from the browser cannot invent products, prices or impossible hardware', () => {
 	expect(parseCart({ hardware: { base: 'minipc', storage: 'hdd8' }, plans: ['toString', 'llm-month', 'vpn-year', 'vpn-month'], domains: ['a b.ch', 'x.unknowntld', 'OK.ch'], topup: 1, total: 1 }))
 		.toEqual({ plans: ['llm-month', 'vpn-month'], domains: ['ok.ch'], renewals: [] });
+	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'nvme1' } }).hardware).toBeUndefined();
+	expect(parseCart({ hardware: { base: 'zimablade16', storage: 'sata1', storage2: 'nvme1' } }).hardware).toEqual({ base: 'zimablade16', storage: 'sata1' });
+	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'own', storage2: 'sata1' } }).hardware).toEqual({ base: 'zimablade8', storage: 'own' });
+	expect(parseCart({ hardware: { base: 'minipc', storage: 'nvme1', storage2: 'nvme1' } }).hardware).toEqual({ base: 'minipc', storage: 'nvme1' });
 	expect(parseCart(null).plans).toEqual([]);
 });
 test('session parameters for one-time and subscription carts', async () => {
@@ -78,15 +91,15 @@ test('session parameters for one-time and subscription carts', async () => {
 	expect(s).not.toHaveProperty('custom_text');
 });
 test('one-time, monthly and yearly amounts are split, and a domain counts as yearly', () => {
-	const { lines, total } = priceCart(parseCart({ hardware: { base: 'zimablade8', storage: 'nvme1' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier.ch'] }));
+	const { lines, total } = priceCart(parseCart({ hardware: { base: 'zimablade8', storage: 'sata1' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier.ch'] }));
 	expect(splitTotals(lines)).toEqual({ once: 32300, month: 500, year: 4500 });
 	expect(total).toBe(37300);
-	expect(splitLines(lines).once.map((l) => l.sku)).toEqual(['hw-zimablade8', 'storage-nvme1', 'ship-postpac']);
+	expect(splitLines(lines).once.map((l) => l.sku)).toEqual(['hw-zimablade8', 'storage-sata1', 'ship-postpac']);
 	expect(splitLines(lines).year.map((l) => l.sku)).toEqual(['streamproxy-year', 'domain-meier.ch']);
 	expect(priceCart(parseCart({ flash: { device: 'NUC' }, renewals: ['meier.ch'], topup: 500 })).lines.map(cadenceOf)).toEqual(['once', 'year', 'once']);
 });
 test('hardware, monthly and yearly in one order: one interval at Stripe, and the buyer reads both renewals', async () => {
-	const { order, member } = await createOrder({ hardware: { base: 'zimablade8', storage: 'nvme1' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier-muster.li'] }, { email: 'a@example.org', name: 'A', lang: 'de' });
+	const { order, member } = await createOrder({ hardware: { base: 'zimablade8', storage: 'sata1' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier-muster.li'] }, { email: 'a@example.org', name: 'A', lang: 'de' });
 	const p = sessionParams(order, member);
 	expect(p.mode).toBe('subscription');
 	expect(p.line_items!.flatMap((i) => i.price_data!.recurring?.interval ?? [])).toEqual(['month']);
@@ -95,20 +108,20 @@ test('hardware, monthly and yearly in one order: one interval at Stripe, and the
 	expect(p.custom_text!.submit).toEqual({ message: 'Nach der ersten Zahlung: CHF 5.00 pro Monat und CHF 30.00 pro Jahr, bis du kündigst.' });
 });
 test('an old cart or order with a placement still opens', () => {
-	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'nvme1', mount: 'rack1u' } }).hardware).toEqual({ base: 'zimablade8', storage: 'nvme1' });
+	expect(parseCart({ hardware: { base: 'zimablade8', storage: 'sata1', mount: 'rack1u' } }).hardware).toEqual({ base: 'zimablade8', storage: 'sata1' });
 	const line = (sku: string, amount: number) => ({ sku, category: 'hardware', name: { de: sku, en: sku }, amount });
 	const shown = (mount: ReturnType<typeof line>) => orderLines({ lines: JSON.stringify([line('hw-zimaboard', 29900), mount]) }).map((l) => l.sku);
 	expect(shown(line('mount-desk', 0))).toEqual(['hw-zimaboard']);
 	expect(shown(line('mount-rack1u', 4900))).toEqual(['hw-zimaboard', 'mount-rack1u']);
 });
 test('the starting price is the cheapest box that comes with Neo', () => {
-	const ready = [...hardware()].flatMap((hw) => (hw && hw.storage !== 'own' ? [HARDWARE[hw.base].price + STORAGE[hw.storage].price] : []));
+	const ready = [...hardware()].flatMap((hw) => (hw && hw.storage !== 'own' ? [HARDWARE[hw.base].price + STORAGE[hw.storage].price + (hw.storage2 ? STORAGE[hw.storage2].price : 0)] : []));
 	expect(BOX_FROM).toBe(30800);
 	expect(Math.min(...ready)).toBe(BOX_FROM);
 });
 test('an order for a box we no longer sell still opens and gets paid; an old cart only loses that box', async () => {
 	expect(parseCart({ hardware: { base: 'zimaboard', storage: 'nvme1' }, plans: ['vpn-year'] })).toEqual({ plans: ['vpn-year'], domains: [], renewals: [] });
-	const { order } = await createOrder({ hardware: { base: 'zimablade8', storage: 'nvme1' } }, { email: 'a@example.org', name: 'A', lang: 'de' });
+	const { order } = await createOrder({ hardware: { base: 'zimablade8', storage: 'sata1' } }, { email: 'a@example.org', name: 'A', lang: 'de' });
 	const old = { de: 'ZimaBoard 832 Kit', en: 'ZimaBoard 832 Kit' };
 	run('UPDATE orders SET cart = ?, lines = ?, total = 29900 WHERE id = ?', JSON.stringify({ hardware: { base: 'zimaboard', storage: 'nvme1' }, plans: [], domains: [], renewals: [] }),
 		JSON.stringify([{ sku: 'hw-zimaboard', category: 'hardware', name: old, amount: 29900 }]), order.id);

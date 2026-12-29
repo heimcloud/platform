@@ -7,6 +7,13 @@
 	{#if id === 'own'}
 		<rect x="4" y="6.5" width="40" height="23" rx="2" stroke-dasharray="3.5 3" />
 		<path d="M24 14v8M20 18h8" />
+	{:else if id === 'sata1' || id === 'sata2'}
+		<!-- A 2.5" SATA SSD: clean housing, SATA power + data edge, status bars for 1 TB / 2 TB. -->
+		<rect x="6" y="5" width="36" height="26" rx="2.5" fill="#fff" />
+		<path d="M6 12h3v5H6M6 19.5h3v4.5H6" stroke="#a9761b" />
+		<rect x="13" y="10.5" width="10" height="15" rx="1" fill="currentColor" opacity="0.14" stroke="none" />
+		<path d="M27 12.5h10M27 17.5h10" />
+		{#if id === 'sata2'}<path d="M27 22.5h10" />{/if}
 	{:else if id === 'nvme1' || id === 'nvme2'}
 		<!-- An M.2 stick: gold contacts with a notch, chips, and the half hole for the screw. -->
 		<path d="M4 11.5h40v4.2a2.3 2.3 0 0 0 0 4.6v4.2H4z" fill="#fff" />

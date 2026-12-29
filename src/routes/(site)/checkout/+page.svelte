@@ -12,7 +12,7 @@
 		return typeof e === 'function' ? e(form.detail ?? '') : (e ?? t.err.stripe_failed);
 	});
 	// Parts of one box are removed together.
-	const removable = (sku: string) => !/^(storage|ship)-/.test(sku);
+	const removable = (sku: string) => !/^(storage2?|ship)-/.test(sku);
 </script>
 
 <svelte:head><title>{t.title} · Heimcloud</title></svelte:head>

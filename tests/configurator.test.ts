@@ -27,9 +27,9 @@ async function post(action: unknown, cookies: Cookies, fields: [string, string][
 
 test('the box and the services stay together on the way through the pages', async () => {
 	const c = jar();
-	expect(await post(hardware.default, c, [['base', 'zimablade16'], ['storage', 'hdd4'], ['to', 'club']])).toBe('/club#domains');
+	expect(await post(hardware.default, c, [['base', 'zimablade16'], ['storage', 'sata1'], ['storage2', 'hdd4'], ['to', 'club']])).toBe('/club#domains');
 	expect(await post(club.default, c, [['plan_streamproxy', 'streamproxy-year'], ['plan_llm', 'llm-month'], ['domain', 'meier.dev'], ['domain', 'meier.swiss'], ['existing', 'meinefamilie.ch']])).toBe('/checkout');
-	const full = { hardware: { base: 'zimablade16', storage: 'hdd4' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier.dev', 'meier.swiss'], renewals: [], existingDomain: 'meinefamilie.ch' };
+	const full = { hardware: { base: 'zimablade16', storage: 'sata1', storage2: 'hdd4' }, plans: ['streamproxy-year', 'llm-month'], domains: ['meier.dev', 'meier.swiss'], renewals: [], existingDomain: 'meinefamilie.ch' };
 	expect(readCart(c)).toEqual(full);
 	// Back to the hardware: another box, the same services and domains.
 	expect(await post(hardware.default, c, [['base', 'minipc'], ['storage', 'nvme2'], ['to', 'checkout']])).toBe('/checkout');
@@ -43,10 +43,10 @@ test('a page changes only its own part of the cart cookie', () => {
 	vi.stubGlobal('document', { get cookie() { return `hc_lang=de; ${doc.cookie}`; }, set cookie(v: string) { doc.cookie = v.split(';')[0]; } });
 	vi.stubGlobal('location', { protocol: 'https:' });
 	const now = (): Cart => parseCart(JSON.parse(decodeURIComponent(doc.cookie.split('=')[1])));
-	expect(patchCart({ hardware: { base: 'zimablade8', storage: 'nvme1' } })).toBe(true);
+	expect(patchCart({ hardware: { base: 'zimablade8', storage: 'sata1' } })).toBe(true);
 	expect(patchCart({ plans: ['vpn-year'], domains: ['meier.io'], existingDomain: 'meinefamilie.ch' })).toBe(true);
 	expect(patchCart({ plans: ['vpn-year'] })).toBe(false);
-	expect(now()).toEqual({ hardware: { base: 'zimablade8', storage: 'nvme1' }, plans: ['vpn-year'], domains: ['meier.io'], renewals: [], existingDomain: 'meinefamilie.ch' });
+	expect(now()).toEqual({ hardware: { base: 'zimablade8', storage: 'sata1' }, plans: ['vpn-year'], domains: ['meier.io'], renewals: [], existingDomain: 'meinefamilie.ch' });
 	expect(patchCart({ hardware: undefined, existingDomain: undefined })).toBe(true);
 	expect(now()).toEqual({ plans: ['vpn-year'], domains: ['meier.io'], renewals: [] });
 });
