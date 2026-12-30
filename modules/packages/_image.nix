@@ -1,7 +1,9 @@
-# The container image: the app and Node, nothing else. `name` is the Docker
-# repository and differs per plugin copy. `platform` is the result of _platform.nix.
+# The container image: the app, Node and the list of trusted certificates,
+# nothing else. `name` is the Docker repository and differs per plugin copy.
+# `platform` is the result of _platform.nix.
 {
   lib,
+  cacert,
   nodejs-slim_22,
   nix2container,
   platform,
@@ -17,6 +19,9 @@ nix2container.buildImage {
       "NODE_ENV=production"
       "NODE_OPTIONS=--disable-warning=ExperimentalWarning"
       "PLATFORM_VERSION=${platform.version}"
+      # nixpkgs builds Node to read the system's certificates, and an image has none.
+      # Without this every HTTPS call (Stripe, AI, Hosttech, mail) fails.
+      "SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt"
     ];
     ExposedPorts."3000/tcp" = {};
     Labels = {
